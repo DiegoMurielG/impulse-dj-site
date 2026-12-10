@@ -11,7 +11,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     {site.nav.map((item) => (
       <a
         href={item.href}
-        data-route
+        data-nav-link
+        aria-current={path === item.href ? 'page' : undefined}
         class:list={[
           'font-mono text-sm uppercase tracking-wider transition-colors hover:text-blue',
           path === item.href && 'border-b-2 border-blue text-blue',
@@ -21,7 +22,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </nav>
 
   <div class="flex items-center gap-3">
-    <a href="/contacto" data-route class="hidden bg-orange px-6 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper lg:inline-flex">Cotizar</a>
+    <a href="/contacto" class="hidden bg-orange px-6 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper lg:inline-flex">Cotizar</a>
     <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase lg:hidden">Menú</button>
   </div>
 </header>
@@ -33,9 +34,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">
     {site.nav.map((item) => (
-      <a href={item.href} data-route class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
+      <a href={item.href} class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
     ))}
-    <a href="/contacto" data-route class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
+    <a href="/contacto" class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
   </nav>
   <div class="flex flex-col gap-2 border-t border-line pt-4 font-mono text-xs uppercase text-muted">
     <span>{site.contact.email}</span>
@@ -51,5 +52,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   const close = () => { menu?.setAttribute('hidden', ''); menu?.classList.remove('flex'); openBtn?.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('page:ready', close);
 </script>

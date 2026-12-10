@@ -14,7 +14,7 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
     <p class="mt-6 max-w-2xl text-lg text-muted">Impulse DMG es DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos. Intensidad, ritmo y evolución constante.</p>
     <div class="mt-8 flex flex-wrap gap-4">
       <a href="#techno" class="bg-orange px-6 py-3 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Explorar trayectoria</a>
-      <a href="/contrata" data-route class="border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes</a>
+      <a href="/contrata" class="border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes</a>
     </div>
   </section>
 
@@ -59,12 +59,31 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
   <section class={sec} id="musica">
     <p class={label}>03 // Mixes y tracks</p>
     <h2 class={h2}>Muestra sonora</h2>
-    <!-- Sprint 3: aquí van los carruseles de vinilos y el reproductor real -->
+    <p class="mt-4 max-w-xl text-sm text-muted">El reproductor sigue sonando mientras navegas por el sitio.</p>
     <ul class="mt-10 border-t border-line">
-      {[...media.soundcloud.map((m) => ({ ...m, src: 'SoundCloud' })), ...media.youtube.map((m) => ({ ...m, src: 'YouTube' }))].map((m) => (
-        <li class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-5">
-          <div><p class="font-mono text-xs uppercase text-blue">{m.src}</p><p class="font-display text-xl font-bold uppercase">{m.title}</p></div>
-          <a href={m.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase underline hover:text-blue">Escuchar ↗</a>
+      {media.soundcloud.map((m, i) => (
+        <li class="grid gap-4 border-b border-line py-5 md:grid-cols-12 md:items-center">
+          <span class="font-mono text-xs uppercase text-blue md:col-span-2">{String(i + 1).padStart(2, '0')} / SoundCloud</span>
+          <div class="md:col-span-6">
+            <p class="font-display text-xl font-bold uppercase">{m.title}</p>
+            <p class="mt-1 font-mono text-xs uppercase text-muted">{m.keywords.join(' · ')}</p>
+          </div>
+          <div class="flex items-center gap-4 md:col-span-4 md:justify-end">
+            <button type="button" data-play-track={`soundcloud:${m.id}`} aria-pressed="false" class="bg-orange px-5 py-3 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper"><span data-play-label>Reproducir</span></button>
+            <a href={m.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase underline hover:text-blue">SoundCloud ↗</a>
+          </div>
+        </li>
+      ))}
+      {media.youtube.map((m, i) => (
+        <li class="grid gap-4 border-b border-line py-5 md:grid-cols-12 md:items-center">
+          <span class="font-mono text-xs uppercase text-blue md:col-span-2">{String(media.soundcloud.length + i + 1).padStart(2, '0')} / YouTube</span>
+          <div class="md:col-span-6">
+            <p class="font-display text-xl font-bold uppercase">{m.title}</p>
+            <p class="mt-1 font-mono text-xs uppercase text-muted">{m.keywords.join(' · ')}</p>
+          </div>
+          <div class="flex items-center gap-4 md:col-span-4 md:justify-end">
+            <a href={m.url} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">Ver en YouTube ↗</a>
+          </div>
         </li>
       ))}
     </ul>
@@ -101,6 +120,6 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
       <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
       <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
-    <a href="/contrata" data-route class="mt-10 inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver paquetes para eventos</a>
+    <a href="/contrata" class="mt-10 inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver paquetes para eventos</a>
   </section>
 </BaseLayout>

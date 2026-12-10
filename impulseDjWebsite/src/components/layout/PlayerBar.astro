@@ -1,0 +1,24 @@
+---
+---
+<div id="player-root">
+  <div data-player-bar hidden class="fixed inset-x-0 bottom-0 z-[45] border-t border-line-strong bg-navy px-4 py-3 lg:px-8" role="region" aria-label="Reproductor">
+    <div class="mx-auto flex max-w-7xl items-center gap-3 sm:gap-4">
+      <button type="button" data-player-prev aria-label="Anterior" class="hidden h-9 w-9 shrink-0 items-center justify-center border border-line-strong font-mono text-sm hover:border-blue hover:text-blue sm:flex">«</button>
+      <button type="button" data-player-toggle aria-label="Reproducir" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-orange font-mono text-sm text-ink transition-colors hover:bg-paper">▶</button>
+      <button type="button" data-player-next aria-label="Siguiente" class="hidden h-9 w-9 shrink-0 items-center justify-center border border-line-strong font-mono text-sm hover:border-blue hover:text-blue sm:flex">»</button>
+      <div class="min-w-0 flex-1">
+        <p data-player-title class="truncate font-display text-sm font-bold uppercase"></p>
+        <div class="mt-1 flex items-center gap-3">
+          <span data-player-elapsed class="font-mono text-xs text-muted">0:00</span>
+          <input data-player-seek type="range" min="0" max="1000" value="0" aria-label="Posición de la pista" class="min-w-0 flex-1 accent-blue" />
+          <span data-player-duration class="font-mono text-xs text-muted">0:00</span>
+        </div>
+      </div>
+      <label class="hidden items-center gap-2 md:flex">
+        <span class="font-mono text-xs uppercase text-muted">Vol</span>
+        <input data-player-volume type="range" min="0" max="100" value="80" aria-label="Volumen" class="w-24 accent-blue" />
+      </label>
+      <button type="button" data-player-close aria-label="Cerrar reproductor" class="flex h-9 w-9 shrink-0 items-center justify-center border border-line-strong font-mono text-sm hover:border-orange hover:text-orange">✕</button>
+    </div>
+  </div>
+</div>
