@@ -1,0 +1,15 @@
+{
+  "techno": [
+    { "title": "Set en Bajo Mundo", "src": "", "alt": "Impulse DMG en Bajo Mundo" },
+    { "title": "Aniversario Subhaus", "src": "", "alt": "Impulse DMG en el aniversario de Subhaus" },
+    { "title": "Subhaus Room", "src": "", "alt": "Impulse DMG en Subhaus Room" },
+    { "title": "Coffee Rave MX", "src": "", "alt": "Impulse DMG en Coffee Rave MX" },
+    { "title": "Kaie Café", "src": "", "alt": "Impulse DMG en Kaie Café" },
+    { "title": "Detalle de cabina", "src": "", "alt": "Detalle de la cabina de Impulse DMG" }
+  ],
+  "urbano": [
+    { "title": "Perreo Ensueño ed. 1", "src": "", "alt": "Perreo Ensueño, primera edición" },
+    { "title": "Perreo Ensueño ed. 2", "src": "", "alt": "Perreo Ensueño, segunda edición" },
+    { "title": "Pista con ~300 asistentes", "src": "", "alt": "Pista de Perreo Ensueño con unos 300 asistentes" }
+  ]
+}

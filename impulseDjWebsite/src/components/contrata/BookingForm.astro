@@ -2,10 +2,12 @@
 import packages from '../../data/packages.json';
 import extras from '../../data/extras.json';
 import { mxn } from '../../lib/format.js';
+const { showTotal = true } = Astro.props;
 const selectable = extras.filter((e) => e.price !== null || e.quotable);
 const def = packages.find((p) => p.recommended) ?? packages[0];
 const field = 'w-full border border-line-strong bg-ink px-3.5 py-3 text-sm focus:border-blue focus:outline-none';
 const label = 'mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted';
+const stepBtn = 'flex h-8 w-8 items-center justify-center border border-line-strong text-base leading-none transition-colors hover:border-blue hover:text-blue';
 const optionText = (p) => p.custom ? p.optionLabel : `${p.name} — ${mxn(p.price)} MXN / ${p.hours} h${p.recommended ? ' (recomendado)' : ''}`;
 const extraText = (e) => {
   const n = e.short ?? e.name;
@@ -16,12 +18,12 @@ const extraText = (e) => {
 <form id="booking-form" data-booking-form action="/api/contact.php" method="post" class="grid gap-5">
   <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
   <div class="grid gap-5 sm:grid-cols-2">
-    <div><label class={label} for="nombre">Nombre</label><input class={field} id="nombre" name="nombre" required placeholder="Tu nombre completo" /></div>
-    <div><label class={label} for="whatsapp">WhatsApp</label><input class={field} id="whatsapp" name="whatsapp" type="tel" required placeholder="55 1234 5678" /></div>
+    <div><label class={label} for="nombre">Nombre</label><input class={field} id="nombre" name="nombre" required minlength="2" maxlength="80" autocomplete="name" placeholder="Tu nombre completo" /></div>
+    <div><label class={label} for="whatsapp">WhatsApp</label><input class={field} id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+ \(\)\-]{10,20}" title="Solo números, de 10 a 15 dígitos" placeholder="55 1234 5678" /></div>
     <div><label class={label} for="fecha">Fecha</label><input class={field} id="fecha" name="fecha" type="date" required /></div>
-    <div><label class={label} for="tipo">Tipo de evento</label><input class={field} id="tipo" name="tipo" required placeholder="Ej. Cumpleaños, Boda, Corporativo" /></div>
-    <div><label class={label} for="zona">Ciudad / zona</label><input class={field} id="zona" name="zona" required placeholder="Ej. Roma Norte, CDMX" /></div>
-    <div><label class={label} for="aforo">Aforo estimado</label><input class={field} id="aforo" name="aforo" type="number" min="1" required placeholder="Ej. 80" /></div>
+    <div><label class={label} for="tipo">Tipo de evento</label><input class={field} id="tipo" name="tipo" required maxlength="60" autocomplete="off" placeholder="Ej. Cumpleaños, Boda, Corporativo" /></div>
+    <div><label class={label} for="zona">Ciudad / zona</label><input class={field} id="zona" name="zona" required maxlength="80" autocomplete="off" placeholder="Ej. Roma Norte, CDMX" /></div>
+    <div><label class={label} for="aforo">Aforo estimado</label><input class={field} id="aforo" name="aforo" type="text" inputmode="numeric" autocomplete="off" required maxlength="5" pattern="[0-9]{1,5}" title="Solo números enteros" placeholder="Ej. 80" /></div>
   </div>
 
   <div>
@@ -37,10 +39,14 @@ const extraText = (e) => {
     <legend class={label}>Extras</legend>
     <div class="grid gap-3 sm:grid-cols-2">
       {selectable.map((e) => e.max > 1 ? (
-        <label class="flex items-center justify-between gap-3 border border-line px-3.5 py-3 text-sm">
+        <div class="flex items-center justify-between gap-3 border border-line px-3.5 py-3 text-sm">
           <span>{extraText(e)}</span>
-          <input type="number" name={`extra-${e.id}`} min="0" max={e.max} value="0" class="w-16 border border-line-strong bg-ink px-2 py-1" />
-        </label>
+          <div class="flex items-center gap-1" data-counter data-max={e.max}>
+            <button type="button" data-counter-dec aria-label={`Quitar ${e.short ?? e.name}`} class={stepBtn}>−</button>
+            <input type="text" inputmode="numeric" autocomplete="off" maxlength="2" name={`extra-${e.id}`} value="0" data-counter-input aria-label={`Cantidad de ${e.short ?? e.name}`} class="h-8 w-11 border border-line-strong bg-ink text-center" />
+            <button type="button" data-counter-inc aria-label={`Agregar ${e.short ?? e.name}`} class={stepBtn}>+</button>
+          </div>
+        </div>
       ) : (
         <label class="flex items-center gap-3 border border-line px-3.5 py-3 text-sm">
           <input type="checkbox" name={`extra-${e.id}`} value="1" />
@@ -50,12 +56,14 @@ const extraText = (e) => {
     </div>
   </fieldset>
 
-  <div><label class={label} for="mensaje">Mensaje</label><textarea class={field} id="mensaje" name="mensaje" rows="3" placeholder="Cuéntame horarios, géneros musicales o requerimientos especiales…"></textarea></div>
+  <div><label class={label} for="mensaje">Mensaje</label><textarea class={field} id="mensaje" name="mensaje" rows="3" maxlength="600" placeholder="Cuéntame horarios, géneros musicales o requerimientos especiales…"></textarea></div>
 
-  <div class="flex flex-col gap-1 border-t border-line pt-5">
-    <p class="font-display text-2xl font-bold uppercase">Total estimado <span data-total>{mxn(def.price)} MXN</span></p>
-    <p class="text-xs text-muted">Estimado. La cotización final se confirma por WhatsApp.</p>
-  </div>
+  {showTotal && (
+    <div class="flex flex-col gap-1 border-t border-line pt-5">
+      <p class="font-display text-2xl font-bold uppercase">Total estimado <span data-total>{mxn(def.price)} MXN</span></p>
+      <p class="text-xs text-muted">Estimado. La cotización final se confirma por WhatsApp.</p>
+    </div>
+  )}
 
   <div class="flex flex-col gap-3 sm:flex-row">
     <button type="submit" class="bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Enviar solicitud de cotización</button>

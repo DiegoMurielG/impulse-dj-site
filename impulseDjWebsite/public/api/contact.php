@@ -50,31 +50,52 @@ if (count($hits) >= 5) {
     respond(429, ['ok' => false, 'error' => 'Demasiados envíos. Intenta más tarde.']);
 }
 
+// Single-line fields: control characters become spaces, whitespace collapses, length is capped.
 function field(string $key, int $max): string {
     $v = (string)($_POST[$key] ?? '');
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
+    $v = preg_replace('/\s+/u', ' ', $v) ?? '';
     return mb_substr(trim($v), 0, $max);
 }
 
-$nombre = field('nombre', 100);
-$whatsapp = field('whatsapp', 30);
+$nombre = field('nombre', 80);
+$whatsapp = field('whatsapp', 20);
 $digits = preg_replace('/\D+/', '', $whatsapp) ?? '';
 $fecha = field('fecha', 10);
-$tipo = field('tipo', 100);
-$zona = field('zona', 100);
+$tipo = field('tipo', 60);
+$zona = field('zona', 80);
 $aforo = field('aforo', 6);
 $paqueteId = field('paquete', 40);
-$mensaje = mb_substr(trim(preg_replace('/[^\P{C}\n]+/u', '', (string)($_POST['mensaje'] ?? '')) ?? ''), 0, 1000);
 
-if (mb_strlen($nombre) < 2) respond(422, ['ok' => false, 'error' => 'Escribe tu nombre.']);
-if (strlen($digits) < 10 || strlen($digits) > 15) respond(422, ['ok' => false, 'error' => 'Revisa tu número de WhatsApp.']);
+// Message: plain text only. Control chars (except newline) and any HTML are removed.
+$rawMsg = (string)($_POST['mensaje'] ?? '');
+$rawMsg = preg_replace('/[^\P{C}\n]+/u', '', $rawMsg) ?? '';
+$rawMsg = str_replace(['<', '>'], '', strip_tags($rawMsg));
+$mensaje = mb_substr(trim($rawMsg), 0, 600);
+
+if (!preg_match('/^[\p{L}\p{M}][\p{L}\p{M} \x27’.\-]{1,79}$/u', $nombre)) {
+    respond(422, ['ok' => false, 'error' => 'Escribe tu nombre (solo letras).']);
+}
+if (!preg_match('/^[0-9+() \-]{10,20}$/', $whatsapp) || strlen($digits) < 10 || strlen($digits) > 15) {
+    respond(422, ['ok' => false, 'error' => 'Revisa tu número de WhatsApp.']);
+}
+
+$tz = new DateTimeZone('America/Mexico_City');
 $parsed = DateTime::createFromFormat('!Y-m-d', $fecha);
-$today = (new DateTimeImmutable('today', new DateTimeZone('America/Mexico_City')))->format('Y-m-d');
-if (!$parsed || $parsed->format('Y-m-d') !== $fecha || $fecha < $today) {
+$today = (new DateTimeImmutable('today', $tz))->format('Y-m-d');
+$maxDate = (new DateTimeImmutable('today', $tz))->modify('+3 years')->format('Y-m-d');
+if (!$parsed || $parsed->format('Y-m-d') !== $fecha || $fecha < $today || $fecha > $maxDate) {
     respond(422, ['ok' => false, 'error' => 'Elige una fecha válida.']);
 }
-if ($tipo === '' || $zona === '') respond(422, ['ok' => false, 'error' => 'Completa el tipo de evento y la zona.']);
-if ($aforo !== '' && !ctype_digit($aforo)) respond(422, ['ok' => false, 'error' => 'El aforo debe ser un número.']);
+if (!preg_match('/^[\p{L}\p{N} .,\x27’&\/()+\-]{2,60}$/u', $tipo)) {
+    respond(422, ['ok' => false, 'error' => 'Revisa el tipo de evento.']);
+}
+if (!preg_match('/^[\p{L}\p{N} .,\x27’&\/()#+\-]{2,80}$/u', $zona)) {
+    respond(422, ['ok' => false, 'error' => 'Revisa la ciudad o zona.']);
+}
+if ($aforo !== '' && (!preg_match('/^[0-9]{1,5}$/', $aforo) || (int)$aforo < 1 || (int)$aforo > 50000)) {
+    respond(422, ['ok' => false, 'error' => 'El aforo debe ser un número entre 1 y 50,000.']);
+}
 if (!isset($packages[$paqueteId])) respond(422, ['ok' => false, 'error' => 'Paquete no válido.']);
 
 $pkg = $packages[$paqueteId];
@@ -82,7 +103,8 @@ $total = $pkg['price'];
 $extrasLines = [];
 foreach ($extras as $id => $e) {
     if ($id === 'luces' && $pkg['lights']) continue;
-    $qty = min((int)$e['max'], max(0, (int)($_POST['extra-' . $id] ?? 0)));
+    $raw = (string)($_POST['extra-' . $id] ?? '0');
+    $qty = ctype_digit($raw) ? min((int)$e['max'], (int)$raw) : 0;
     if ($qty < 1) continue;
     if ($e['price'] !== null && $total !== null) {
         $total += $e['price'] * $qty;

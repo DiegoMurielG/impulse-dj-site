@@ -6,6 +6,71 @@ import { mxn } from '../lib/format.js';
 const pkgById = Object.fromEntries(packages.map((p) => [p.id, p]));
 const defaultPkg = packages.find((p) => p.recommended) ?? packages[0];
 
+const RULES = {
+  nombre: { strip: /[^\p{L}\p{M} '’.\-]/gu, max: 80 },
+  whatsapp: { strip: /[^0-9+ ()\-]/g, max: 20 },
+  tipo: { strip: /[^\p{L}\p{N} .,'’&\/()+\-]/gu, max: 60 },
+  zona: { strip: /[^\p{L}\p{N} .,'’&\/()#+\-]/gu, max: 80 },
+  aforo: { strip: /\D/g, max: 5 },
+  mensaje: { strip: /[<>\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, max: 600 },
+};
+
+function clean(name, value) {
+  const rule = RULES[name];
+  let v = String(value);
+  if (name !== 'mensaje') v = v.replace(/[\r\n\t]+/g, ' ');
+  v = v.replace(rule.strip, '');
+  if (name !== 'mensaje') v = v.replace(/ {2,}/g, ' ').replace(/^ /, '');
+  return v.slice(0, rule.max);
+}
+
+function sanitizeField(el) {
+  if (!(el.name in RULES)) return;
+  const next = clean(el.name, el.value);
+  if (next === el.value) return;
+  const caret = el.selectionStart;
+  const delta = el.value.length - next.length;
+  el.value = next;
+  if (caret !== null && typeof el.setSelectionRange === 'function') {
+    try {
+      const pos = Math.max(0, caret - delta);
+      el.setSelectionRange(pos, pos);
+    } catch { /* input type without selection */ }
+  }
+}
+
+function clampCounter(input, final = false) {
+  const max = Number(input.closest('[data-counter]')?.dataset.max) || 0;
+  const digits = input.value.replace(/\D/g, '').slice(0, 2);
+  if (digits === '') {
+    input.value = final ? '0' : '';
+    return;
+  }
+  input.value = String(Math.min(max, parseInt(digits, 10)));
+}
+
+function normalize(form) {
+  Object.keys(RULES).forEach((name) => {
+    const el = form.elements[name];
+    if (el) el.value = clean(name, el.value).trim();
+  });
+  form.querySelectorAll('[data-counter-input]').forEach((el) => clampCounter(el, true));
+}
+
+function validate(form) {
+  const f = form.elements;
+  const check = (el, ok, msg) => el?.setCustomValidity(ok ? '' : msg);
+  check(f.nombre, f.nombre.value.trim().length >= 2 && /\p{L}/u.test(f.nombre.value), 'Escribe tu nombre (solo letras).');
+  const digits = f.whatsapp.value.replace(/\D/g, '');
+  check(f.whatsapp, digits.length >= 10 && digits.length <= 15, 'Escribe un número de 10 a 15 dígitos.');
+  check(f.tipo, /[\p{L}\p{N}]/u.test(f.tipo.value), 'Describe el tipo de evento.');
+  check(f.zona, /[\p{L}\p{N}]/u.test(f.zona.value), 'Escribe la ciudad o zona.');
+  const n = Number(f.aforo.value);
+  check(f.aforo, /^\d{1,5}$/.test(f.aforo.value) && n >= 1 && n <= 50000, 'El aforo debe ser un número entre 1 y 50,000.');
+  const d = f.fecha.value;
+  check(f.fecha, Boolean(d) && (!f.fecha.min || d >= f.fecha.min) && (!f.fecha.max || d <= f.fecha.max), 'Elige una fecha válida.');
+}
+
 function readState(form) {
   const fd = new FormData(form);
   const pkg = pkgById[fd.get('paquete')] ?? defaultPkg;
@@ -52,9 +117,7 @@ function syncBooth(s) {
     lights: s.pkg.hasLights || qty('luces') > 0,
     techo: qty('techo') > 0,
     humo: qty('humo') > 0,
-    'lona-1': qty('lona') >= 1,
-    'lona-2': qty('lona') >= 2,
-    'lona-3': qty('lona') >= 3,
+    lona: qty('lona') > 0,
     transporte: qty('transporte') > 0,
     'hora-extra': qty('hora-extra') > 0,
   };
@@ -63,6 +126,8 @@ function syncBooth(s) {
     if (id === 'base') return;
     g.toggleAttribute('data-on', Boolean(on[id]));
   });
+  const lonaText = booth.querySelector('[data-lona-count]');
+  if (lonaText) lonaText.textContent = `LONAS ×${qty('lona')}`;
   const names = [s.pkg.name, ...s.chosen.map(label)];
   booth.querySelector('[data-booth-caption]').textContent = names.join(' · ');
   booth.querySelector('[data-booth-count]').textContent = `${names.length} ${names.length === 1 ? 'elemento' : 'elementos'}`;
@@ -131,6 +196,12 @@ function showConfirm(s, waHref) {
 
 async function onSubmit(e, form) {
   e.preventDefault();
+  normalize(form);
+  validate(form);
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
   const s = sync(form);
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true;
@@ -158,20 +229,51 @@ export function initBooking(root = document) {
     if (form.dataset.ready) return;
     form.dataset.ready = '1';
     const date = form.querySelector('input[name="fecha"]');
-    if (date) date.min = new Date().toLocaleDateString('sv-SE');
-    form.addEventListener('input', () => sync(form));
-    form.addEventListener('change', () => sync(form));
+    if (date) {
+      const today = new Date();
+      date.min = today.toLocaleDateString('sv-SE');
+      const limit = new Date(today);
+      limit.setFullYear(limit.getFullYear() + 3);
+      date.max = limit.toLocaleDateString('sv-SE');
+    }
+    form.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.matches?.('[data-counter-input]')) clampCounter(el);
+      else if (!e.isComposing) sanitizeField(el);
+      validate(form);
+      sync(form);
+    });
+    form.addEventListener('change', (e) => {
+      if (e.target.matches?.('[data-counter-input]')) clampCounter(e.target, true);
+      validate(form);
+      sync(form);
+    });
     form.addEventListener('submit', (e) => onSubmit(e, form));
     form.querySelector('[data-whatsapp]')?.addEventListener('click', () => {
+      normalize(form);
+      validate(form);
       if (!form.reportValidity()) return;
       window.open(waUrl(sync(form)), '_blank', 'noopener');
     });
+    validate(form);
     sync(form);
   });
 }
 
 document.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-select-package]');
+  const step = e.target.closest?.('[data-counter-dec], [data-counter-inc]');
+  if (step) {
+    const wrap = step.closest('[data-counter]');
+    const input = wrap?.querySelector('[data-counter-input]');
+    if (!input) return;
+    const max = Number(wrap.dataset.max) || 0;
+    const cur = parseInt(input.value, 10) || 0;
+    const delta = step.hasAttribute('data-counter-inc') ? 1 : -1;
+    input.value = String(Math.min(max, Math.max(0, cur + delta)));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return;
+  }
+  const btn = e.target.closest?.('[data-select-package]');
   if (!btn) return;
   const form = document.querySelector('[data-booking-form]');
   if (!form) return;

@@ -46,6 +46,47 @@ const current = () => (s.key ? byKey[s.key] : null);
 const isSource = (source) => current()?.source === source;
 const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
 
+/* ---------- title marquee ---------- */
+const watchedTitles = new WeakSet();
+const titleObserver = typeof ResizeObserver === 'undefined'
+  ? null
+  : new ResizeObserver((entries) => {
+      entries.forEach(({ target }) => {
+        if (target.dataset.title && target.clientWidth !== target._w) fitTitle(target);
+      });
+    });
+
+function fitTitle(el) {
+  const text = el.dataset.title ?? '';
+  const width = el.clientWidth;
+  el._w = width;
+  el.classList.remove('is-marquee');
+  el.style.removeProperty('--marquee-dur');
+  const wrap = document.createElement('span');
+  wrap.className = 'dmg-title';
+  const item = document.createElement('span');
+  item.className = 't';
+  item.textContent = text;
+  wrap.append(item);
+  el.replaceChildren(wrap);
+  if (!width || item.offsetWidth <= width) return;
+  el.classList.add('is-marquee');
+  const clone = item.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  wrap.append(clone);
+  el.style.setProperty('--marquee-dur', `${Math.max(10, item.offsetWidth / 35)}s`);
+}
+
+function setTitle(el, text) {
+  if (titleObserver && !watchedTitles.has(el)) {
+    watchedTitles.add(el);
+    titleObserver.observe(el);
+  }
+  if (el.dataset.title === text) return;
+  el.dataset.title = text;
+  fitTitle(el);
+}
+
 /* ---------- SoundCloud ---------- */
 const sc = { widget: null, promise: null, api: null, loadedUrl: null };
 
@@ -248,10 +289,11 @@ function render() {
   const pct = s.dur ? Math.min(1, s.pos / s.dur) : 0;
 
   if (t) {
-    all('[data-player-title]').forEach((el) => { el.textContent = t.title; });
+    all('[data-player-title]').forEach((el) => setTitle(el, t.title));
     setSrc($('[data-mini-cover]'), t.cover);
 
-    const panel = $('[data-stage]') || overlay;
+    const stageEl = $('[data-stage]');
+    const panel = stageEl && !stageEl.hidden ? stageEl : overlay;
     const q = (sel) => panel.querySelector(sel);
     setSrc(q('[data-ov-cover]'), t.cover);
     const list = listOf(t.source);
@@ -362,14 +404,14 @@ function setupMediaSession(t) {
   navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
 }
 
-async function playItem(key, { from } = {}) {
+async function playItem(key, { from, quiet } = {}) {
   const t = byKey[key];
   if (!t) return;
   emit('player:select', { key });
 
   if (s.key === key) {
     if (!s.playing) ctl(t.source).toggle();
-    if (from) emit('player:change', { key, from });
+    if (from) emit('player:change', { key, from, quiet });
     return;
   }
 
@@ -382,7 +424,8 @@ async function playItem(key, { from } = {}) {
   s.dur = 0;
   s.playing = false;
   render();
-  emit('player:change', { key, from });
+  emit('player:change', { key, from, quiet });
+  render();
 
   try {
     if (t.source === 'youtube') await ytPlay(t, token);
@@ -451,9 +494,11 @@ document.addEventListener('click', (e) => {
   const target = e.target;
   const trackBtn = target.closest?.('[data-play-track]');
   if (trackBtn) {
+    const key = trackBtn.dataset.playTrack;
+    const quiet = Boolean(trackBtn.closest('[data-quiet]')) && byKey[key]?.source === 'soundcloud';
     const body = trackBtn.classList.contains('tron-disc-btn') ? trackBtn.querySelector('.tron-disc-body') : null;
-    const from = body ? { rect: body.getBoundingClientRect(), node: body.cloneNode(true) } : null;
-    playItem(trackBtn.dataset.playTrack, { from });
+    const from = body && !quiet ? { rect: body.getBoundingClientRect(), node: body.cloneNode(true) } : null;
+    playItem(key, { from, quiet });
     return;
   }
   const t = current();

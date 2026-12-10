@@ -11,6 +11,7 @@ import { mxn } from '../lib/format.js';
 const cards = packages.filter((p) => !p.custom);
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const customWa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, ocupo una cotización personalizada para mi evento (boda, XV años, bautizo o graduación).')}`;
 ---
 <BaseLayout title="Contrátame | Paquetes y cotización — Impulse DMG" description="DJ para tu evento en CDMX: paquetes de 5 horas con cabina, audio y luces. Cotiza por WhatsApp o correo.">
   <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
@@ -58,30 +59,36 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
       <p class={label}>Eventos grandes</p>
       <h2 class={h2}>Bodas, XV años, bautizos y graduaciones</h2>
       <p class="mt-6 max-w-2xl text-lg text-muted">¿Evento de más de 150 personas o con montaje especial? Te armo una cotización a medida.</p>
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+        <button type="button" data-select-package="a-medida" class="bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Armar cotización personalizada</button>
+        <a href={customWa} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-6 py-3.5 text-center font-mono text-sm uppercase tracking-wider transition-colors hover:border-blue hover:text-blue">Pedir por WhatsApp</a>
+      </div>
     </div>
   </section>
 
   <section class="border-b border-line bg-navy px-6 py-20 lg:px-16 lg:py-24" id="reserva">
     <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
-      <div class="flex flex-col gap-8 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
-        <div>
-          <p class={label}>Solicita tu cotización</p>
-          <h2 class={h2}>Reserva tu fecha</h2>
-          <p class="mt-4 text-muted">Compárteme los detalles de tu evento y te respondo a la brevedad con disponibilidad y propuesta.</p>
-        </div>
+      <div class="lg:col-span-5">
+        <div class="flex flex-col gap-5 lg:sticky lg:top-[6.5rem] lg:max-h-[calc(100svh-7.5rem)] lg:overflow-y-auto lg:[scrollbar-width:none]">
+          <div>
+            <p class={label}>Solicita tu cotización</p>
+            <h2 class={h2}>Reserva tu fecha</h2>
+            <p class="mt-3 text-muted [@media(max-height:820px)]:hidden">Compárteme los detalles de tu evento y te respondo a la brevedad con disponibilidad y propuesta.</p>
+          </div>
 
-        <BoothVisual />
+          <BoothVisual />
 
-        <div class="space-y-4 border-t border-line pt-6">
-          <a class="flex items-center justify-between border border-line bg-ink p-4 transition-colors hover:border-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
-            <div><span class="block font-mono text-xs uppercase text-blue">WhatsApp directo</span><span>{site.contact.whatsappDisplay}</span></div>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a class="flex items-center justify-between border border-line bg-ink p-4 transition-colors hover:border-blue" href={`mailto:${site.contact.email}`}>
-            <div><span class="block font-mono text-xs uppercase text-blue">Correo electrónico</span><span>{site.contact.email}</span></div>
-            <span aria-hidden="true">✉</span>
-          </a>
-          <p class="font-mono text-xs uppercase text-muted">Precios en MXN. Pueden variar según fecha y ubicación.</p>
+          <div class="space-y-3 border-t border-line pt-5">
+            <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+              <div><span class="block font-mono text-xs uppercase text-blue">WhatsApp directo</span><span>{site.contact.whatsappDisplay}</span></div>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`mailto:${site.contact.email}`}>
+              <div><span class="block font-mono text-xs uppercase text-blue">Correo electrónico</span><span>{site.contact.email}</span></div>
+              <span aria-hidden="true">✉</span>
+            </a>
+            <p class="font-mono text-xs uppercase text-muted [@media(max-height:820px)]:hidden">Precios en MXN. Pueden variar según fecha y ubicación.</p>
+          </div>
         </div>
       </div>
 
