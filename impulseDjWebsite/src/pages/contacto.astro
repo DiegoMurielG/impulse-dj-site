@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/contrata/BookingForm.astro';
+import site from '../data/site.json';
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+---
+<BaseLayout title="Contacto y reservas | Impulse DMG" description="Contacta a Diego Muriel (Impulse DMG) para eventos, clubes y prensa en CDMX.">
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
+    <p class={label}>Booking directo · CDMX</p>
+    <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">Contacto y reservas</h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">Gestión directa para clubes, eventos privados y solicitudes de prensa.</p>
+  </section>
+
+  <section class="grid gap-12 border-b border-line px-6 py-16 lg:grid-cols-12 lg:px-16">
+    <div class="flex flex-col gap-8 lg:col-span-4">
+      <div><p class={label}>WhatsApp directo</p><a class="mt-2 block text-xl hover:text-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">{site.contact.whatsappDisplay}</a></div>
+      <div><p class={label}>Booking y management</p><a class="mt-2 block text-xl hover:text-blue" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></div>
+      <div><p class={label}>Prensa y promos</p><a class="mt-2 block text-xl hover:text-blue" href={`mailto:${site.contact.pressEmail}`}>{site.contact.pressEmail}</a></div>
+      <div class="flex flex-wrap gap-4 font-mono text-sm uppercase">
+        <a class="hover:text-blue" href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="hover:text-blue" href={site.social.soundcloud} target="_blank" rel="noopener noreferrer">SoundCloud</a>
+        <a class="hover:text-blue" href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="hover:text-blue" href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <p class={label}>Solicitud de fecha</p>
+      <h2 class="mt-3 mb-8 font-display text-3xl font-bold uppercase lg:text-4xl">Cuéntame de tu evento</h2>
+      <BookingForm />
+    </div>
+  </section>
+
+  <section class="px-6 py-16 lg:px-16">
+    <p class={label}>Condiciones de contratación</p>
+    <dl class="mt-8 grid gap-6 border-t border-line pt-8 md:grid-cols-2 lg:grid-cols-4">
+      <div><dt class="font-mono text-xs uppercase text-muted">Duración mínima</dt><dd class="mt-2">1 hora</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-muted">Anticipo</dt><dd class="mt-2">50% para apartar la fecha</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-muted">Cancelación</dt><dd class="mt-2">Con mínimo 7 días de aviso se permite reprogramar una vez sin costo; con menos aviso, el anticipo no se reembolsa.</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-muted">Cobertura</dt><dd class="mt-2">CDMX, zona metropolitana y otros estados (se cotiza)</dd></div>
+    </dl>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+{
+  "soundcloud": [
+    { "id": "drown-label", "title": "Drown Label DJ Contest Set", "keywords": ["techno", "tool house", "hard groove"], "url": "https://soundcloud.com/impulse_dmg/impulse-dmg-drown-label-dj-contest-set-techno-tool-house-hard-groove" },
+    { "id": "latin-tech", "title": "Latin & Tech House Mix", "keywords": ["latin house", "tech house"], "url": "https://soundcloud.com/impulse_dmg/latin-and-tech-house-mix-impulse" }
+  ],
+  "youtube": [
+    { "id": "fear-me", "title": "Fear Me ft. Nills", "keywords": ["original", "ft. Nills"], "videoId": "v07zeTn_rK4", "url": "https://www.youtube.com/watch?v=v07zeTn_rK4" }
+  ]
+}

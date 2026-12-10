@@ -1,0 +1,12 @@
+[
+  { "q": "¿Qué incluye el paquete básico?", "a": "DJ, controladora y cables durante 5 horas. Sin costo adicional: mesa (opcional), 2 biombos decorativos con enredadera, mantel y transporte dentro de la zona metropolitana de CDMX." },
+  { "q": "¿Qué diferencia hay entre los paquetes?", "a": "Cabina es solo DJ y equipo de mezcla. Cabina + Luces añade iluminación LED, ideal si el lugar ya tiene audio. Cabina + Audio añade la torre de audio y mezcladora. El completo incluye audio y luces." },
+  { "q": "¿Para cuántas personas sirve el audio?", "a": "La torre de audio cubre hasta 150 personas. Para eventos más grandes se cotiza audio adicional." },
+  { "q": "¿Cómo aparto mi fecha?", "a": "Una vez confirmada la disponibilidad y la cotización, la fecha se bloquea con un anticipo del 50%. El 50% restante se liquida el día del evento, antes de iniciar." },
+  { "q": "¿Cuál es la política de cancelación?", "a": "Con mínimo 7 días de aviso puedes reprogramar una vez sin costo, sujeto a disponibilidad. Con menos aviso, el anticipo no se reembolsa." },
+  { "q": "¿Puedo contratar más horas?", "a": "Sí. Cada paquete incluye 5 horas. Las horas extra se cotizan según el evento y se acuerdan por escrito antes de la fecha." },
+  { "q": "¿Hay cargo por transporte?", "a": "Dentro de la zona metropolitana, no. Para periferia (Santa Fe, Satélite y zonas alejadas) hay un cargo de $500 MXN. Para otros estados se cotiza aparte según traslado, equipo y hospedaje." },
+  { "q": "¿Qué necesito proporcionar en el lugar?", "a": "Un espacio protegido con acceso a corriente eléctrica y acceso para el montaje. Si contratas máquina de humo, confirma con el lugar que lo permite (detectores de humo).", "pending": false },
+  { "q": "¿Puedo pedir canciones o géneros específicos?", "a": "Sí. Antes del evento se acuerdan géneros, canciones obligatorias y canciones prohibidas. Durante el evento se atienden las peticiones de los invitados." },
+  { "q": "¿Qué pasa si falla el equipo?", "a": "", "pending": true }
+]

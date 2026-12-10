@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import venues from '../data/venues.json';
+import media from '../data/media.json';
+const sec = 'border-b border-line px-6 py-16 lg:px-16 lg:py-24';
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+---
+<BaseLayout title="Conóceme | Diego Muriel — Impulse DMG" description="Diego Muriel (Impulse DMG): DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos.">
+  <section class={sec} id="bio">
+    <p class={label}>CDMX · DJ & Productor</p>
+    <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">Diego Muriel · Impulse DMG</h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">Impulse DMG es DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos. Intensidad, ritmo y evolución constante.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#techno" class="bg-orange px-6 py-3 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Explorar trayectoria</a>
+      <a href="/contrata" data-route class="border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes</a>
+    </div>
+  </section>
+
+  <section class={`${sec} bg-navy`}>
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class={label}>01 // Bio completa</p>
+        <h2 class={h2}>Sonido sin barreras de género</h2>
+        <p class="mt-6 text-lg leading-relaxed text-muted">Diego Muriel, también conocido como Impulse DMG, es DJ y productor originario de la Ciudad de México. Su propuesta rompe barreras de género: va del melodic a lo más hard, fusionando la percusión bailable del house con los sonidos ácidos y potentes del techno para crear una experiencia inmersiva e hipnótica. Formado en G-Martell, representa a la nueva ola del talento mexicano: versátil, técnico y conectado con la escena electrónica emergente.</p>
+      </div>
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <div class="border border-line bg-ink p-6"><p class={label}>Formación</p><p class="mt-2">G-Martell · Producción de Música Electrónica y DJ (egreso: enero 2023).</p></div>
+        <div class="border border-line bg-ink p-6"><p class={label}>Equipo y cabina</p><p class="mt-2">Rekordbox y controladora Pioneer DDJ-400. Conocimiento de CDJs y mixers de uso común en clubes, con revisión previa de la cabina de cada recinto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class={sec} id="techno">
+    <p class={label}>02 // Línea principal</p>
+    <h2 class={h2}>Trayectoria Techno</h2>
+    <div class="mt-10 border-t border-line">
+      {venues.techno.map((v, i) => (
+        <div class="grid gap-2 border-b border-line py-5 md:grid-cols-12 md:items-center">
+          <span class="font-mono text-xs uppercase text-blue md:col-span-2">{String(i + 1).padStart(2, '0')} / Venue</span>
+          <h3 class="font-display text-xl font-bold uppercase md:col-span-4">{v.name}</h3>
+          <p class="text-muted md:col-span-6">{v.note}</p>
+        </div>
+      ))}
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {['Set en Bajo Mundo', 'Aniversario Subhaus', 'Subhaus Room', 'Coffee Rave MX', 'Kaie Café', 'Detalle de cabina'].map((t, i) => (
+        <div class="flex aspect-square flex-col justify-between border border-line p-6">
+          <span class="font-mono text-xs text-blue">{String(i + 1).padStart(2, '0')} / 06</span>
+          <p class="font-mono text-xs uppercase text-muted">Foto pendiente: {t}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-10 font-mono text-sm uppercase">Tarifa de lanzamiento desde $500–$750 MXN por set de 1 hora.</p>
+    <a href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Booking para club o bar')}`} class="mt-4 inline-flex border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Contactar para booking</a>
+  </section>
+
+  <section class={sec} id="musica">
+    <p class={label}>03 // Mixes y tracks</p>
+    <h2 class={h2}>Muestra sonora</h2>
+    <!-- Sprint 3: aquí van los carruseles de vinilos y el reproductor real -->
+    <ul class="mt-10 border-t border-line">
+      {[...media.soundcloud.map((m) => ({ ...m, src: 'SoundCloud' })), ...media.youtube.map((m) => ({ ...m, src: 'YouTube' }))].map((m) => (
+        <li class="flex flex-wrap items-center justify-between gap-4 border-b border-line py-5">
+          <div><p class="font-mono text-xs uppercase text-blue">{m.src}</p><p class="font-display text-xl font-bold uppercase">{m.title}</p></div>
+          <a href={m.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase underline hover:text-blue">Escuchar ↗</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class={sec} id="urbano">
+    <p class={label}>04 // Línea secundaria</p>
+    <h2 class={h2}>Trayectoria urbana</h2>
+    <p class="mt-6 max-w-2xl text-lg text-muted">{venues.urbano[0].name}: {venues.urbano[0].note}</p>
+    <div class="mt-10 grid gap-6 sm:grid-cols-3">
+      {['Perreo Ensueño ed. 1', 'Perreo Ensueño ed. 2', 'Pista con ~300 asistentes'].map((t, i) => (
+        <div class="flex aspect-square flex-col justify-between border border-line p-6">
+          <span class="font-mono text-xs text-blue">{String(i + 1).padStart(2, '0')} / 03</span>
+          <p class="font-mono text-xs uppercase text-muted">Foto pendiente: {t}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class={sec} id="recintos">
+    <p class={label}>05 // Historial de venues</p>
+    <h2 class={h2}>Recintos</h2>
+    <ul class="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-8 font-display text-xl font-bold uppercase sm:grid-cols-2 lg:grid-cols-3">
+      {venues.others.map((v) => <li>{v}</li>)}
+    </ul>
+  </section>
+
+  <section class="px-6 py-16 lg:px-16" id="contratar">
+    <p class={label}>06 // Conecta y reserva</p>
+    <h2 class={h2}>Escucha y contrata</h2>
+    <div class="mt-8 flex flex-wrap gap-6 font-mono text-sm uppercase">
+      <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.soundcloud} target="_blank" rel="noopener noreferrer">SoundCloud</a>
+      <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+    <a href="/contrata" data-route class="mt-10 inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver paquetes para eventos</a>
+  </section>
+</BaseLayout>

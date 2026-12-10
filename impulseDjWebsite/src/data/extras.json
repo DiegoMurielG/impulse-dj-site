@@ -1,0 +1,9 @@
+[
+  { "id": "luces", "name": "Luces", "price": 800, "unit": "", "note": "4 tiras LED de un color + 1 cabeza LED sensible a la música. Se agrega a Cabina o Cabina + Audio.", "max": 1 },
+  { "id": "humo", "name": "Máquina de humo", "price": 1200, "unit": "", "note": "Solo si el lugar lo permite. Confirma con el venue antes del evento.", "max": 1 },
+  { "id": "techo", "name": "Techo plegable 4×4 para cabina", "price": 600, "unit": "", "note": "Protege al DJ y al equipo. Solo en exterior. No sustituye una carpa para invitados.", "max": 1 },
+  { "id": "lona", "name": "Lona 3×4 adicional", "price": 400, "unit": "c/u", "note": "Sombra extra o cierre lateral. Máximo 3 piezas.", "max": 3 },
+  { "id": "transporte", "name": "Transporte a periferia", "price": 500, "unit": "", "note": "Santa Fe, Satélite y zonas alejadas del área metropolitana.", "max": 1 },
+  { "id": "hora-extra", "name": "Hora extra", "price": null, "unit": "", "note": "Disponible. Se cotiza por evento.", "max": 0 },
+  { "id": "otros", "name": "Audio para más de 150 personas, luces adicionales o viajes a otro estado", "price": null, "unit": "", "note": "Se cotiza aparte.", "max": 0 }
+]

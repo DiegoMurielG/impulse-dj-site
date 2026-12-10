@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PackageRow from '../components/contrata/PackageRow.astro';
+import Faq from '../components/contrata/Faq.astro';
+import BookingForm from '../components/contrata/BookingForm.astro';
+import packages from '../data/packages.json';
+import extras from '../data/extras.json';
+import { mxn } from '../lib/format.js';
+---
+<BaseLayout title="Contrátame | Paquetes y cotización — Impulse DMG" description="DJ para tu evento en CDMX: paquetes de 5 horas con cabina, audio y luces. Cotiza por WhatsApp o correo.">
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">Booking · CDMX</p>
+    <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para tu evento</h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">Música en vivo, cabina profesional y producción adaptada a tu espacio en CDMX.</p>
+    <a href="#reserva" class="mt-8 inline-flex bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Reservar mi fecha</a>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="paquetes">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">01 // Tarifa base · 5 horas</p>
+    <h2 class="mt-3 font-display text-4xl font-bold uppercase lg:text-5xl">Paquetes de servicio</h2>
+    <div class="mt-10 border-t border-line">
+      {packages.map((pkg) => <PackageRow pkg={pkg} />)}
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16" id="extras">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">02 // Adicionales y logística</p>
+    <h2 class="mt-3 font-display text-4xl font-bold uppercase lg:text-5xl">Extras y cargos</h2>
+    <div class="mt-10 border-t border-line">
+      {extras.map((e) => (
+        <div class="grid gap-2 border-b border-line py-5 md:grid-cols-12 md:items-center">
+          <h3 class="font-display text-lg font-bold uppercase md:col-span-5">{e.name}</h3>
+          <p class="text-sm text-muted md:col-span-5">{e.note}</p>
+          <p class="font-mono text-sm uppercase md:col-span-2 md:text-right">{e.price !== null ? `${mxn(e.price)} MXN ${e.unit}` : 'Cotizar'}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="eventos-grandes">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">03 // Eventos grandes</p>
+    <h2 class="mt-3 font-display text-4xl font-bold uppercase lg:text-5xl">Bodas, XV años, bautizos y graduaciones</h2>
+    <p class="mt-6 max-w-2xl text-lg text-muted">¿Evento de más de 150 personas o con montaje especial? Te armo una cotización a medida.</p>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="reserva">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">04 // Solicita tu cotización</p>
+    <h2 class="mt-3 font-display text-4xl font-bold uppercase lg:text-5xl">Reserva tu fecha</h2>
+    <p class="mt-4 max-w-2xl text-muted">Cuéntame los detalles de tu evento y te respondo con disponibilidad y propuesta.</p>
+    <div class="mt-10 grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7"><BookingForm /></div>
+      <aside class="lg:col-span-5" id="cabina-visual" aria-hidden="true"></aside>
+    </div>
+    <p class="mt-8 font-mono text-xs uppercase text-muted">Precios en MXN. Pueden variar según fecha y ubicación.</p>
+  </section>
+
+  <section class="px-6 py-16 lg:px-16" id="faq">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue">05 // Dudas comunes</p>
+    <h2 class="mt-3 mb-10 font-display text-4xl font-bold uppercase lg:text-5xl">Preguntas frecuentes</h2>
+    <Faq />
+  </section>
+</BaseLayout>

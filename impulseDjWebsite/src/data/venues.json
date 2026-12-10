@@ -1,0 +1,12 @@
+{
+  "techno": [
+    { "name": "Bajo Mundo", "note": "2 takeovers. El aniversario de Subhaus llenó la mitad del recinto." },
+    { "name": "Subhaus Room", "note": "" },
+    { "name": "Coffee Rave MX", "note": "" },
+    { "name": "Kaie Café", "note": "" }
+  ],
+  "urbano": [
+    { "name": "Perreo Ensueño", "note": "Ediciones 1 y 2. Alrededor de 300 asistentes en la primera." }
+  ],
+  "others": ["Multiforo 246", "Janis Roma", "Sono Rooftop", "MrDuck", "Mamba", "Leña del Mar", "Sonora Black", "Carpe GYM", "Evento universitario en CU"]
+}

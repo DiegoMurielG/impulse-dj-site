@@ -1,0 +1,61 @@
+---
+import packages from '../../data/packages.json';
+import extras from '../../data/extras.json';
+import { mxn } from '../../lib/format.js';
+const priced = extras.filter((e) => e.price !== null);
+const def = packages.find((p) => p.recommended) ?? packages[0];
+const field = 'w-full border border-line-strong bg-ink px-3.5 py-3 text-sm focus:border-blue focus:outline-none';
+const label = 'mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted';
+---
+<form id="booking-form" data-booking-form action="/api/contact.php" method="post" class="grid gap-5">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div><label class={label} for="nombre">Nombre</label><input class={field} id="nombre" name="nombre" required placeholder="Tu nombre completo" /></div>
+    <div><label class={label} for="whatsapp">WhatsApp</label><input class={field} id="whatsapp" name="whatsapp" type="tel" required placeholder="55 1234 5678" /></div>
+    <div><label class={label} for="fecha">Fecha</label><input class={field} id="fecha" name="fecha" type="date" required /></div>
+    <div><label class={label} for="tipo">Tipo de evento</label><input class={field} id="tipo" name="tipo" required placeholder="Cumpleaños, boda, corporativo…" /></div>
+    <div><label class={label} for="zona">Ciudad / zona</label><input class={field} id="zona" name="zona" required placeholder="Ej. Roma Norte, CDMX" /></div>
+    <div><label class={label} for="aforo">Aforo estimado</label><input class={field} id="aforo" name="aforo" type="number" min="1" placeholder="Ej. 80" /></div>
+  </div>
+
+  <div>
+    <label class={label} for="paquete">Paquete</label>
+    <select class={field} id="paquete" name="paquete">
+      {packages.map((p) => (
+        <option value={p.id} data-price={p.price} data-lights={p.hasLights} selected={p.id === def.id}>
+          {p.name} — {mxn(p.price)} MXN / {p.hours} h{p.recommended ? ' (recomendado)' : ''}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <fieldset>
+    <legend class={label}>Extras</legend>
+    <div class="grid gap-3 sm:grid-cols-2">
+      {priced.map((e) => e.max > 1 ? (
+        <label class="flex items-center justify-between gap-3 border border-line px-3.5 py-3 text-sm">
+          <span>{e.name} (+{mxn(e.price)} c/u)</span>
+          <input type="number" name={`extra-${e.id}`} data-price={e.price} min="0" max={e.max} value="0" class="w-16 border border-line-strong bg-ink px-2 py-1" />
+        </label>
+      ) : (
+        <label class="flex items-center gap-3 border border-line px-3.5 py-3 text-sm">
+          <input type="checkbox" name={`extra-${e.id}`} value="1" data-price={e.price} />
+          <span>{e.name} (+{mxn(e.price)})</span>
+        </label>
+      ))}
+      <p class="text-sm text-muted sm:col-span-2">Hora extra: se cotiza por evento.</p>
+    </div>
+  </fieldset>
+
+  <div><label class={label} for="mensaje">Mensaje</label><textarea class={field} id="mensaje" name="mensaje" rows="3" placeholder="Horarios, géneros musicales o requerimientos especiales…"></textarea></div>
+
+  <div class="flex flex-col gap-1 border-t border-line pt-5">
+    <p class="font-display text-2xl font-bold uppercase">Total estimado <span data-total>{mxn(def.price)}</span> MXN</p>
+    <p class="text-xs text-muted">Estimado. La cotización final se confirma por WhatsApp.</p>
+  </div>
+
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <button type="submit" class="bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Enviar solicitud de cotización</button>
+    <button type="button" data-whatsapp class="border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider transition-colors hover:border-blue hover:text-blue">Enviar por WhatsApp</button>
+  </div>
+</form>

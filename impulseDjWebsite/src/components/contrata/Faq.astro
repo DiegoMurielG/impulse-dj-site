@@ -1,0 +1,15 @@
+---
+import faq from '../../data/faq.json';
+const items = faq.filter((f) => !f.pending);
+---
+<div class="border-t border-line">
+  {items.map((f, i) => (
+    <details class="group border-b border-line py-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold uppercase">
+        <span>{i + 1}. {f.q}</span>
+        <span aria-hidden="true" class="font-mono transition-transform group-open:rotate-45">+</span>
+      </summary>
+      <p class="mt-4 max-w-3xl text-muted">{f.a}</p>
+    </details>
+  ))}
+</div>
