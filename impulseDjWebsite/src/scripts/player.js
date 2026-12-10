@@ -29,9 +29,9 @@ const s = {
   volume: initialVolume,
   lastVolume: initialVolume,
   seeking: false,
-  expanded: false,
-  lastFocus: null,
+  stageVisible: false,
 };
+let req = 0;
 
 const $ = (sel) => document.querySelector(sel);
 const all = (sel) => document.querySelectorAll(sel);
@@ -42,6 +42,7 @@ const fmt = (ms) => {
 };
 const current = () => (s.key ? byKey[s.key] : null);
 const isSource = (source) => current()?.source === source;
+const emit = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
 
 /* ---------- SoundCloud ---------- */
 const sc = { widget: null, promise: null, api: null, loadedUrl: null };
@@ -64,7 +65,7 @@ function scGet(url) {
     const iframe = document.createElement('iframe');
     iframe.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&auto_play=false&visual=false&show_comments=false`;
     iframe.title = 'Audio de SoundCloud';
-    iframe.allow = 'autoplay';
+    iframe.allow = 'autoplay; encrypted-media';
     iframe.tabIndex = -1;
     iframe.setAttribute('aria-hidden', 'true');
     iframe.className = 'pointer-events-none fixed -left-[9999px] top-0 h-[166px] w-[300px]';
@@ -74,7 +75,10 @@ function scGet(url) {
     sc.loadedUrl = url;
     const E = window.SC.Widget.Events;
     w.bind(E.PLAY, () => {
-      if (!isSource('soundcloud')) return;
+      if (!isSource('soundcloud')) {
+        w.pause();
+        return;
+      }
       s.playing = true;
       w.getDuration((d) => { s.dur = d; render(); });
       render();
@@ -96,8 +100,9 @@ function scGet(url) {
   return sc.promise;
 }
 
-async function scPlay(t) {
+async function scPlay(t, token) {
   const w = await scGet(t.url);
+  if (token !== req) return;
   if (sc.loadedUrl === t.url) w.play();
   else {
     sc.loadedUrl = t.url;
@@ -129,8 +134,11 @@ function ytTick() {
 }
 
 function ytState(e) {
-  if (!isSource('youtube')) return;
   const S = window.YT.PlayerState;
+  if (!isSource('youtube')) {
+    if (e.data === S.PLAYING) yt.player?.pauseVideo?.();
+    return;
+  }
   if (e.data === S.PLAYING) {
     s.playing = true;
     clearInterval(yt.timer);
@@ -147,7 +155,11 @@ function ytState(e) {
 function ytGet(videoId) {
   yt.promise ??= (async () => {
     await ytLoadApi();
-    const mount = $('[data-yt-mount]');
+    const holder = $('[data-yt-holder]');
+    if (!holder) throw new Error('no video stage');
+    const mount = document.createElement('div');
+    mount.className = 'h-full w-full';
+    holder.replaceChildren(mount);
     return new Promise((resolve) => {
       const p = new window.YT.Player(mount, {
         width: '100%',
@@ -172,13 +184,22 @@ function ytGet(videoId) {
   return yt.promise;
 }
 
-async function ytPlay(t) {
+async function ytPlay(t, token) {
   const p = await ytGet(t.videoId);
+  if (token !== req) return;
   if (yt.loaded === t.videoId) p.playVideo();
   else {
     yt.loaded = t.videoId;
     p.loadVideoById(t.videoId);
   }
+}
+
+function destroyYt() {
+  clearInterval(yt.timer);
+  try { yt.player?.destroy?.(); } catch { /* ignore */ }
+  yt.player = null;
+  yt.promise = null;
+  yt.loaded = null;
 }
 
 /* ---------- engine control ---------- */
@@ -203,6 +224,7 @@ const ctl = (source) => (source === 'youtube' ? ytCtl : scCtl);
 
 /* ---------- render ---------- */
 let renderedKey = null;
+let renderedStage = null;
 
 function setSrc(img, src) {
   if (img && img.getAttribute('src') !== src) img.src = src;
@@ -210,15 +232,10 @@ function setSrc(img, src) {
 
 function render() {
   const mini = $('[data-mini]');
-  const overlay = $('[data-overlay]');
-  if (!mini || !overlay) return;
-
+  if (!mini) return;
   const t = current();
-  if (!t) s.expanded = false;
-  mini.hidden = !t || s.expanded;
-  overlay.hidden = !(t && s.expanded);
-  document.documentElement.classList.toggle('player-open', Boolean(t) && s.expanded);
-  $('[data-whatsapp-fab]')?.style.setProperty('transform', t && !s.expanded ? 'translateY(-72px)' : '');
+  mini.hidden = !t || s.stageVisible;
+  $('[data-whatsapp-fab]')?.style.setProperty('transform', t && !s.stageVisible ? 'translateY(-72px)' : '');
   document.body.style.paddingBottom = t ? '72px' : '';
 
   const pct = s.dur ? Math.min(1, s.pos / s.dur) : 0;
@@ -228,33 +245,35 @@ function render() {
     setSrc($('[data-mini-cover]'), t.cover);
     setSrc($('[data-ov-cover]'), t.cover);
 
-    const list = listOf(t.source);
-    const i = list.findIndex((x) => x.key === t.key);
-    const prev = list[(i - 1 + list.length) % list.length];
-    const next = list[(i + 1) % list.length];
-    $('[data-side-prev-title]').textContent = prev.title;
-    $('[data-side-next-title]').textContent = next.title;
-    setSrc($('[data-side-prev-img]'), prev.cover);
-    setSrc($('[data-side-next-img]'), next.cover);
-    $('[data-ov-pos]').textContent = `${pad(i + 1)} / ${pad(list.length)}`;
+    const stage = $('[data-stage]');
+    if (stage) {
+      const list = listOf(t.source);
+      const i = list.findIndex((x) => x.key === t.key);
+      const prev = list[(i - 1 + list.length) % list.length];
+      const next = list[(i + 1) % list.length];
+      $('[data-side-prev-title]').textContent = prev.title;
+      $('[data-side-next-title]').textContent = next.title;
+      setSrc($('[data-side-prev-img]'), prev.cover);
+      setSrc($('[data-side-next-img]'), next.cover);
+      $('[data-ov-pos]').textContent = `${pad(i + 1)} / ${pad(list.length)}`;
 
-    if (renderedKey !== t.key) {
-      renderedKey = t.key;
-      const wrap = $('[data-ov-keywords]');
-      wrap.replaceChildren(
-        ...(t.keywords ?? []).map((kw) => {
-          const chip = document.createElement('span');
-          chip.className = 'rounded-full border border-navy px-3 py-1 font-mono text-[11px] uppercase text-navy';
-          chip.textContent = kw;
-          return chip;
-        })
-      );
-      $('[data-ov-link]').href = t.url;
-      $('[data-ov-link-text]').textContent = t.source === 'soundcloud' ? 'Escuchar en SoundCloud ↗' : 'Ver en YouTube ↗';
+      if (renderedKey !== t.key || renderedStage !== stage) {
+        renderedKey = t.key;
+        renderedStage = stage;
+        $('[data-ov-keywords]').replaceChildren(
+          ...(t.keywords ?? []).map((kw) => {
+            const chip = document.createElement('span');
+            chip.className = 'rounded-full border border-navy px-3 py-1 font-mono text-[11px] uppercase text-navy';
+            chip.textContent = kw;
+            return chip;
+          })
+        );
+        $('[data-ov-link]').href = t.url;
+        $('[data-ov-link-text]').textContent = t.source === 'soundcloud' ? 'Escuchar en SoundCloud ↗' : 'Ver en YouTube ↗';
+      }
+      $('[data-ov-disc]').hidden = t.source === 'youtube';
+      $('[data-ov-yt]').hidden = t.source !== 'youtube';
     }
-
-    $('[data-ov-disc]').hidden = t.source === 'youtube';
-    $('[data-ov-yt]').hidden = t.source !== 'youtube';
 
     all('[data-player-toggle]').forEach((b) => {
       b.querySelector('[data-icon-play]')?.classList.toggle('hidden', s.playing);
@@ -313,21 +332,6 @@ function render() {
 }
 
 /* ---------- actions ---------- */
-function setExpanded(v) {
-  if (v === s.expanded) return;
-  s.expanded = v;
-  if (v) s.lastFocus = document.activeElement;
-  render();
-  if (v) $('[data-player-minimize]')?.focus();
-  else s.lastFocus?.focus?.();
-}
-
-function minimize() {
-  const t = current();
-  if (t?.source === 'youtube' && s.playing) ytCtl.pause();
-  setExpanded(false);
-}
-
 function setupMediaSession(t) {
   if (!('mediaSession' in navigator) || !t) return;
   navigator.mediaSession.metadata = new MediaMetadata({
@@ -341,34 +345,39 @@ function setupMediaSession(t) {
   navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
 }
 
-async function playItem(key, { open } = {}) {
+async function playItem(key, { from } = {}) {
   const t = byKey[key];
   if (!t) return;
+  emit('player:select', { key });
 
   if (s.key === key) {
-    if (open) setExpanded(true);
-    ctl(t.source).toggle();
+    if (!s.playing) ctl(t.source).toggle();
+    if (from) emit('player:change', { key, from });
     return;
   }
 
   const prev = current();
   if (prev && prev.source !== t.source) ctl(prev.source).pause();
 
+  const token = ++req;
   s.key = key;
   s.pos = 0;
   s.dur = 0;
   s.playing = false;
   render();
-  if (open || t.source === 'youtube') setExpanded(true);
+  emit('player:change', { key, from });
 
   try {
-    if (t.source === 'youtube') await ytPlay(t);
-    else await scPlay(t);
-    setupMediaSession(t);
+    if (t.source === 'youtube') await ytPlay(t, token);
+    else await scPlay(t, token);
+    if (token === req) setupMediaSession(t);
   } catch {
-    s.key = null;
-    s.playing = false;
-    render();
+    if (token === req) {
+      s.key = null;
+      s.playing = false;
+      render();
+      emit('player:close');
+    }
   }
 }
 
@@ -392,15 +401,16 @@ function onEnded() {
 }
 
 function closePlayer() {
-  const t = current();
-  if (t) ctl(t.source).pause();
-  clearInterval(yt.timer);
+  req++;
+  scCtl.pause();
+  ytCtl.pause();
+  destroyYt();
   s.key = null;
   s.playing = false;
   s.pos = 0;
   s.dur = 0;
-  setExpanded(false);
   render();
+  emit('player:close');
 }
 
 function setVolume(v) {
@@ -423,11 +433,9 @@ document.addEventListener('click', (e) => {
   const target = e.target;
   const trackBtn = target.closest?.('[data-play-track]');
   if (trackBtn) {
-    if (trackBtn.classList.contains('tron-disc-btn') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      trackBtn.classList.add('is-throwing');
-      setTimeout(() => trackBtn.classList.remove('is-throwing'), 300);
-    }
-    playItem(trackBtn.dataset.playTrack, { open: true });
+    const body = trackBtn.classList.contains('tron-disc-btn') ? trackBtn.querySelector('.tron-disc-body') : null;
+    const from = body ? { rect: body.getBoundingClientRect(), node: body.cloneNode(true) } : null;
+    playItem(trackBtn.dataset.playTrack, { from });
     return;
   }
   const t = current();
@@ -435,8 +443,6 @@ document.addEventListener('click', (e) => {
   else if (target.closest?.('[data-player-prev]') || target.closest?.('[data-side-prev]')) step(-1);
   else if (target.closest?.('[data-player-next]') || target.closest?.('[data-side-next]')) step(1);
   else if (target.closest?.('[data-player-mute]')) toggleMute();
-  else if (target.closest?.('[data-player-expand]')) { if (t) setExpanded(true); }
-  else if (target.closest?.('[data-player-minimize]')) minimize();
   else if (target.closest?.('[data-player-close]')) closePlayer();
 });
 
@@ -466,27 +472,15 @@ document.addEventListener('change', (e) => {
   render();
 });
 
-document.addEventListener('keydown', (e) => {
-  if (!s.expanded) return;
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    minimize();
-    return;
-  }
-  if (e.key !== 'Tab') return;
-  const overlay = $('[data-overlay]');
-  const focusable = [...overlay.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])')].filter((el) => el.offsetParent !== null);
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (e.shiftKey && document.activeElement === first) {
-    e.preventDefault();
-    last.focus();
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault();
-    first.focus();
-  }
+document.addEventListener('stage:visibility', (e) => {
+  s.stageVisible = Boolean(e.detail?.visible);
+  render();
 });
 
-document.addEventListener('page:ready', render);
+document.addEventListener('page:ready', () => {
+  if (isSource('youtube') && !$('[data-stage]')) closePlayer();
+  else render();
+});
+
+window.dmgPlayer = { key: () => s.key };
 render();

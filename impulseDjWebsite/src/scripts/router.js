@@ -132,3 +132,9 @@ window.addEventListener('popstate', () => {
   if (normalize(location.pathname) === currentPath) return;
   go(location.href, { push: false });
 });
+
+window.dmgGo = (href) => {
+  const url = new URL(href, location.href);
+  if (normalize(url.pathname) === currentPath) scrollToHash(url.hash);
+  else go(url.href);
+};

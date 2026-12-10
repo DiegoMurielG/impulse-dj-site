@@ -1,6 +1,6 @@
 {
   "fallbackCover": "/brand/logo.svg",
-  "placeholders": { "soundcloud": 2, "youtube": 2 },
+  "placeholders": { "soundcloud": 5, "youtube": 6 },
   "soundcloud": [
     { "id": "drown-label", "title": "Drown Label DJ Contest Set", "keywords": ["techno", "tool house", "hard groove"], "url": "https://soundcloud.com/impulse_dmg/impulse-dmg-drown-label-dj-contest-set-techno-tool-house-hard-groove" },
     { "id": "latin-tech", "title": "Latin & Tech House Mix", "keywords": ["latin house", "tech house"], "url": "https://soundcloud.com/impulse_dmg/latin-and-tech-house-mix-impulse" }

@@ -11,13 +11,14 @@ const slots = [
     const key = `${source}:${t.id}`;
     return { ...t, key, cover: generated.covers?.[key] || FALLBACK, num: `${pad(i + 1)} / ${pad(total)}` };
   }),
-  ...Array.from({ length: placeholders }, (_, i) => ({ placeholder: true, key: `ph-${source}-${i}`, title: 'PRÓXIMAMENTE', num: '' })),
+  ...Array.from({ length: placeholders }, (_, i) => ({ placeholder: true, title: 'PRÓXIMAMENTE', num: '' })),
 ];
 const chevron = (d) => `<svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const arrowBtn = 'absolute z-10 hidden h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-paper bg-ink text-paper transition-colors hover:border-blue hover:text-blue sm:flex';
 const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
+const copies = [0, 1, 2];
 ---
-<div class="w-full space-y-4" data-carousel={source} role="region" aria-roledescription="carousel" aria-label={`Muestra sonora: ${title}`}>
+<div class="w-full space-y-4" data-carousel={source} data-count={slots.length} data-real={total} role="region" aria-roledescription="carousel" aria-label={`Muestra sonora: ${title}`}>
   <div class="flex items-center justify-between">
     <span class="font-mono text-sm uppercase">{title}</span>
     <span class="font-mono text-xs uppercase text-blue" data-carousel-counter>01 / {pad(total)}</span>
@@ -27,12 +28,13 @@ const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
     <button type="button" data-carousel-prev aria-label="Anterior" class={`${arrowBtn} left-0`} set:html={chevron('m15 6-6 6 6 6')}></button>
     <div class="tron-carousel-wrap">
       <div class="tron-track" data-carousel-track>
-        {slots.map((t) => (
-          <div class="tron-slide">
+        {copies.map((copy) => slots.map((t, idx) => (
+          <div class="tron-slide" data-copy={copy} data-idx={idx} data-key={t.placeholder ? undefined : t.key} aria-hidden={copy === 1 ? undefined : 'true'}>
             <button
               type="button"
               class="tron-disc-btn"
               disabled={t.placeholder}
+              tabindex={copy === 1 ? undefined : -1}
               data-play-track={t.placeholder ? undefined : t.key}
               aria-label={t.placeholder ? 'Próximamente' : `Reproducir ${t.title}`}
             >
@@ -58,7 +60,7 @@ const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
               </div>
             </div>
           </div>
-        ))}
+        )))}
       </div>
     </div>
     <button type="button" data-carousel-next aria-label="Siguiente" class={`${arrowBtn} right-0`} set:html={chevron('m9 6 6 6-6 6')}></button>

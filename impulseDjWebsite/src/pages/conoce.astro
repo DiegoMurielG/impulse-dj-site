@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DiscCarousel from '../components/conoce/DiscCarousel.astro';
+import PlayerStage from '../components/conoce/PlayerStage.astro';
 import site from '../data/site.json';
 import venues from '../data/venues.json';
 import media from '../data/media.json';
@@ -55,12 +56,15 @@ const latin = media.soundcloud.find((m) => m.id === 'latin-tech');
       ))}
     </div>
 
-    <div class="mt-16" id="muestra-sonora">
+    <div class="mt-16 scroll-mt-24" id="muestra-sonora">
       <p class={label}>Mixes y tracks</p>
       <h3 class="mt-3 font-display text-4xl font-extrabold uppercase lg:text-5xl">Muestra sonora</h3>
-      <div class="mt-12 space-y-16">
-        <DiscCarousel source="soundcloud" title="SoundCloud" items={media.soundcloud} placeholders={media.placeholders?.soundcloud ?? 0} />
-        <DiscCarousel source="youtube" title="YouTube" items={media.youtube} placeholders={media.placeholders?.youtube ?? 0} />
+      <div class="mt-12">
+        <PlayerStage />
+        <div data-carousels class="scroll-mt-24 space-y-16">
+          <DiscCarousel source="soundcloud" title="SoundCloud" items={media.soundcloud} placeholders={media.placeholders?.soundcloud ?? 0} />
+          <DiscCarousel source="youtube" title="YouTube" items={media.youtube} placeholders={media.placeholders?.youtube ?? 0} />
+        </div>
       </div>
     </div>
 
