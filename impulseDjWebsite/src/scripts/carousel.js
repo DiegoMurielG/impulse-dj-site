@@ -1,4 +1,6 @@
 const registry = new Set();
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
 function initCarousel(root) {
   const track = root.querySelector('[data-carousel-track]');
@@ -14,7 +16,13 @@ function initCarousel(root) {
   const left = (el) => el.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
   const centerScroll = (el) => left(el) - (track.clientWidth - el.offsetWidth) / 2;
   const period = () => left(slides[N]) - left(slides[0]);
-  const stepSize = () => (slides[1] ? left(slides[1]) - left(slides[0]) : 284);
+
+  let currentIdx = 0;
+  let glideRaf = 0;
+  let glideIdx = null;
+  let down = false;
+  let moved = false;
+  let idle = 0;
 
   function update() {
     const rect = track.getBoundingClientRect();
@@ -26,6 +34,7 @@ function initCarousel(root) {
       const d = Math.abs(r.left + r.width / 2 - center);
       if (d < bestDist) { bestDist = d; best = i; }
     });
+    currentIdx = best;
     slides.forEach((el, i) => {
       const diff = i - best;
       el.dataset.pos = diff === 0 ? 'center' : diff === -1 ? 'left' : diff === 1 ? 'right' : diff < -1 ? 'far-left' : 'far-right';
@@ -37,6 +46,7 @@ function initCarousel(root) {
   }
 
   function recenter() {
+    if (glideRaf || down) return;
     const S = period();
     const L1 = centerScroll(slides[N]);
     const x = track.scrollLeft;
@@ -44,18 +54,59 @@ function initCarousel(root) {
     if (x < L1 - S / 2) shift = S;
     else if (x >= L1 + S / 2) shift = -S;
     if (!shift) return;
-    track.style.scrollSnapType = 'none';
-    track.style.scrollBehavior = 'auto';
+    track.classList.add('is-recentering');
     track.scrollLeft = x + shift;
-    requestAnimationFrame(() => {
-      track.style.scrollSnapType = '';
-      track.style.scrollBehavior = '';
-      update();
-    });
+    update();
+    requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('is-recentering')));
+  }
+
+  function stopGlide() {
+    if (!glideRaf) return;
+    cancelAnimationFrame(glideRaf);
+    glideRaf = 0;
+    glideIdx = null;
+    track.classList.remove('is-gliding');
+  }
+
+  function glideTo(el, duration = 520) {
+    cancelAnimationFrame(glideRaf);
+    const to = centerScroll(el);
+    const from = track.scrollLeft;
+    const dist = to - from;
+    track.classList.add('is-gliding');
+    if (Math.abs(dist) < 1 || reduceMotion()) {
+      track.scrollLeft = to;
+      glideRaf = 0;
+      glideIdx = null;
+      requestAnimationFrame(() => track.classList.remove('is-gliding'));
+      setTimeout(recenter, 60);
+      return;
+    }
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / duration);
+      track.scrollLeft = from + dist * easeOutQuart(t);
+      if (t < 1) {
+        glideRaf = requestAnimationFrame(tick);
+        return;
+      }
+      track.scrollLeft = to;
+      glideRaf = 0;
+      glideIdx = null;
+      track.classList.remove('is-gliding');
+      setTimeout(recenter, 60);
+    };
+    glideRaf = requestAnimationFrame(tick);
+  }
+
+  function step(dir) {
+    const base = glideIdx ?? currentIdx;
+    const idx = Math.min(slides.length - 1, Math.max(0, base + dir));
+    glideIdx = idx;
+    glideTo(slides[idx]);
   }
 
   let raf = 0;
-  let idle = 0;
   track.addEventListener('scroll', () => {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(update);
@@ -63,14 +114,16 @@ function initCarousel(root) {
     idle = setTimeout(recenter, 140);
   }, { passive: true });
 
-  root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => track.scrollBy({ left: -stepSize(), behavior: 'smooth' }));
-  root.querySelector('[data-carousel-next]')?.addEventListener('click', () => track.scrollBy({ left: stepSize(), behavior: 'smooth' }));
+  root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => step(-1));
+  root.querySelector('[data-carousel-next]')?.addEventListener('click', () => step(1));
 
-  let down = false;
-  let moved = false;
+  track.addEventListener('wheel', stopGlide, { passive: true });
+  track.addEventListener('touchstart', stopGlide, { passive: true });
+
   let startX = 0;
   let startLeft = 0;
   track.addEventListener('pointerdown', (e) => {
+    stopGlide();
     if (e.pointerType !== 'mouse') return;
     down = true;
     moved = false;
@@ -111,7 +164,8 @@ function initCarousel(root) {
     if (!btn) return;
     e.preventDefault();
     btn.focus({ preventScroll: true });
-    track.scrollTo({ left: centerScroll(sibling), behavior: 'smooth' });
+    glideIdx = slides.indexOf(sibling);
+    glideTo(sibling);
   });
 
   function centerOn(key) {
@@ -124,19 +178,18 @@ function initCarousel(root) {
       const d = Math.abs(centerScroll(el) - cur);
       if (d < bestDist) { bestDist = d; best = el; }
     });
-    track.scrollTo({ left: centerScroll(best), behavior: 'smooth' });
+    glideIdx = slides.indexOf(best);
+    glideTo(best, 650);
     return true;
   }
 
   registry.add({ root, centerOn });
 
   requestAnimationFrame(() => {
-    track.style.scrollBehavior = 'auto';
-    track.style.scrollSnapType = 'none';
+    track.classList.add('is-recentering');
     track.scrollLeft = centerScroll(slides[N]);
     requestAnimationFrame(() => {
-      track.style.scrollBehavior = '';
-      track.style.scrollSnapType = '';
+      track.classList.remove('is-recentering');
       update();
       const key = window.dmgPlayer?.key?.();
       if (key) centerOn(key);

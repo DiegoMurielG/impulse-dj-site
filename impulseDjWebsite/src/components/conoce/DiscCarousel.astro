@@ -2,7 +2,7 @@
 import media from '../../data/media.json';
 import generated from '../../data/media.generated.json';
 
-const { source, title, items, placeholders = 0 } = Astro.props;
+const { source, title, items, placeholders = 0, quiet = false } = Astro.props;
 const FALLBACK = media.fallbackCover;
 const pad = (n) => String(n).padStart(2, '0');
 const total = items.length;
@@ -18,7 +18,7 @@ const arrowBtn = 'absolute z-10 hidden h-11 w-11 items-center justify-center rou
 const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
 const copies = [0, 1, 2];
 ---
-<div class="w-full space-y-4" data-carousel={source} data-count={slots.length} data-real={total} role="region" aria-roledescription="carousel" aria-label={`Muestra sonora: ${title}`}>
+<div class="w-full space-y-4" data-carousel={source} data-quiet={quiet ? '' : undefined} data-count={slots.length} data-real={total} role="region" aria-roledescription="carousel" aria-label={`Muestra sonora: ${title}`}>
   <div class="flex items-center justify-between">
     <span class="font-mono text-sm uppercase">{title}</span>
     <span class="font-mono text-xs uppercase text-blue" data-carousel-counter>01 / {pad(total)}</span>

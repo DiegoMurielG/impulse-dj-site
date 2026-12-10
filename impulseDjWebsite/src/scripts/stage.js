@@ -150,7 +150,10 @@ function collapse() {
   );
 }
 
-document.addEventListener('player:change', (e) => reveal(e.detail?.from ?? null));
+document.addEventListener('player:change', (e) => {
+  if (e.detail?.quiet) return;
+  reveal(e.detail?.from ?? null);
+});
 document.addEventListener('player:close', collapse);
 
 document.addEventListener('page:ready', () => {
