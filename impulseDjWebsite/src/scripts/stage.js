@@ -165,7 +165,6 @@ document.addEventListener('click', (e) => {
   } else if (e.target.closest?.('[data-player-expand]')) {
     const stage = $('[data-stage]');
     if (stage && !stage.hidden) window.scrollTo({ top: stageTop(stage), behavior: 'smooth' });
-    else window.dmgGo?.('/conoce#muestra-sonora');
   }
 });
 

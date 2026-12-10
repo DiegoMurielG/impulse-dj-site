@@ -30,8 +30,10 @@ const s = {
   lastVolume: initialVolume,
   seeking: false,
   stageVisible: false,
+  overlay: false,
 };
 let req = 0;
+let lastFocus = null;
 
 const $ = (sel) => document.querySelector(sel);
 const all = (sel) => document.querySelectorAll(sel);
@@ -224,7 +226,7 @@ const ctl = (source) => (source === 'youtube' ? ytCtl : scCtl);
 
 /* ---------- render ---------- */
 let renderedKey = null;
-let renderedStage = null;
+let renderedPanel = null;
 
 function setSrc(img, src) {
   if (img && img.getAttribute('src') !== src) img.src = src;
@@ -232,10 +234,15 @@ function setSrc(img, src) {
 
 function render() {
   const mini = $('[data-mini]');
-  if (!mini) return;
+  const overlay = $('[data-overlay]');
+  if (!mini || !overlay) return;
   const t = current();
-  mini.hidden = !t || s.stageVisible;
-  $('[data-whatsapp-fab]')?.style.setProperty('transform', t && !s.stageVisible ? 'translateY(-72px)' : '');
+  if (!t) s.overlay = false;
+  const covered = s.stageVisible || s.overlay;
+  mini.hidden = !t || covered;
+  overlay.hidden = !(t && s.overlay);
+  document.documentElement.classList.toggle('player-open', Boolean(t) && s.overlay);
+  $('[data-whatsapp-fab]')?.style.setProperty('transform', t && !covered ? 'translateY(-72px)' : '');
   document.body.style.paddingBottom = t ? '72px' : '';
 
   const pct = s.dur ? Math.min(1, s.pos / s.dur) : 0;
@@ -243,37 +250,37 @@ function render() {
   if (t) {
     all('[data-player-title]').forEach((el) => { el.textContent = t.title; });
     setSrc($('[data-mini-cover]'), t.cover);
-    setSrc($('[data-ov-cover]'), t.cover);
 
-    const stage = $('[data-stage]');
-    if (stage) {
-      const list = listOf(t.source);
-      const i = list.findIndex((x) => x.key === t.key);
-      const prev = list[(i - 1 + list.length) % list.length];
-      const next = list[(i + 1) % list.length];
-      $('[data-side-prev-title]').textContent = prev.title;
-      $('[data-side-next-title]').textContent = next.title;
-      setSrc($('[data-side-prev-img]'), prev.cover);
-      setSrc($('[data-side-next-img]'), next.cover);
-      $('[data-ov-pos]').textContent = `${pad(i + 1)} / ${pad(list.length)}`;
+    const panel = $('[data-stage]') || overlay;
+    const q = (sel) => panel.querySelector(sel);
+    setSrc(q('[data-ov-cover]'), t.cover);
+    const list = listOf(t.source);
+    const i = list.findIndex((x) => x.key === t.key);
+    const prev = list[(i - 1 + list.length) % list.length];
+    const next = list[(i + 1) % list.length];
+    q('[data-side-prev-title]').textContent = prev.title;
+    q('[data-side-next-title]').textContent = next.title;
+    setSrc(q('[data-side-prev-img]'), prev.cover);
+    setSrc(q('[data-side-next-img]'), next.cover);
+    q('[data-ov-pos]').textContent = `${pad(i + 1)} / ${pad(list.length)}`;
 
-      if (renderedKey !== t.key || renderedStage !== stage) {
-        renderedKey = t.key;
-        renderedStage = stage;
-        $('[data-ov-keywords]').replaceChildren(
-          ...(t.keywords ?? []).map((kw) => {
-            const chip = document.createElement('span');
-            chip.className = 'rounded-full border border-navy px-3 py-1 font-mono text-[11px] uppercase text-navy';
-            chip.textContent = kw;
-            return chip;
-          })
-        );
-        $('[data-ov-link]').href = t.url;
-        $('[data-ov-link-text]').textContent = t.source === 'soundcloud' ? 'Escuchar en SoundCloud ↗' : 'Ver en YouTube ↗';
-      }
-      $('[data-ov-disc]').hidden = t.source === 'youtube';
-      $('[data-ov-yt]').hidden = t.source !== 'youtube';
+    if (renderedKey !== t.key || renderedPanel !== panel) {
+      renderedKey = t.key;
+      renderedPanel = panel;
+      q('[data-ov-keywords]').replaceChildren(
+        ...(t.keywords ?? []).map((kw) => {
+          const chip = document.createElement('span');
+          chip.className = 'rounded-full border border-navy px-3 py-1 font-mono text-[11px] uppercase text-navy';
+          chip.textContent = kw;
+          return chip;
+        })
+      );
+      q('[data-ov-link]').href = t.url;
+      q('[data-ov-link-text]').textContent = t.source === 'soundcloud' ? 'Escuchar en SoundCloud ↗' : 'Ver en YouTube ↗';
     }
+    q('[data-ov-disc]').hidden = t.source === 'youtube';
+    const video = q('[data-ov-yt]');
+    if (video) video.hidden = t.source !== 'youtube';
 
     all('[data-player-toggle]').forEach((b) => {
       b.querySelector('[data-icon-play]')?.classList.toggle('hidden', s.playing);
@@ -295,15 +302,15 @@ function render() {
     }
 
     const ringColor = s.playing ? '#FF8A3D' : '#688DFF';
-    const ovRing = $('[data-ov-ring]');
-    ovRing?.setAttribute('stroke-dashoffset', String(CIRC_LG * (1 - pct)));
-    ovRing?.setAttribute('stroke', ringColor);
+    all('[data-ov-ring]').forEach((ring) => {
+      ring.setAttribute('stroke-dashoffset', String(CIRC_LG * (1 - pct)));
+      ring.setAttribute('stroke', ringColor);
+    });
     const miniRing = $('[data-mini-ring]');
     miniRing?.setAttribute('stroke-dashoffset', String(CIRC_MINI * (1 - pct)));
     miniRing?.setAttribute('stroke', ringColor);
-    const ytBar = $('[data-ov-yt-progress]');
-    if (ytBar) ytBar.style.width = `${pct * 100}%`;
-    $('[data-ov-disc]')?.classList.toggle('is-spinning', s.playing);
+    all('[data-ov-yt-progress]').forEach((bar) => { bar.style.width = `${pct * 100}%`; });
+    all('[data-ov-disc]').forEach((d) => d.classList.toggle('is-spinning', s.playing));
     $('[data-mini-disc]')?.classList.toggle('is-spinning', s.playing);
   } else {
     renderedKey = null;
@@ -332,6 +339,16 @@ function render() {
 }
 
 /* ---------- actions ---------- */
+function setOverlay(v) {
+  if (v === s.overlay) return;
+  if (v && !current()) return;
+  s.overlay = v;
+  if (v) lastFocus = document.activeElement;
+  render();
+  if (v) $('[data-overlay-close]')?.focus();
+  else lastFocus?.focus?.();
+}
+
 function setupMediaSession(t) {
   if (!('mediaSession' in navigator) || !t) return;
   navigator.mediaSession.metadata = new MediaMetadata({
@@ -409,6 +426,7 @@ function closePlayer() {
   s.playing = false;
   s.pos = 0;
   s.dur = 0;
+  s.overlay = false;
   render();
   emit('player:close');
 }
@@ -443,6 +461,11 @@ document.addEventListener('click', (e) => {
   else if (target.closest?.('[data-player-prev]') || target.closest?.('[data-side-prev]')) step(-1);
   else if (target.closest?.('[data-player-next]') || target.closest?.('[data-side-next]')) step(1);
   else if (target.closest?.('[data-player-mute]')) toggleMute();
+  else if (target.closest?.('[data-player-expand]')) {
+    const stage = $('[data-stage]');
+    if (t && (!stage || stage.hidden)) setOverlay(true);
+  }
+  else if (target.closest?.('[data-overlay-close]')) setOverlay(false);
   else if (target.closest?.('[data-player-close]')) closePlayer();
 });
 
@@ -472,12 +495,34 @@ document.addEventListener('change', (e) => {
   render();
 });
 
+document.addEventListener('keydown', (e) => {
+  if (!s.overlay) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    setOverlay(false);
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const focusable = [...$('[data-overlay]').querySelectorAll('button:not([disabled]), a[href], input:not([disabled])')].filter((el) => el.offsetParent !== null);
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
 document.addEventListener('stage:visibility', (e) => {
   s.stageVisible = Boolean(e.detail?.visible);
   render();
 });
 
 document.addEventListener('page:ready', () => {
+  s.overlay = false;
   if (isSource('youtube') && !$('[data-stage]')) closePlayer();
   else render();
 });
