@@ -1,0 +1,135 @@
+---
+import media from '../../data/media.json';
+import { icons } from '../../lib/icons.js';
+const FALLBACK = media.fallbackCover;
+const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
+const ghost = 'flex shrink-0 items-center justify-center rounded-full border border-paper/30 text-paper transition-colors hover:border-blue hover:text-blue';
+---
+<div id="player-root">
+  <div data-mini hidden class="fixed inset-x-0 bottom-0 z-[45] flex h-16 items-center justify-between gap-2 border-t border-paper/10 bg-navy px-4 sm:gap-4 lg:px-8" role="region" aria-label="Mini reproductor">
+    <button type="button" data-player-expand aria-label="Abrir reproductor" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+      <span class="tron-disc-mini" data-mini-disc>
+        <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(240,244,241,0.2)" stroke-width="1.5" />
+          <circle data-mini-ring cx="20" cy="20" r="18" fill="none" stroke="#688DFF" stroke-width="2" stroke-dasharray="113" stroke-dashoffset="113" transform="rotate(-90 20 20)" />
+        </svg>
+        <img data-mini-cover class="h-7 w-7 rounded-full object-cover" alt="" src={FALLBACK} onerror={onerr} />
+      </span>
+      <span class="min-w-0">
+        <span data-player-title class="block truncate font-display text-sm font-extrabold uppercase text-paper"></span>
+        <span data-mini-time class="block font-mono text-xs text-paper/70">00:00 / 00:00</span>
+      </span>
+    </button>
+
+    <div class="hidden w-40 items-center md:flex lg:w-72">
+      <input data-player-seek class="tron-seek on-dark" type="range" min="0" max="1000" value="0" aria-label="Posición de la pista" />
+    </div>
+
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <button type="button" data-player-prev aria-label="Anterior" class={`${ghost} h-9 w-9`} set:html={icons.prev}></button>
+      <button type="button" data-player-toggle aria-label="Reproducir" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue text-ink transition-colors hover:bg-paper">
+        <span data-icon-play set:html={icons.play}></span>
+        <span data-icon-pause class="hidden" set:html={icons.pause}></span>
+      </button>
+      <button type="button" data-player-next aria-label="Siguiente" class={`${ghost} h-9 w-9`} set:html={icons.next}></button>
+      <button type="button" data-player-mute aria-label="Silenciar" aria-pressed="false" class={`${ghost} h-9 w-9`}>
+        <span data-icon-on set:html={icons.volOn}></span>
+        <span data-icon-off class="hidden" set:html={icons.volOff}></span>
+      </button>
+      <input data-player-volume class="tron-seek on-dark hidden w-24 lg:block" type="range" min="0" max="100" value="50" aria-label="Volumen" />
+      <button type="button" data-player-expand aria-label="Abrir reproductor" class={`${ghost} hidden h-9 w-9 md:flex`} set:html={icons.up}></button>
+      <button type="button" data-player-close aria-label="Cerrar reproductor" class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/30 text-paper transition-colors hover:border-orange hover:text-orange md:flex" set:html={icons.close}></button>
+    </div>
+  </div>
+
+  <div data-overlay hidden role="dialog" aria-modal="true" aria-label="Reproductor" class="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-ink text-paper">
+    <div class="flex items-center justify-end gap-3 px-6 pt-6 lg:px-12">
+      <button type="button" data-overlay-close aria-label="Minimizar reproductor" class="flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 bg-ink transition-colors hover:border-blue hover:text-blue" set:html={icons.down}></button>
+      <button type="button" data-player-close aria-label="Cerrar reproductor" class="flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 bg-ink transition-colors hover:border-orange hover:text-orange" set:html={icons.close}></button>
+    </div>
+
+    <div class="mx-auto flex w-full max-w-[1440px] flex-1 items-center justify-between gap-4 px-4 py-4 lg:px-12">
+      <button type="button" data-side-prev aria-label="Elemento anterior" class="group hidden shrink-0 items-center gap-4 text-left md:flex">
+        <span class="text-paper/70 transition-colors group-hover:text-blue" set:html={icons.left}></span>
+        <span class="flex items-center gap-3 opacity-50 transition-opacity group-hover:opacity-90">
+          <span class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-blue/50 bg-ink">
+            <img data-side-prev-img class="h-full w-full object-cover opacity-70" alt="" src={FALLBACK} onerror={onerr} />
+          </span>
+          <span data-side-prev-title class="max-w-[120px] truncate font-mono text-xs uppercase">ANTERIOR</span>
+        </span>
+      </button>
+
+      <div class="flex flex-1 flex-col items-center justify-center">
+        <div class="tron-disc-lg" data-ov-disc>
+          <svg class="tron-rings-svg" viewBox="0 0 280 280" aria-hidden="true">
+            <circle cx="140" cy="140" r="134" fill="none" stroke="rgba(240,244,241,0.2)" stroke-width="2" />
+            <circle data-ov-ring cx="140" cy="140" r="134" fill="none" stroke="#688DFF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="842" stroke-dashoffset="842" transform="rotate(-90 140 140)" />
+            <circle class="tron-ring-stroke" cx="140" cy="140" r="112" fill="none" stroke-width="1.2" stroke-dasharray="180 24 110 24" />
+            <circle class="tron-ring-stroke" cx="140" cy="140" r="90" fill="none" stroke-width="1" stroke-dasharray="95 18 140 18" />
+          </svg>
+          <div class="tron-disc-spin">
+            <div class="tron-inner-label">
+              <img data-ov-cover alt="Portada" src={FALLBACK} onerror={onerr} />
+              <div class="tron-tick"></div>
+              <div class="tron-spindle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" data-side-next aria-label="Siguiente elemento" class="group hidden shrink-0 items-center gap-4 text-right md:flex">
+        <span class="flex items-center gap-3 opacity-50 transition-opacity group-hover:opacity-90">
+          <span data-side-next-title class="max-w-[120px] truncate font-mono text-xs uppercase">SIGUIENTE</span>
+          <span class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-blue/50 bg-ink">
+            <img data-side-next-img class="h-full w-full object-cover opacity-70" alt="" src={FALLBACK} onerror={onerr} />
+          </span>
+        </span>
+        <span class="text-paper/70 transition-colors group-hover:text-blue" set:html={icons.right}></span>
+      </button>
+    </div>
+
+    <div class="flex w-full justify-center px-4">
+      <div class="w-full max-w-[640px] space-y-5 rounded-t-[24px] bg-paper p-6 text-ink lg:p-8">
+        <div class="space-y-1.5">
+          <input data-player-seek class="tron-seek" type="range" min="0" max="1000" value="0" aria-label="Barra de progreso" />
+          <div class="flex justify-between font-mono text-xs text-ink/70">
+            <span data-player-elapsed>00:00</span>
+            <span data-player-duration>00:00</span>
+          </div>
+        </div>
+
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0 space-y-0.5">
+            <h2 data-player-title class="truncate font-display text-2xl font-extrabold uppercase"></h2>
+            <p class="font-mono text-xs uppercase text-navy">IMPULSE DMG</p>
+          </div>
+          <span data-ov-pos class="shrink-0 font-mono text-xs uppercase text-navy">01 / 01</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div data-ov-keywords class="flex flex-wrap gap-2"></div>
+          <a data-ov-link href="#" target="_blank" rel="noopener noreferrer" class="border-b border-navy pb-0.5 font-mono text-xs uppercase text-navy transition-colors hover:border-orange hover:text-orange">
+            <span data-ov-link-text>Escuchar en SoundCloud ↗</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center gap-6 pt-1">
+          <button type="button" data-player-prev aria-label="Anterior" class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-navy hover:text-navy" set:html={icons.prev}></button>
+          <button type="button" data-player-toggle aria-label="Reproducir" class="flex h-14 w-14 items-center justify-center rounded-full bg-orange text-ink transition-colors hover:bg-navy hover:text-paper">
+            <span data-icon-play set:html={icons.play}></span>
+            <span data-icon-pause class="hidden" set:html={icons.pause}></span>
+          </button>
+          <button type="button" data-player-next aria-label="Siguiente" class="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-navy hover:text-navy" set:html={icons.next}></button>
+        </div>
+
+        <div class="flex items-center gap-3 border-t border-ink/10 pt-4">
+          <button type="button" data-player-mute aria-label="Silenciar" aria-pressed="false" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/20 transition-colors hover:border-navy hover:text-navy">
+            <span data-icon-on set:html={icons.volOn}></span>
+            <span data-icon-off class="hidden" set:html={icons.volOff}></span>
+          </button>
+          <input data-player-volume class="tron-seek" type="range" min="0" max="100" value="50" aria-label="Volumen" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

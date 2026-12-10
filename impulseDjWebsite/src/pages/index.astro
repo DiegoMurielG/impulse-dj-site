@@ -1,48 +1,62 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ControllerArt from '../components/landing/ControllerArt.astro';
 import site from '../data/site.json';
+import media from '../data/media.json';
+const logo = media.logo ?? media.fallbackCover;
 ---
 <BaseLayout title="IMPULSE DMG | DJ para eventos y antros · Productor · CDMX">
-  <section class="flex min-h-[140px] flex-col items-center justify-center gap-2 border-b border-line px-6 py-6 text-center lg:px-16">
-    <h1 class="font-display text-3xl font-bold uppercase tracking-tight md:text-5xl">{site.name}</h1>
-    <p class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm">{site.tagline}</p>
-  </section>
-
-  <section class="grid min-h-[70vh] grid-cols-1 lg:grid-cols-2">
-    <a href="/contrata" data-route class="group flex flex-col justify-between gap-8 border-b border-line bg-navy p-6 transition-colors hover:border-blue sm:p-10 lg:border-b-0 lg:border-r lg:p-16">
-      <div class="flex flex-col gap-6">
-        <div class="flex items-center justify-between border-b border-line pb-4">
-          <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Contrátame</h2>
-          <span aria-hidden="true">→</span>
-        </div>
-        <p class="text-lg font-semibold">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
-        <ul class="flex flex-col gap-3">
-          <li>DJ y controladora</li>
-          <li>Torre de audio hasta 150 personas</li>
-          <li>Mezcladora y cableado</li>
-          <li>Mesa, biombos y mantel sin costo</li>
-          <li>Transporte en zona metropolitana sin costo</li>
-        </ul>
+  <section data-landing class="relative isolate flex min-h-[calc(100svh-73px)] flex-col overflow-hidden border-b border-line">
+    <div data-landing-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute right-0 top-4 translate-x-[4vw] md:inset-0 md:flex md:translate-x-0 md:items-start md:justify-center">
+        <ControllerArt />
       </div>
-      <span class="inline-flex w-fit bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Ver paquetes y cotizar</span>
-    </a>
+    </div>
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/20 to-ink/85"></div>
 
-    <a href="/conoce" data-route class="group flex flex-col justify-between gap-8 border border-transparent bg-ink p-6 transition-colors hover:border-blue sm:p-10 lg:p-16">
-      <div class="flex flex-col gap-6">
-        <div class="flex items-center justify-between border-b border-line pb-4">
-          <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Conóceme</h2>
-          <span aria-hidden="true">→</span>
+    <div class="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:px-16">
+      <img data-landing-line src={logo} alt="" height="80" class="mb-2 h-14 w-auto object-contain md:h-20" />
+      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue">CDMX · DJ &amp; Productor</p>
+      <h1 data-landing-line class="font-display text-4xl font-bold uppercase tracking-tight md:text-7xl">{site.name}</h1>
+      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm">{site.tagline}</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      <a href="/contrata" data-route data-landing-panel="contrata" class="group flex flex-col justify-between gap-8 border-y border-line bg-navy/55 p-6 transition-colors hover:border-blue sm:p-10 lg:border-r lg:p-12">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-line pb-4">
+            <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Contrátame</h2>
+            <span aria-hidden="true">→</span>
+          </div>
+          <p class="text-lg font-semibold">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
+          <ul class="flex flex-col gap-3">
+            <li>DJ y controladora</li>
+            <li>Torre de audio hasta 150 personas</li>
+            <li>Mezcladora y cableado</li>
+            <li>Mesa, biombos y mantel sin costo</li>
+            <li>Transporte en zona metropolitana sin costo</li>
+          </ul>
         </div>
-        <ul class="flex flex-col gap-3">
-          <li>~15 eventos en 2026</li>
-          <li>Bajo Mundo (2 takeovers)</li>
-          <li>Perreo Ensueño (2 ediciones, ~300 asistentes en la primera)</li>
-          <li>13 recintos en CDMX</li>
-          <li>Formación en G-Martell (2023)</li>
-          <li>Single "Fear Me" ft. Nills</li>
-        </ul>
-      </div>
-      <span class="inline-flex w-fit bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Explorar trayectoria y música</span>
-    </a>
+        <span class="inline-flex w-fit bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Ver paquetes y cotizar</span>
+      </a>
+
+      <a href="/conoce" data-route data-landing-panel="conoce" class="group flex flex-col justify-between gap-8 border-b border-line bg-ink/45 p-6 transition-colors hover:border-blue sm:p-10 lg:border-t lg:p-12">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-line pb-4">
+            <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Conóceme</h2>
+            <span aria-hidden="true">→</span>
+          </div>
+          <ul class="flex flex-col gap-3">
+            <li>~15 eventos en 2026</li>
+            <li>Bajo Mundo (2 takeovers)</li>
+            <li>Perreo Ensueño (2 ediciones, ~300 asistentes en la primera)</li>
+            <li>13 recintos en CDMX</li>
+            <li>Formación en G-Martell (2023)</li>
+            <li>Single "Fear Me" ft. Nills</li>
+          </ul>
+        </div>
+        <span class="inline-flex w-fit bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Explorar trayectoria y música</span>
+      </a>
+    </div>
   </section>
 </BaseLayout>

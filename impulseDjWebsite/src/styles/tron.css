@@ -1,0 +1,234 @@
+html.player-open { overflow: hidden; }
+
+.tron-carousel-wrap { position: relative; width: 100%; overflow: hidden; }
+.tron-track {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  padding: 1.5rem calc(50% - 120px) 0.5rem;
+  perspective: 1000px;
+}
+@media (min-width: 768px) {
+  .tron-track { padding: 1.5rem calc(50% - 130px) 0.5rem; }
+}
+.tron-track::-webkit-scrollbar { display: none; }
+.tron-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+
+.tron-slide {
+  flex: 0 0 240px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  transform-style: preserve-3d;
+}
+@media (min-width: 768px) {
+  .tron-slide { flex-basis: 260px; }
+}
+.tron-slide[data-pos="center"] { transform: scale(1) rotateY(0deg); opacity: 1; z-index: 3; }
+.tron-slide[data-pos="left"] { transform: scale(0.8) rotateY(25deg); opacity: 0.55; z-index: 2; }
+.tron-slide[data-pos="right"] { transform: scale(0.8) rotateY(-25deg); opacity: 0.55; z-index: 2; }
+.tron-slide[data-pos="far-left"] { transform: scale(0.75) rotateY(25deg); opacity: 0.35; z-index: 1; }
+.tron-slide[data-pos="far-right"] { transform: scale(0.75) rotateY(-25deg); opacity: 0.35; z-index: 1; }
+
+.tron-disc-btn {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) {
+  .tron-disc-btn { width: 260px; height: 260px; }
+}
+.tron-disc-btn:not(:disabled):hover,
+.tron-disc-btn:not(:disabled):focus-visible { transform: translateY(-8px); }
+.tron-disc-btn:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.tron-disc-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #0B0D12;
+  border: 1px solid rgba(240, 244, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tron-rings-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(104, 141, 255, 0.4));
+  transition: filter 0.2s ease;
+}
+.tron-disc-btn:not(:disabled):hover .tron-rings-svg,
+.tron-disc-btn:not(:disabled):focus-visible .tron-rings-svg { filter: drop-shadow(0 0 8px rgba(104, 141, 255, 0.4)); }
+.tron-disc-btn.is-playing .tron-rings-svg,
+.tron-disc-btn.is-selected .tron-rings-svg { filter: drop-shadow(0 0 6px rgba(255, 138, 61, 0.4)); }
+.tron-ring-stroke { stroke: #688DFF; transition: stroke 0.2s ease; }
+.tron-disc-btn.is-playing .tron-ring-stroke,
+.tron-disc-btn.is-selected .tron-ring-stroke { stroke: #FF8A3D; }
+
+.tron-disc-spin {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.15s ease-out;
+}
+.tron-disc-btn.is-playing .tron-disc-spin { animation: tronSpin 1.8s linear infinite; }
+@keyframes tronSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.tron-disc-btn.is-throwing { animation: discThrow 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes discThrow {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  100% { transform: scale(1.22) translateY(-28px); opacity: 0; }
+}
+
+.tron-inner-label {
+  width: 42%;
+  height: 42%;
+  border-radius: 9999px;
+  background-color: #0B0D12;
+  border: 1px solid rgba(240, 244, 241, 0.25);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tron-inner-label img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; }
+.tron-spindle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #0B0D12;
+  border: 1.5px solid #F0F4F1;
+  z-index: 3;
+}
+.tron-tick {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 8px;
+  background-color: #F0F4F1;
+  z-index: 4;
+}
+
+.tron-label-tab {
+  position: relative;
+  z-index: 5;
+  margin-top: -36px;
+  width: 210px;
+  background-color: #00165B;
+  border-radius: 12px 12px 0 0;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.tron-shelf-wrap { position: relative; width: 100%; height: 28px; margin-top: 4px; display: flex; flex-direction: column; align-items: center; }
+.tron-shelf-line { width: 100%; height: 1px; background-color: rgba(240, 244, 241, 0.22); }
+.tron-shelf-reflection {
+  width: 180px;
+  height: 18px;
+  border-bottom-left-radius: 999px;
+  border-bottom-right-radius: 999px;
+  border-bottom: 1.5px solid rgba(104, 141, 255, 0.18);
+  opacity: 0.45;
+  margin-top: 2px;
+}
+
+.tron-disc-lg {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border-radius: 9999px;
+  background-color: #0B0D12;
+  border: 1px solid rgba(240, 244, 241, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .tron-disc-lg { width: 280px; height: 280px; }
+}
+.tron-disc-lg.is-spinning .tron-disc-spin { animation: tronSpin 1.8s linear infinite; }
+
+.tron-disc-mini {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #0B0D12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tron-disc-mini.is-spinning img { animation: tronSpin 1.8s linear infinite; }
+
+input[type="range"].tron-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(to right, #688DFF var(--p, 0%), rgba(11, 13, 18, 0.2) var(--p, 0%));
+}
+input[type="range"].tron-seek.on-dark {
+  background: linear-gradient(to right, #688DFF var(--p, 0%), rgba(240, 244, 241, 0.25) var(--p, 0%));
+}
+input[type="range"].tron-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #688DFF;
+  border: 2px solid #0B0D12;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+input[type="range"].tron-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #688DFF;
+  border: 2px solid #0B0D12;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tron-disc-btn:not(:disabled):hover,
+  .tron-disc-btn:not(:disabled):focus-visible { transform: none; }
+  .tron-disc-btn.is-playing .tron-disc-spin,
+  .tron-disc-lg.is-spinning .tron-disc-spin,
+  .tron-disc-mini.is-spinning img { animation: none !important; }
+  .tron-disc-btn.is-throwing { animation: none !important; }
+}

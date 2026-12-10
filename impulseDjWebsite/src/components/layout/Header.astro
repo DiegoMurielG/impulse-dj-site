@@ -1,41 +1,50 @@
 ---
 import site from '../../data/site.json';
+import media from '../../data/media.json';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const logo = media.logo ?? media.fallbackCover;
 ---
-<header class="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-line bg-ink px-6 py-4 lg:px-16">
-  <a href="/" class="flex items-center gap-3">
-    <span class="font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
+<header class="fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line bg-[#111318] px-6 py-4 shadow-none lg:px-16">
+  <a href="/" aria-label="Impulse DMG — inicio" class="flex items-center transition-transform duration-150 active:scale-95">
+    <img src={logo} alt="Impulse DMG" height="36" class="h-9 w-auto max-w-[200px] object-contain" />
   </a>
 
-  <nav aria-label="Navegación principal" class="hidden items-center gap-8 lg:flex">
+  <nav aria-label="Navegación principal" class="hidden items-center gap-10 md:flex">
     {site.nav.map((item) => (
       <a
         href={item.href}
-        data-route
+        data-nav-link
+        aria-current={path === item.href ? 'page' : undefined}
         class:list={[
-          'font-mono text-sm uppercase tracking-wider transition-colors hover:text-blue',
+          'font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:text-blue active:scale-95',
           path === item.href && 'border-b-2 border-blue text-blue',
         ]}
       >{item.label}</a>
     ))}
   </nav>
 
-  <div class="flex items-center gap-3">
-    <a href="/contacto" data-route class="hidden bg-orange px-6 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper lg:inline-flex">Cotizar</a>
-    <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase lg:hidden">Menú</button>
+  <div class="flex items-center gap-4">
+    <a href="/contacto" class="bg-orange px-4 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-paper active:scale-95 sm:px-6">Cotizar</a>
+    <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="p-1 text-paper transition-colors duration-150 hover:text-blue active:scale-95 md:hidden">
+      <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
   </div>
 </header>
 
 <div id="menu" hidden class="fixed inset-0 z-[60] flex-col justify-between bg-ink p-6" role="dialog" aria-modal="true" aria-label="Menú móvil">
   <div class="flex items-center justify-between border-b border-line pb-4">
-    <span class="font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
+    <img src={logo} alt="Impulse DMG" height="36" class="h-9 w-auto max-w-[200px] object-contain" />
     <button id="menu-close" type="button" aria-label="Cerrar menú" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase">Cerrar</button>
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">
     {site.nav.map((item) => (
-      <a href={item.href} data-route class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
+      <a href={item.href} class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
     ))}
-    <a href="/contacto" data-route class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
+    <a href="/contacto" class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
+    <label class="mt-4 flex items-center gap-4">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted">Vol</span>
+      <input data-player-volume class="dmg-fader is-wide" type="range" min="0" max="100" value="50" aria-label="Volumen general" />
+    </label>
   </nav>
   <div class="flex flex-col gap-2 border-t border-line pt-4 font-mono text-xs uppercase text-muted">
     <span>{site.contact.email}</span>
@@ -51,5 +60,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   const close = () => { menu?.setAttribute('hidden', ''); menu?.classList.remove('flex'); openBtn?.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  document.addEventListener('page:ready', close);
 </script>

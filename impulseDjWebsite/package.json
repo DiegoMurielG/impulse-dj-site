@@ -6,7 +6,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "predev": "node scripts/generate-pricing.mjs && node scripts/generate-media.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/generate-pricing.mjs && node scripts/generate-media.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
