@@ -1,4 +1,11 @@
 ---
+const drivers = Array.from({ length: 7 }, (_, i) => 96 + i * 16);
+const strips = [
+  { color: '#688DFF', x: 182 },
+  { color: '#B07CFF', x: 218 },
+  { color: '#FF5A5A', x: 254 },
+  { color: '#FF8A3D', x: 290 },
+];
 ---
 <figure class="border border-line bg-ink p-4" data-booth>
   <div class="mb-3 flex items-center justify-between font-mono text-xs uppercase">
@@ -20,21 +27,34 @@
       <path d="M376 270 C382 236 356 224 362 190 S372 150 358 126" />
     </g>
     <g data-layer="audio" class="text-blue">
-      <rect x="30" y="140" width="46" height="130" />
-      <circle cx="53" cy="170" r="12" />
-      <circle cx="53" cy="228" r="17" />
-      <rect x="404" y="140" width="46" height="130" />
-      <circle cx="427" cy="170" r="12" />
-      <circle cx="427" cy="228" r="17" />
+      <rect x="418" y="84" width="36" height="122" rx="3" />
+      {drivers.map((cy) => (
+        <>
+          <circle cx="436" cy={cy} r="7" />
+          <circle cx="436" cy={cy} r="2.5" />
+        </>
+      ))}
+      <rect x="418" y="206" width="36" height="22" rx="2" />
+      <circle cx="426" cy="213" r="3" />
+      <circle cx="446" cy="213" r="3" />
+      <path d="M424 222 H428 M434 222 H438 M444 222 H448" />
+      <rect x="431" y="228" width="10" height="8" />
+      <path d="M436 236 V256" />
+      <rect x="432" y="244" width="8" height="5" />
+      <path d="M436 256 L410 270 M436 256 L462 270" />
     </g>
-    <g data-layer="lights" class="text-orange">
-      <path d="M100 108 H380 M100 108 V122 M380 108 V122" />
-      <rect x="116" y="101" width="32" height="7" />
-      <rect x="166" y="101" width="32" height="7" />
-      <rect x="282" y="101" width="32" height="7" />
-      <rect x="332" y="101" width="32" height="7" />
-      <path d="M232 108 H248 L244 122 H236 Z" />
-      <path d="M236 122 L206 176 M244 122 L274 176" />
+    <g data-layer="lights">
+      <g class="text-orange">
+        <path d="M100 108 H380 M100 108 V122 M380 108 V122" />
+        <path d="M232 108 H248 L244 122 H236 Z" />
+        <path d="M236 122 L206 176 M244 122 L274 176" />
+      </g>
+      {strips.map((s) => (
+        <g>
+          <rect x={s.x - 4} y="226" width="8" height="42" rx="1" stroke={s.color} fill={s.color} fill-opacity=".25" />
+          <path d={`M${s.x} 230 V264`} stroke={s.color} stroke-width="2" />
+        </g>
+      ))}
     </g>
     <g data-layer="techo" class="text-blue">
       <path d="M60 36 H420 L452 70 H28 Z" />
