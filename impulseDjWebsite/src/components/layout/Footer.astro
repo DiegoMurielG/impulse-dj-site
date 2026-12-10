@@ -1,17 +1,81 @@
 ---
 import site from '../../data/site.json';
-const social = Object.entries(site.social);
+import media from '../../data/media.json';
+const logo = media.fallbackCover;
+const icon = (body) => `<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">${body}</svg>`;
+const links = [
+  { label: 'Correo', href: `mailto:${site.contact.email}`, ext: false, icon: icon('<rect x="2" y="4" width="20" height="16"></rect><path d="m22 7-10 7L2 7"></path>') },
+  { label: 'WhatsApp', href: `https://wa.me/${site.contact.whatsapp}`, ext: true, icon: icon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>') },
+  { label: 'Instagram', href: site.social.instagram, ext: true, icon: icon('<rect x="2" y="2" width="20" height="20" rx="4"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle>') },
+  { label: 'SoundCloud', href: site.social.soundcloud, ext: true, icon: icon('<path d="M2 14v3M5 11v6M8 9v8M11 12v5M14 7.5A4.5 4.5 0 0 1 22 11a3 3 0 0 1-1 5.8H14z"></path>') },
+  { label: 'YouTube', href: site.social.youtube, ext: true, icon: icon('<rect x="2" y="5" width="20" height="14" rx="2"></rect><polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none"></polygon>') },
+  { label: 'Facebook', href: site.social.facebook, ext: true, icon: icon('<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>') },
+];
+const labelCls = 'font-mono text-xs uppercase tracking-[0.08em]';
 ---
-<footer class="flex flex-col items-start justify-between gap-8 border-t border-line px-6 py-12 md:flex-row md:items-center lg:px-16">
-  <div>
-    <span class="block font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
-    <p class="mt-1 text-sm text-muted">{site.artist} / Impulse DMG</p>
-  </div>
-  <div class="flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs uppercase text-muted">
-    <a class="hover:text-blue" href={`mailto:${site.contact.email}`}>Correo</a>
-    <a class="hover:text-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    {social.map(([name, url]) => (
-      <a class="capitalize hover:text-blue" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
-    ))}
+<footer class="flex w-full flex-col items-start justify-between gap-8 rounded-none border-t border-line bg-ink px-6 py-12 lg:px-16">
+  <div class="flex w-full flex-col gap-12 py-4">
+    <div class="flex w-full flex-col justify-between gap-8 border-b border-line pb-10 lg:flex-row lg:items-end">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <span class={`${labelCls} tracking-widest text-orange`}>BOOKING &amp; MANAGEMENT</span>
+        <h2 class="font-display text-[28px] font-bold uppercase leading-8 tracking-tight md:text-[40px] md:leading-[44px]">¿LISTO PARA TU PRÓXIMO EVENTO?</h2>
+        <p class="text-base text-muted">Disponibilidad para clubes, festivales y eventos privados en CDMX y toda la República.</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-4">
+        <a href="/contacto" class="inline-flex items-center justify-center bg-orange px-8 py-4 font-mono text-sm font-bold uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-[#ffa060]">COTIZAR FECHA</a>
+        <button type="button" data-scroll-top aria-label="Subir al inicio" class={`${labelCls} inline-flex items-center gap-2 border border-line px-5 py-4 tracking-wider transition-colors duration-150 hover:border-orange hover:text-orange`}>
+          <span>SUBIR</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid w-full grid-cols-1 gap-10 border-b border-line pb-8 md:grid-cols-12">
+      <div class="flex flex-col justify-between gap-6 md:col-span-4">
+        <div class="flex items-center gap-4">
+          <img src={logo} alt="" width="32" height="32" class="h-8 w-8 rounded-none object-contain" />
+          <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
+        </div>
+        <p class="max-w-xs text-sm text-muted">Sonic architecture, live sets &amp; club culture. Bass, techno y energía de alto impacto.</p>
+      </div>
+
+      <div class="flex flex-col gap-4 md:col-span-3">
+        <h3 class={`${labelCls} tracking-widest`}>NAVEGACIÓN</h3>
+        <nav aria-label="Navegación del pie de página" class="flex flex-col gap-3">
+          {site.nav.map((item) => (
+            <a class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`} href={item.href}>{item.label}</a>
+          ))}
+          <a class={`${labelCls} text-orange transition-colors duration-150 hover:text-blue`} href="/contacto">COTIZAR</a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-4 md:col-span-5">
+        <h3 class={`${labelCls} tracking-widest`}>CONTACTO &amp; REDES</h3>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          {links.map((l) => (
+            <a
+              class={`${labelCls} inline-flex items-center gap-2 text-muted transition-colors duration-150 hover:text-blue`}
+              href={l.href}
+              target={l.ext ? '_blank' : undefined}
+              rel={l.ext ? 'noopener noreferrer' : undefined}
+            >
+              <Fragment set:html={l.icon} />
+              <span>{l.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <p class="text-sm text-muted">© Diego Muriel / Impulse DMG</p>
+      <span class={`${labelCls} tracking-widest text-muted`}>CDMX — MÉXICO</span>
+    </div>
   </div>
 </footer>
+
+<script>
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest?.('[data-scroll-top]')) window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
