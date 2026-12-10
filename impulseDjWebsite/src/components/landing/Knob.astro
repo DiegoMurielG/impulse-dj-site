@@ -1,0 +1,10 @@
+---
+const { x, y, r = 16, accent = '#688DFF' } = Astro.props;
+---
+<g transform={`translate(${x} ${y})`}>
+  <circle r={r} stroke-opacity=".42" />
+  <circle r={r - 5} stroke-opacity=".18" />
+  <g data-knob>
+    <path d={`M0 ${-r} V ${-r + 9}`} stroke={accent} stroke-width="3" stroke-linecap="round" />
+  </g>
+</g>

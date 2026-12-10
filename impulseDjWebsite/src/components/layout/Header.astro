@@ -2,11 +2,11 @@
 import site from '../../data/site.json';
 import media from '../../data/media.json';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const logo = media.fallbackCover;
+const logo = media.logo ?? media.fallbackCover;
 ---
 <header class="fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line bg-[#111318] px-6 py-4 shadow-none lg:px-16">
   <a href="/" class="flex items-center gap-3 transition-transform duration-150 active:scale-95">
-    <img src={logo} alt="" width="32" height="32" class="h-8 w-8 object-contain" />
+    <img src={logo} alt="" height="32" class="h-8 w-auto object-contain" />
     <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
   </a>
 
@@ -25,10 +25,6 @@ const logo = media.fallbackCover;
   </nav>
 
   <div class="flex items-center gap-4">
-    <label class="hidden items-center gap-3 lg:flex" title="Volumen">
-      <span class="font-mono text-[11px] uppercase tracking-widest text-muted">Vol</span>
-      <input data-player-volume class="dmg-fader" type="range" min="0" max="100" value="50" aria-label="Volumen general" />
-    </label>
     <a href="/contacto" class="bg-orange px-4 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-paper active:scale-95 sm:px-6">Cotizar</a>
     <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="p-1 text-paper transition-colors duration-150 hover:text-blue active:scale-95 md:hidden">
       <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -38,7 +34,10 @@ const logo = media.fallbackCover;
 
 <div id="menu" hidden class="fixed inset-0 z-[60] flex-col justify-between bg-ink p-6" role="dialog" aria-modal="true" aria-label="Menú móvil">
   <div class="flex items-center justify-between border-b border-line pb-4">
-    <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
+    <span class="flex items-center gap-3">
+      <img src={logo} alt="" height="32" class="h-8 w-auto object-contain" />
+      <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
+    </span>
     <button id="menu-close" type="button" aria-label="Cerrar menú" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase">Cerrar</button>
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">

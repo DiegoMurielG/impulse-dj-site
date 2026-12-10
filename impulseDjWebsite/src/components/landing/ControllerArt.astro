@@ -1,82 +1,27 @@
 ---
-const pads = [0, 1, 2, 3].flatMap((c) => [0, 1].map((r) => ({ x: c * 60, y: r * 42 })));
-const eqY = [100, 150, 200, 250];
-const decks = [
-  { id: 'l', cx: 290 },
-  { id: 'r', cx: 910 },
-];
+import DDJ from './DDJ.astro';
 ---
 <svg
-  viewBox="0 0 1200 560"
-  class="h-auto w-[1100px] max-w-none text-paper sm:w-[1300px] lg:w-[min(1500px,118vw)]"
+  data-variant="wide"
+  viewBox="0 0 1000 565"
+  class="hidden h-auto w-[min(1500px,125vw)] max-w-none text-paper md:block"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.5"
+  stroke-width="1.4"
   aria-hidden="true"
   focusable="false"
 >
-  <rect x="20" y="20" width="1160" height="520" rx="24" stroke-opacity=".22" />
-  <rect x="448" y="44" width="304" height="472" rx="10" stroke-opacity=".16" />
-
-  {decks.map((d) => (
-    <g transform={`translate(${d.cx} 318)`}>
-      <circle r="172" stroke-opacity=".3" />
-      <circle r="158" stroke-opacity=".16" />
-      <circle r="132" stroke-opacity=".3" stroke-width="3" stroke-dasharray="1 9" />
-      <g data-jog={d.id}>
-        <circle r="112" stroke-opacity=".3" />
-        <path d="M0 -112 V -64" stroke="#688DFF" stroke-width="4" stroke-linecap="round" />
-        <path d="M0 112 V 70" stroke-opacity=".3" />
-        <circle r="64" stroke-opacity=".25" />
-      </g>
-      <circle r="24" stroke-opacity=".35" />
-      <circle r="6" fill="#FF8A3D" stroke="none" />
-    </g>
-  ))}
-
-  {[170, 790].map((x0) => (
-    <g transform={`translate(${x0} 44)`}>
-      {pads.map((p) => <rect x={p.x} y={p.y} width="52" height="32" rx="3" stroke-opacity=".3" />)}
-    </g>
-  ))}
-
-  {[70, 1130].map((x) => (
-    <g transform={`translate(${x} 0)`}>
-      <circle cx="0" cy="410" r="24" stroke="#FF8A3D" stroke-opacity=".8" />
-      <path d="M-6 400 L10 410 L-6 420 Z" fill="#FF8A3D" stroke="none" />
-      <circle cx="0" cy="478" r="24" stroke-opacity=".4" />
-    </g>
-  ))}
-
-  <g transform="translate(600 68)">
-    <circle r="22" stroke-opacity=".4" />
-    <g data-knob><path d="M0 -22 V -10" stroke="#688DFF" stroke-width="3" stroke-linecap="round" /></g>
-  </g>
-
-  {[540, 660].map((x) => eqY.map((y) => (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r="18" stroke-opacity=".35" />
-      <g data-knob><path d="M0 -18 V -8" stroke="#688DFF" stroke-width="3" stroke-linecap="round" /></g>
-    </g>
-  )))}
-
-  {[{ id: 'l', x: 540 }, { id: 'r', x: 660 }].map((c) => (
-    <>
-      <path d={`M${c.x} 300 V 450`} stroke-opacity=".3" />
-      <g transform={`translate(${c.x} 375)`}>
-        <g data-chfader={c.id}>
-          <rect x="-14" y="-22" width="28" height="44" rx="3" fill="#0B0D12" stroke-opacity=".7" />
-          <path d="M-14 0 H14" stroke="#FF8A3D" stroke-width="3" />
-        </g>
-      </g>
-    </>
-  ))}
-
-  <path d="M520 495 H680" stroke-opacity=".3" />
-  <g transform="translate(600 495)">
-    <g data-xfader>
-      <rect x="-18" y="-20" width="36" height="40" rx="3" fill="#0B0D12" stroke="#FF8A3D" />
-      <path d="M0 -20 V 20" stroke="#FF8A3D" stroke-width="3" />
-    </g>
-  </g>
+  <g transform="rotate(180 500 282.5)"><DDJ /></g>
+</svg>
+<svg
+  data-variant="tall"
+  viewBox="0 0 565 1000"
+  class="block h-auto w-[100vw] max-w-none text-paper md:hidden"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g transform="translate(0 1000) rotate(-90)"><DDJ /></g>
 </svg>

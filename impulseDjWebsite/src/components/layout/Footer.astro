@@ -1,7 +1,7 @@
 ---
 import site from '../../data/site.json';
 import media from '../../data/media.json';
-const logo = media.fallbackCover;
+const logo = media.logo ?? media.fallbackCover;
 const icon = (body) => `<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">${body}</svg>`;
 const links = [
   { label: 'Correo', href: `mailto:${site.contact.email}`, ext: false, icon: icon('<rect x="2" y="4" width="20" height="16"></rect><path d="m22 7-10 7L2 7"></path>') },
@@ -33,7 +33,7 @@ const labelCls = 'font-mono text-xs uppercase tracking-[0.08em]';
     <div class="grid w-full grid-cols-1 gap-10 border-b border-line pb-8 md:grid-cols-12">
       <div class="flex flex-col justify-between gap-6 md:col-span-4">
         <div class="flex items-center gap-4">
-          <img src={logo} alt="" width="32" height="32" class="h-8 w-8 rounded-none object-contain" />
+          <img src={logo} alt="" height="32" class="h-8 w-auto rounded-none object-contain" />
           <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
         </div>
         <p class="max-w-xs text-sm text-muted">Sonic architecture, live sets &amp; club culture. Bass, techno y energía de alto impacto.</p>
