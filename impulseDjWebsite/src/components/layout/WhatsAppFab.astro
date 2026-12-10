@@ -1,11 +1,49 @@
 ---
 import site from '../../data/site.json';
-const text = encodeURIComponent('Hola Diego, quiero cotizar un evento con Impulse DMG.');
+const wa = (msg) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
+const options = [
+  { label: 'Cotizar evento privado', href: wa('Hola Diego, quiero cotizar un evento privado.') },
+  { label: 'Booking club / antro', href: wa('Hola Diego, me interesa booking para club o antro.') },
+  { label: 'Boda, XV años o evento grande', href: wa('Hola Diego, ocupo una cotización personalizada para mi evento.') },
+  { label: 'Solicitar Press Kit', href: wa('Hola Diego, quisiera solicitar tu Press Kit.') },
+];
+const cta = wa('Hola Diego, quiero cotizar un evento con Impulse DMG.');
+const optionCls = 'w-full border border-line-strong bg-[#111318] px-3 py-2 text-left font-mono text-xs uppercase tracking-wider transition-colors duration-150 hover:border-blue hover:text-blue';
 ---
-<a
-  data-whatsapp-fab
-  href={`https://wa.me/${site.contact.whatsapp}?text=${text}`}
-  target="_blank" rel="noopener noreferrer"
-  aria-label="Cotizar por WhatsApp"
-  class="fixed bottom-6 right-6 z-40 border border-line-strong bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wider transition duration-200 hover:border-blue hover:text-blue"
->WhatsApp</a>
+<div data-whatsapp-fab class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 transition-transform duration-200">
+  <div data-wa-panel hidden role="dialog" aria-label="WhatsApp directo" class="w-[340px] max-w-[calc(100vw-3rem)] border border-line-strong bg-ink shadow-2xl">
+    <div class="flex items-center justify-between gap-3 border-b border-line bg-[#111318] px-4 py-3">
+      <div class="flex min-w-0 items-center gap-2">
+        <svg class="h-4 w-4 shrink-0 text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+        <span class="truncate font-mono text-xs uppercase tracking-wider">WhatsApp directo · {site.contact.whatsappDisplay}</span>
+      </div>
+      <button type="button" data-wa-close aria-label="Cerrar chat" class="shrink-0 text-muted transition-colors duration-150 hover:text-paper">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="flex flex-col gap-4 p-4">
+      <p class="text-sm">Hola, ¿en qué tipo de evento te puedo ayudar?</p>
+      <div class="flex flex-col gap-2">
+        {options.map((o) => (
+          <a class={optionCls} href={o.href} target="_blank" rel="noopener noreferrer">{o.label}</a>
+        ))}
+      </div>
+      <a href={cta} target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 bg-orange px-4 py-3 font-mono text-sm font-bold uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-paper">
+        <span>Abrir chat en WhatsApp</span>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    data-wa-toggle
+    aria-expanded="false"
+    aria-haspopup="dialog"
+    aria-label="Abrir WhatsApp directo"
+    class="inline-flex items-center gap-2 border border-line-strong bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wider transition duration-200 hover:border-blue hover:text-blue"
+  >
+    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+    <span>WhatsApp</span>
+  </button>
+</div>

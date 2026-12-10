@@ -5,9 +5,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const logo = media.logo ?? media.fallbackCover;
 ---
 <header class="fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line bg-[#111318] px-6 py-4 shadow-none lg:px-16">
-  <a href="/" class="flex items-center gap-3 transition-transform duration-150 active:scale-95">
-    <img src={logo} alt="" height="32" class="h-8 w-auto object-contain" />
-    <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
+  <a href="/" aria-label="Impulse DMG — inicio" class="flex items-center transition-transform duration-150 active:scale-95">
+    <img src={logo} alt="Impulse DMG" height="36" class="h-9 w-auto max-w-[200px] object-contain" />
   </a>
 
   <nav aria-label="Navegación principal" class="hidden items-center gap-10 md:flex">
@@ -34,10 +33,7 @@ const logo = media.logo ?? media.fallbackCover;
 
 <div id="menu" hidden class="fixed inset-0 z-[60] flex-col justify-between bg-ink p-6" role="dialog" aria-modal="true" aria-label="Menú móvil">
   <div class="flex items-center justify-between border-b border-line pb-4">
-    <span class="flex items-center gap-3">
-      <img src={logo} alt="" height="32" class="h-8 w-auto object-contain" />
-      <span class="font-display text-lg font-semibold uppercase tracking-wider">{site.name}</span>
-    </span>
+    <img src={logo} alt="Impulse DMG" height="36" class="h-9 w-auto max-w-[200px] object-contain" />
     <button id="menu-close" type="button" aria-label="Cerrar menú" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase">Cerrar</button>
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">

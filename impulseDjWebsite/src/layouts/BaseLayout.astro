@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/tron.css';
 import '../styles/fader.css';
+import '../styles/extras.css';
 import '@fontsource-variable/syne';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/space-grotesk';
@@ -21,7 +22,8 @@ const { title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/brand/icon.png" />
+    <link rel="apple-touch-icon" href="/brand/icon.png" />
   </head>
   <body class="min-h-screen bg-ink text-paper">
     <Header />
@@ -35,6 +37,7 @@ const { title, description = site.description } = Astro.props;
       import '../scripts/carousel.js';
       import '../scripts/stage.js';
       import '../scripts/landing.js';
+      import '../scripts/whatsapp.js';
       import '../scripts/player.js';
     </script>
   </body>
