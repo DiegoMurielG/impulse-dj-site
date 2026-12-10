@@ -1,0 +1,10 @@
+---
+import site from '../../data/site.json';
+const text = encodeURIComponent('Hola Diego, quiero cotizar un evento con Impulse DMG.');
+---
+<a
+  href={`https://wa.me/${site.contact.whatsapp}?text=${text}`}
+  target="_blank" rel="noopener noreferrer"
+  aria-label="Cotizar por WhatsApp"
+  class="fixed bottom-6 right-6 z-40 border border-line-strong bg-ink px-4 py-3 font-mono text-xs uppercase tracking-wider transition-colors hover:border-blue hover:text-blue"
+>WhatsApp</a>

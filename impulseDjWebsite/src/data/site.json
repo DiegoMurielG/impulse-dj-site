@@ -1,0 +1,23 @@
+{
+  "name": "IMPULSE DMG",
+  "artist": "Diego Muriel",
+  "tagline": "DJ para eventos y antros · Productor · CDMX",
+  "description": "Diego Muriel (Impulse DMG): DJ para eventos y antros, y productor en CDMX. Paquetes, cotización y trayectoria.",
+  "contact": {
+    "whatsapp": "525578199076",
+    "whatsappDisplay": "+52 55 7819 9076",
+    "email": "booking@impulsedmg.com",
+    "pressEmail": "impulse.oficial.artist@gmail.com"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/impulse.dmg/",
+    "soundcloud": "https://soundcloud.com/impulse_dmg",
+    "youtube": "https://www.youtube.com/@impulse_dmg",
+    "facebook": "https://www.facebook.com/impulse.dmg.official"
+  },
+  "nav": [
+    { "label": "Contrátame", "href": "/contrata" },
+    { "label": "Conóceme", "href": "/conoce" },
+    { "label": "Contacto", "href": "/contacto" }
+  ]
+}

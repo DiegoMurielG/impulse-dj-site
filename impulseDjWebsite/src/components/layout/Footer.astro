@@ -1,0 +1,17 @@
+---
+import site from '../../data/site.json';
+const social = Object.entries(site.social);
+---
+<footer class="flex flex-col items-start justify-between gap-8 border-t border-line px-6 py-12 md:flex-row md:items-center lg:px-16">
+  <div>
+    <span class="block font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
+    <p class="mt-1 text-sm text-muted">{site.artist} / Impulse DMG</p>
+  </div>
+  <div class="flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs uppercase text-muted">
+    <a class="hover:text-blue" href={`mailto:${site.contact.email}`}>Correo</a>
+    <a class="hover:text-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    {social.map(([name, url]) => (
+      <a class="capitalize hover:text-blue" href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+    ))}
+  </div>
+</footer>

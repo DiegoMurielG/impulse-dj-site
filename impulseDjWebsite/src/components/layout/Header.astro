@@ -1,0 +1,55 @@
+---
+import site from '../../data/site.json';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-line bg-ink px-6 py-4 lg:px-16">
+  <a href="/" class="flex items-center gap-3">
+    <span class="font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
+  </a>
+
+  <nav aria-label="Navegación principal" class="hidden items-center gap-8 lg:flex">
+    {site.nav.map((item) => (
+      <a
+        href={item.href}
+        data-route
+        class:list={[
+          'font-mono text-sm uppercase tracking-wider transition-colors hover:text-blue',
+          path === item.href && 'border-b-2 border-blue text-blue',
+        ]}
+      >{item.label}</a>
+    ))}
+  </nav>
+
+  <div class="flex items-center gap-3">
+    <a href="/contacto" data-route class="hidden bg-orange px-6 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper lg:inline-flex">Cotizar</a>
+    <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase lg:hidden">Menú</button>
+  </div>
+</header>
+
+<div id="menu" hidden class="fixed inset-0 z-[60] flex-col justify-between bg-ink p-6" role="dialog" aria-modal="true" aria-label="Menú móvil">
+  <div class="flex items-center justify-between border-b border-line pb-4">
+    <span class="font-display text-lg font-extrabold uppercase tracking-wider">{site.name}</span>
+    <button id="menu-close" type="button" aria-label="Cerrar menú" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase">Cerrar</button>
+  </div>
+  <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">
+    {site.nav.map((item) => (
+      <a href={item.href} data-route class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
+    ))}
+    <a href="/contacto" data-route class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
+  </nav>
+  <div class="flex flex-col gap-2 border-t border-line pt-4 font-mono text-xs uppercase text-muted">
+    <span>{site.contact.email}</span>
+    <span>{site.contact.whatsappDisplay}</span>
+  </div>
+</div>
+
+<script>
+  const menu = document.getElementById('menu');
+  const openBtn = document.getElementById('menu-open');
+  const closeBtn = document.getElementById('menu-close');
+  const open = () => { menu?.removeAttribute('hidden'); menu?.classList.add('flex'); openBtn?.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
+  const close = () => { menu?.setAttribute('hidden', ''); menu?.classList.remove('flex'); openBtn?.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  openBtn?.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+</script>
