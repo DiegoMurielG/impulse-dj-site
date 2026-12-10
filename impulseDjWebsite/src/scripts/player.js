@@ -1,21 +1,36 @@
 import media from '../data/media.json';
 
+const DEFAULT_VOLUME = 50;
+const VOLUME_KEY = 'dmg-vol';
+
 const tracks = Object.fromEntries(media.soundcloud.map((t) => [`soundcloud:${t.id}`, t]));
 const order = Object.keys(tracks);
 
-let storedVolume = 80;
+let initialVolume = DEFAULT_VOLUME;
 try {
-  const v = Number(localStorage.getItem('dmg-volume') ?? 80);
-  if (Number.isFinite(v)) storedVolume = Math.min(100, Math.max(0, v));
+  const raw = localStorage.getItem(VOLUME_KEY);
+  const v = Number(raw);
+  if (raw !== null && Number.isFinite(v) && v > 0 && v <= 100) initialVolume = v;
 } catch { /* storage unavailable */ }
 
-const s = { key: null, playing: false, pos: 0, dur: 0, volume: storedVolume, seeking: false };
+const s = {
+  key: null,
+  playing: false,
+  pos: 0,
+  dur: 0,
+  volume: initialVolume,
+  lastVolume: initialVolume,
+  seeking: false,
+  expanded: false,
+};
 let widget = null;
 let widgetPromise = null;
 let scPromise = null;
 let loadedUrl = null;
 
 const $ = (sel) => document.querySelector(sel);
+const all = (sel) => document.querySelectorAll(sel);
+const isDesktop = () => matchMedia('(min-width: 768px)').matches;
 const fmt = (ms) => {
   const t = Math.max(0, Math.floor(ms / 1000));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
@@ -80,20 +95,43 @@ function render() {
   const bar = $('[data-player-bar]');
   if (!bar) return;
   const t = s.key ? tracks[s.key] : null;
+  if (!t) s.expanded = false;
   bar.hidden = !t;
-  $('[data-whatsapp-fab]')?.style.setProperty('transform', t ? 'translateY(-76px)' : '');
+  bar.toggleAttribute('data-expanded', Boolean(t) && s.expanded);
+  all('[data-player-expand]').forEach((b) => {
+    b.setAttribute('aria-expanded', String(s.expanded));
+  });
+
+  const h = t ? bar.offsetHeight + 8 : 0;
+  $('[data-whatsapp-fab]')?.style.setProperty('transform', t ? `translateY(-${h}px)` : '');
+  document.body.style.paddingBottom = t ? '80px' : '';
+
   if (t) {
-    $('[data-player-title]').textContent = t.title;
-    const toggle = $('[data-player-toggle]');
-    toggle.textContent = s.playing ? '❚❚' : '▶';
-    toggle.setAttribute('aria-label', s.playing ? 'Pausar' : 'Reproducir');
-    $('[data-player-elapsed]').textContent = fmt(s.pos);
-    $('[data-player-duration]').textContent = fmt(s.dur);
-    if (!s.seeking) $('[data-player-seek]').value = s.dur ? String(Math.round((s.pos / s.dur) * 1000)) : '0';
+    all('[data-player-title]').forEach((el) => { el.textContent = t.title; });
+    all('[data-player-toggle]').forEach((el) => {
+      el.textContent = s.playing ? '❚❚' : '▶';
+      el.setAttribute('aria-label', s.playing ? 'Pausar' : 'Reproducir');
+    });
+    all('[data-player-elapsed]').forEach((el) => { el.textContent = fmt(s.pos); });
+    all('[data-player-duration]').forEach((el) => { el.textContent = fmt(s.dur); });
+    if (!s.seeking) {
+      const val = s.dur ? String(Math.round((s.pos / s.dur) * 1000)) : '0';
+      all('[data-player-seek]').forEach((el) => { el.value = val; });
+    }
   }
-  const vol = $('[data-player-volume]');
-  if (vol && document.activeElement !== vol) vol.value = String(s.volume);
-  document.querySelectorAll('[data-play-track]').forEach((btn) => {
+
+  all('[data-player-volume]').forEach((el) => {
+    if (document.activeElement !== el) el.value = String(s.volume);
+  });
+  const muted = s.volume === 0;
+  all('[data-player-mute]').forEach((b) => {
+    b.querySelector('[data-icon-on]')?.classList.toggle('hidden', muted);
+    b.querySelector('[data-icon-off]')?.classList.toggle('hidden', !muted);
+    b.setAttribute('aria-label', muted ? 'Activar sonido' : 'Silenciar');
+    b.setAttribute('aria-pressed', String(muted));
+  });
+
+  all('[data-play-track]').forEach((btn) => {
     const on = btn.dataset.playTrack === s.key;
     btn.setAttribute('aria-pressed', String(on && s.playing));
     const lab = btn.querySelector('[data-play-label]');
@@ -145,30 +183,52 @@ function closePlayer() {
   s.playing = false;
   s.pos = 0;
   s.dur = 0;
+  s.expanded = false;
   render();
 }
 
 function setVolume(v) {
   s.volume = v;
+  if (v > 0) {
+    s.lastVolume = v;
+    try { localStorage.setItem(VOLUME_KEY, String(v)); } catch { /* ignore */ }
+  }
   widget?.setVolume(v);
-  try { localStorage.setItem('dmg-volume', String(v)); } catch { /* ignore */ }
+  render();
+}
+
+function toggleMute() {
+  if (s.volume === 0) setVolume(s.lastVolume || DEFAULT_VOLUME);
+  else setVolume(0);
+}
+
+function toggleExpanded() {
+  if (!s.key || isDesktop()) return;
+  s.expanded = !s.expanded;
+  render();
 }
 
 document.addEventListener('click', (e) => {
-  const trackBtn = e.target.closest?.('[data-play-track]');
+  const target = e.target;
+  const trackBtn = target.closest?.('[data-play-track]');
   if (trackBtn) { playTrack(trackBtn.dataset.playTrack); return; }
-  if (e.target.closest?.('[data-player-toggle]')) widget?.toggle();
-  else if (e.target.closest?.('[data-player-prev]')) step(-1);
-  else if (e.target.closest?.('[data-player-next]')) step(1);
-  else if (e.target.closest?.('[data-player-close]')) closePlayer();
+  if (target.closest?.('[data-player-toggle]')) widget?.toggle();
+  else if (target.closest?.('[data-player-prev]')) step(-1);
+  else if (target.closest?.('[data-player-next]')) step(1);
+  else if (target.closest?.('[data-player-mute]')) toggleMute();
+  else if (target.closest?.('[data-player-expand]')) toggleExpanded();
+  else if (target.closest?.('[data-player-close]')) closePlayer();
 });
 
 document.addEventListener('input', (e) => {
-  if (e.target.matches?.('[data-player-seek]')) {
+  const el = e.target;
+  if (el.matches?.('[data-player-seek]')) {
     s.seeking = true;
-    $('[data-player-elapsed]').textContent = fmt((Number(e.target.value) / 1000) * s.dur);
-  } else if (e.target.matches?.('[data-player-volume]')) {
-    setVolume(Number(e.target.value));
+    all('[data-player-seek]').forEach((o) => { if (o !== el) o.value = el.value; });
+    const label = fmt((Number(el.value) / 1000) * s.dur);
+    all('[data-player-elapsed]').forEach((o) => { o.textContent = label; });
+  } else if (el.matches?.('[data-player-volume]')) {
+    setVolume(Number(el.value));
   }
 });
 
@@ -182,5 +242,17 @@ document.addEventListener('change', (e) => {
   }
 });
 
-document.addEventListener('page:ready', render);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && s.expanded) {
+    s.expanded = false;
+    render();
+  }
+});
+
+window.addEventListener('resize', render);
+
+document.addEventListener('page:ready', () => {
+  s.expanded = false;
+  render();
+});
 render();
