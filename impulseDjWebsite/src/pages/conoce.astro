@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DiscCarousel from '../components/conoce/DiscCarousel.astro';
 import site from '../data/site.json';
 import venues from '../data/venues.json';
 import media from '../data/media.json';
 const sec = 'border-b border-line px-6 py-16 lg:px-16 lg:py-24';
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const latin = media.soundcloud.find((m) => m.id === 'latin-tech');
 ---
 <BaseLayout title="Conóceme | Diego Muriel — Impulse DMG" description="Diego Muriel (Impulse DMG): DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos.">
   <section class={sec} id="bio">
@@ -52,67 +54,58 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
         </div>
       ))}
     </div>
-    <p class="mt-10 font-mono text-sm uppercase">Tarifa de lanzamiento desde $500–$750 MXN por set de 1 hora.</p>
-    <a href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Booking para club o bar')}`} class="mt-4 inline-flex border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Contactar para booking</a>
+
+    <div class="mt-16" id="muestra-sonora">
+      <p class={label}>Mixes y tracks</p>
+      <h3 class="mt-3 font-display text-4xl font-extrabold uppercase lg:text-5xl">Muestra sonora</h3>
+      <div class="mt-12 space-y-16">
+        <DiscCarousel source="soundcloud" title="SoundCloud" items={media.soundcloud} placeholders={media.placeholders?.soundcloud ?? 0} />
+        <DiscCarousel source="youtube" title="YouTube" items={media.youtube} placeholders={media.placeholders?.youtube ?? 0} />
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-line p-8 lg:flex-row lg:items-center lg:p-10">
+      <div class="space-y-2">
+        <span class="block font-mono text-xs uppercase text-orange">Booking clubes y bares</span>
+        <p class="font-display text-2xl font-bold uppercase">Tarifa de lanzamiento desde $500–$750 MXN por set de 1 hora</p>
+      </div>
+      <a href={`mailto:${site.contact.email}?subject=${encodeURIComponent('Booking para club o bar')}`} class="shrink-0 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Contactar para booking</a>
+    </div>
   </section>
 
-  <section class={sec} id="musica">
-    <p class={label}>03 // Mixes y tracks</p>
-    <h2 class={h2}>Muestra sonora</h2>
-    <p class="mt-4 max-w-xl text-sm text-muted">El reproductor sigue sonando mientras navegas por el sitio.</p>
-    <ul class="mt-10 border-t border-line">
-      {media.soundcloud.map((m, i) => (
-        <li class="grid gap-4 border-b border-line py-5 md:grid-cols-12 md:items-center">
-          <span class="font-mono text-xs uppercase text-blue md:col-span-2">{String(i + 1).padStart(2, '0')} / SoundCloud</span>
-          <div class="md:col-span-6">
-            <p class="font-display text-xl font-bold uppercase">{m.title}</p>
-            <p class="mt-1 font-mono text-xs uppercase text-muted">{m.keywords.join(' · ')}</p>
-          </div>
-          <div class="flex items-center gap-4 md:col-span-4 md:justify-end">
-            <button type="button" data-play-track={`soundcloud:${m.id}`} aria-pressed="false" class="bg-orange px-5 py-3 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper"><span data-play-label>Reproducir</span></button>
-            <a href={m.url} target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase underline hover:text-blue">SoundCloud ↗</a>
-          </div>
-        </li>
-      ))}
-      {media.youtube.map((m, i) => (
-        <li class="grid gap-4 border-b border-line py-5 md:grid-cols-12 md:items-center">
-          <span class="font-mono text-xs uppercase text-blue md:col-span-2">{String(media.soundcloud.length + i + 1).padStart(2, '0')} / YouTube</span>
-          <div class="md:col-span-6">
-            <p class="font-display text-xl font-bold uppercase">{m.title}</p>
-            <p class="mt-1 font-mono text-xs uppercase text-muted">{m.keywords.join(' · ')}</p>
-          </div>
-          <div class="flex items-center gap-4 md:col-span-4 md:justify-end">
-            <a href={m.url} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">Ver en YouTube ↗</a>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class={sec} id="urbano">
-    <p class={label}>04 // Línea secundaria</p>
+  <section class={`${sec} bg-navy`} id="urbano">
+    <p class={label}>03 // Línea secundaria</p>
     <h2 class={h2}>Trayectoria urbana</h2>
     <p class="mt-6 max-w-2xl text-lg text-muted">{venues.urbano[0].name}: {venues.urbano[0].note}</p>
     <div class="mt-10 grid gap-6 sm:grid-cols-3">
       {['Perreo Ensueño ed. 1', 'Perreo Ensueño ed. 2', 'Pista con ~300 asistentes'].map((t, i) => (
-        <div class="flex aspect-square flex-col justify-between border border-line p-6">
+        <div class="flex aspect-video flex-col justify-between border border-line bg-ink p-5">
           <span class="font-mono text-xs text-blue">{String(i + 1).padStart(2, '0')} / 03</span>
           <p class="font-mono text-xs uppercase text-muted">Foto pendiente: {t}</p>
         </div>
       ))}
     </div>
+    {latin && (
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 border border-line bg-ink p-6 sm:flex-row sm:items-center">
+        <div class="space-y-1">
+          <span class="font-mono text-xs uppercase text-blue">SoundCloud // Mix 02</span>
+          <h3 class="font-display text-lg font-bold uppercase">{latin.title}</h3>
+        </div>
+        <button type="button" data-play-track={`soundcloud:${latin.id}`} class="bg-blue px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper">Reproducir en SoundCloud</button>
+      </div>
+    )}
   </section>
 
   <section class={sec} id="recintos">
-    <p class={label}>05 // Historial de venues</p>
+    <p class={label}>04 // Historial de venues</p>
     <h2 class={h2}>Recintos</h2>
-    <ul class="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-8 font-display text-xl font-bold uppercase sm:grid-cols-2 lg:grid-cols-3">
-      {venues.others.map((v) => <li>{v}</li>)}
+    <ul class="mt-10 flex flex-wrap gap-3">
+      {venues.others.map((v) => <li class="border border-line px-4 py-2 font-mono text-xs uppercase transition-colors hover:border-blue hover:text-blue">{v}</li>)}
     </ul>
   </section>
 
   <section class="px-6 py-16 lg:px-16" id="contratar">
-    <p class={label}>06 // Conecta y reserva</p>
+    <p class={label}>05 // Conecta y reserva</p>
     <h2 class={h2}>Escucha y contrata</h2>
     <div class="mt-8 flex flex-wrap gap-6 font-mono text-sm uppercase">
       <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>

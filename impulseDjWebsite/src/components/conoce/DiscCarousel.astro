@@ -1,0 +1,71 @@
+---
+import media from '../../data/media.json';
+import generated from '../../data/media.generated.json';
+
+const { source, title, items, placeholders = 0 } = Astro.props;
+const FALLBACK = media.fallbackCover;
+const pad = (n) => String(n).padStart(2, '0');
+const total = items.length;
+const slots = [
+  ...items.map((t, i) => {
+    const key = `${source}:${t.id}`;
+    return { ...t, key, cover: generated.covers?.[key] || FALLBACK, num: `${pad(i + 1)} / ${pad(total)}` };
+  }),
+  ...Array.from({ length: placeholders }, (_, i) => ({ placeholder: true, key: `ph-${source}-${i}`, title: 'PRÓXIMAMENTE', num: '' })),
+];
+const chevron = (d) => `<svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const arrowBtn = 'absolute z-10 hidden h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-paper bg-ink text-paper transition-colors hover:border-blue hover:text-blue sm:flex';
+const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
+---
+<div class="w-full space-y-4" data-carousel={source} role="region" aria-roledescription="carousel" aria-label={`Muestra sonora: ${title}`}>
+  <div class="flex items-center justify-between">
+    <span class="font-mono text-sm uppercase">{title}</span>
+    <span class="font-mono text-xs uppercase text-blue" data-carousel-counter>01 / {pad(total)}</span>
+  </div>
+
+  <div class="relative flex items-center">
+    <button type="button" data-carousel-prev aria-label="Anterior" class={`${arrowBtn} left-0`} set:html={chevron('m15 6-6 6 6 6')}></button>
+    <div class="tron-carousel-wrap">
+      <div class="tron-track" data-carousel-track>
+        {slots.map((t) => (
+          <div class="tron-slide">
+            <button
+              type="button"
+              class="tron-disc-btn"
+              disabled={t.placeholder}
+              data-play-track={t.placeholder ? undefined : t.key}
+              aria-label={t.placeholder ? 'Próximamente' : `Reproducir ${t.title}`}
+            >
+              <div class="tron-disc-body">
+                <svg class="tron-rings-svg" viewBox="0 0 260 260" aria-hidden="true">
+                  <circle class="tron-ring-stroke" cx="130" cy="130" r="122" fill="none" stroke-width="1.5" stroke-dasharray={t.placeholder ? '6 8' : '160 22 95 22'} />
+                  <circle class="tron-ring-stroke" cx="130" cy="130" r="102" fill="none" stroke-width="1.2" stroke-dasharray={t.placeholder ? '4 10' : '110 18 75 18'} />
+                  <circle class="tron-ring-stroke" cx="130" cy="130" r="82" fill="none" stroke-width="1" stroke-dasharray={t.placeholder ? '3 12' : '65 14 90 14'} />
+                </svg>
+                <div class="tron-disc-spin">
+                  <div class="tron-inner-label">
+                    {!t.placeholder && <img src={t.cover} alt="" loading="lazy" onerror={onerr} />}
+                    <div class="tron-tick"></div>
+                    <div class="tron-spindle"></div>
+                  </div>
+                </div>
+              </div>
+            </button>
+            <div class="tron-label-tab">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="line-clamp-2 font-display text-xs font-extrabold uppercase leading-tight">{t.title}</h4>
+                {t.num && <span class="shrink-0 font-mono text-[11px] uppercase text-blue">{t.num}</span>}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <button type="button" data-carousel-next aria-label="Siguiente" class={`${arrowBtn} right-0`} set:html={chevron('m9 6 6 6-6 6')}></button>
+  </div>
+
+  <div aria-hidden="true" class="tron-shelf-wrap">
+    <div class="tron-shelf-line"></div>
+    <div class="tron-shelf-reflection"></div>
+  </div>
+</div>
