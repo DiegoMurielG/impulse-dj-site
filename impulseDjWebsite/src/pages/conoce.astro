@@ -96,7 +96,7 @@ const pad = (n) => String(n).padStart(2, '0');
     <p class="mt-6 max-w-2xl text-lg text-muted">{venues.urbano[0].name}: {venues.urbano[0].note}</p>
     <div class="mt-10 grid gap-6 sm:grid-cols-3">
       {photos.urbano.map((p, i) => (
-        <figure class="relative aspect-video overflow-hidden border border-line bg-ink">
+        <figure class="relative aspect-square overflow-hidden border border-line bg-ink">
           {p.src ? (
             <img src={p.src} alt={p.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
           ) : (

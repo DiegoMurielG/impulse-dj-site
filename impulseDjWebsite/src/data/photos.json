@@ -1,15 +1,15 @@
 {
   "techno": [
-    { "title": "Set en Bajo Mundo", "src": "", "alt": "Impulse DMG en Bajo Mundo" },
-    { "title": "Aniversario Subhaus", "src": "", "alt": "Impulse DMG en el aniversario de Subhaus" },
-    { "title": "Subhaus Room", "src": "", "alt": "Impulse DMG en Subhaus Room" },
-    { "title": "Coffee Rave MX", "src": "", "alt": "Impulse DMG en Coffee Rave MX" },
-    { "title": "Kaie Café", "src": "", "alt": "Impulse DMG en Kaie Café" },
-    { "title": "Detalle de cabina", "src": "", "alt": "Detalle de la cabina de Impulse DMG" }
+    { "title": "Set en Bajo Mundo", "src": "../../public/brand/Set en Bajo Mundo.jpg", "alt": "Impulse DMG en Bajo Mundo" },
+    { "title": "Aniversario Subhaus", "src": "../../public/brand/Aniversario Subhaus.png", "alt": "Impulse DMG en el aniversario de Subhaus" },
+    { "title": "Coffee Rave MX", "src": "../../public/brand/Coffee Rave MX.png", "alt": "Impulse DMG en Coffee Rave MX" },
+    { "title": "Subhaus Room", "src": "../../public/brand/Subhaus Room.jpg", "alt": "Impulse DMG en Bajo Mundo Take Over" },
+    { "title": "Kaie Café", "src": "../../public/brand/Kaie Café.png", "alt": "Impulse DMG en Kaie Café" },
+    { "title": "Detalle de cabina", "src": "../../public/brand/Detalle de cabina.jpg", "alt": "Detalle de la cabina de Impulse DMG" }
   ],
   "urbano": [
-    { "title": "Perreo Ensueño ed. 1", "src": "", "alt": "Perreo Ensueño, primera edición" },
-    { "title": "Perreo Ensueño ed. 2", "src": "", "alt": "Perreo Ensueño, segunda edición" },
-    { "title": "Pista con ~300 asistentes", "src": "", "alt": "Pista de Perreo Ensueño con unos 300 asistentes" }
+    { "title": "Perreo Ensueño ed. 1", "src": "../../public/brand/Perreo Ensueño ed. 1.png", "alt": "Perreo Ensueño, primera edición" },
+    { "title": "Pista con ~300 asistentes", "src": "../../public/brand/impulse en perreo ensueño.JPG", "alt": "Impulse DMG en Perreo Ensueño" },
+    { "title": "Perreo Ensueño ed. 2", "src": "../../public/brand/Perreo Ensueño ed. 2.png", "alt": "Perreo Ensueño, segunda edición" }
   ]
 }
