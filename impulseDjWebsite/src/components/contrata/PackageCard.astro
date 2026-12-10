@@ -1,0 +1,31 @@
+---
+import { mxn } from '../../lib/format.js';
+const { pkg } = Astro.props;
+---
+<article
+  data-package-card={pkg.id}
+  class:list={[
+    'relative flex flex-col justify-between bg-ink p-6 transition-all duration-300 hover:-translate-y-1',
+    pkg.recommended ? 'border-2 border-blue' : 'border border-line hover:border-blue',
+  ]}
+>
+  <div>
+    <div class="mb-4 flex items-center justify-between gap-2">
+      <span class:list={['font-mono text-xs uppercase', pkg.recommended ? 'text-blue' : 'text-muted']}>{pkg.index} / {pkg.label}</span>
+      {pkg.recommended && <span class="bg-blue px-2.5 py-1 font-mono text-xs uppercase text-ink">Recomendado</span>}
+    </div>
+    <h3 class="mb-2 font-display text-2xl font-bold uppercase">{pkg.name}</h3>
+    <div class="my-4 border-y border-line py-4">
+      <span class="font-display text-4xl font-bold text-blue">{mxn(pkg.price)}</span>
+      <span class="ml-1 font-mono text-xs uppercase text-muted">MXN / {pkg.hours} h</span>
+    </div>
+    <p class="mb-4 text-sm">{pkg.description}</p>
+    {pkg.includesTitle && <p class="mb-2 font-mono text-xs uppercase text-blue">{pkg.includesTitle}</p>}
+    <ul class="mb-8 space-y-2 text-sm text-muted">
+      {pkg.includes.map((i) => (
+        <li class="flex items-start gap-2"><span class="text-blue">—</span><span>{i}</span></li>
+      ))}
+    </ul>
+  </div>
+  <button type="button" data-select-package={pkg.id} class="w-full bg-orange px-4 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper active:scale-95">Cotizar este paquete</button>
+</article>

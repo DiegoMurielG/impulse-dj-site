@@ -1,26 +1,32 @@
 [
   {
     "id": "cabina", "index": "01", "label": "Básico", "name": "Cabina", "price": 3600, "hours": 5,
-    "description": "DJ, controladora y cables.",
-    "includes": ["Mesa (opcional)", "2 biombos con enredadera", "Mantel", "Transporte en zona metropolitana de CDMX sin costo"],
+    "description": "DJ + controladora y cableado profesional.",
+    "includesTitle": "Sin costo adicional:",
+    "includes": ["Mesa (opcional)", "2 biombos decorativos con enredadera", "Mantel", "Transporte en zona metropolitana de CDMX"],
     "hasLights": false, "hasAudio": false, "recommended": false
   },
   {
     "id": "cabina-luces", "index": "02", "label": "Iluminación", "name": "Cabina + Luces", "price": 4400, "hours": 5,
-    "description": "Ideal si el lugar ya cuenta con audio.",
-    "includes": ["Todo lo de Cabina", "4 tiras LED de un solo color (azul, morado, rojo, amarillo/naranja)", "1 cabeza LED sensible a la música"],
+    "description": "Ideal si el lugar ya cuenta con audio instalado.",
+    "includes": ["Todo lo incluido en Cabina", "4 barras LED de un solo color (azul, morado, rojo, amarillo/naranja)", "1 cabeza móvil LED audiorítmica"],
     "hasLights": true, "hasAudio": false, "recommended": false
   },
   {
     "id": "cabina-audio", "index": "03", "label": "Completo", "name": "Cabina + Audio", "price": 4600, "hours": 5,
-    "description": "Solución de sonido para hasta 150 personas.",
-    "includes": ["Todo lo de Cabina", "Torre de audio hasta 150 personas", "Mezcladora y cables de alta calidad y baja impedancia", "Extensiones, multicontactos y reductor de picos"],
+    "description": "Solución integral de sonido hasta 150 personas.",
+    "includes": ["Todo lo incluido en Cabina", "Torre de audio hasta 150 personas", "Mezcladora y cables de baja impedancia de alta calidad", "Extensiones, multicontactos y supresor de picos"],
     "hasLights": false, "hasAudio": true, "recommended": true
   },
   {
     "id": "cabina-audio-luces", "index": "04", "label": "Full setup", "name": "Cabina + Audio + Luces", "price": 5400, "hours": 5,
-    "description": "Todo en un solo montaje.",
-    "includes": ["Todo lo de Cabina + Audio", "4 tiras LED de un solo color", "1 cabeza LED sensible a la música"],
+    "description": "Todo lo anterior incluido en un solo montaje.",
+    "includes": ["Cabina DJ profesional + biombos", "Torre de audio hasta 150 personas", "4 barras LED + 1 cabeza móvil audiorítmica", "Cableado, supresor y transporte CDMX"],
     "hasLights": true, "hasAudio": true, "recommended": false
+  },
+  {
+    "id": "a-medida", "custom": true, "name": "A medida (+150 personas)", "price": null, "hours": 5,
+    "optionLabel": "Evento +150 personas / Cotización a medida",
+    "hasLights": false, "hasAudio": false, "recommended": false
   }
 ]

@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # mail credentials (never commit)
 public/api/mail-config.php
+
+# generated from src/data on npm run dev / build
+public/api/pricing.json

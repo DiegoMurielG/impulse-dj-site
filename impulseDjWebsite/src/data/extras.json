@@ -1,9 +1,9 @@
 [
-  { "id": "luces", "name": "Luces", "price": 800, "unit": "", "note": "4 tiras LED de un color + 1 cabeza LED sensible a la música. Se agrega a Cabina o Cabina + Audio.", "max": 1 },
-  { "id": "humo", "name": "Máquina de humo", "price": 1200, "unit": "", "note": "Solo si el lugar lo permite. Confirma con el venue antes del evento.", "max": 1 },
-  { "id": "techo", "name": "Techo plegable 4×4 para cabina", "price": 600, "unit": "", "note": "Protege al DJ y al equipo. Solo en exterior. No sustituye una carpa para invitados.", "max": 1 },
-  { "id": "lona", "name": "Lona 3×4 adicional", "price": 400, "unit": "c/u", "note": "Sombra extra o cierre lateral. Máximo 3 piezas.", "max": 3 },
-  { "id": "transporte", "name": "Transporte a periferia", "price": 500, "unit": "", "note": "Santa Fe, Satélite y zonas alejadas del área metropolitana.", "max": 1 },
-  { "id": "hora-extra", "name": "Hora extra", "price": null, "unit": "", "note": "Disponible. Se cotiza por evento.", "max": 0 },
-  { "id": "otros", "name": "Audio para más de 150 personas, luces adicionales o viajes a otro estado", "price": null, "unit": "", "note": "Se cotiza aparte.", "max": 0 }
+  { "id": "luces", "name": "Luces (agregar a Cabina o Cabina + Audio)", "short": "Luces", "price": 800, "unit": "", "note": "4 barras LED de un solo color + 1 cabeza móvil LED audiorítmica.", "max": 1 },
+  { "id": "humo", "name": "Máquina de humo", "short": "Máquina de humo", "price": 1200, "unit": "", "note": "Solo si el lugar lo permite; el cliente confirma antes con el venue.", "max": 1 },
+  { "id": "techo", "name": "Techo plegable 4×4 para cabina", "short": "Techo 4×4", "price": 600, "unit": "", "note": "Solo exterior, protege al DJ y el equipo de sol o lluvia ligera.", "max": 1 },
+  { "id": "lona", "name": "Lona 3×4 adicional", "short": "Lona 3×4", "price": 400, "unit": "c/u", "note": "Máximo 3 piezas, para sombra o cubierta lateral extra.", "max": 3 },
+  { "id": "transporte", "name": "Transporte a periferia", "short": "Transporte a periferia", "price": 500, "unit": "", "note": "Santa Fe, Satélite y zonas alejadas del área metropolitana.", "max": 1 },
+  { "id": "hora-extra", "name": "Hora extra", "short": "Hora extra", "price": null, "quotable": true, "priceLabel": "Se cotiza por evento", "note": "Disponible bajo disponibilidad en el evento.", "max": 1 },
+  { "id": "otros", "name": "Audio +150 personas, iluminación adicional o viajes a otro estado", "short": "Otros", "price": null, "priceLabel": "Cotizar aparte", "note": "Producción escalable para festivales, bodas y eventos foráneos.", "max": 0 }
 ]

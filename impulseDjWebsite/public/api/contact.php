@@ -30,6 +30,14 @@ if (trim((string)($_POST['website'] ?? '')) !== '') {
     respond(200, ['ok' => true]);
 }
 
+// pricing.json is generated from src/data/*.json at build time (scripts/generate-pricing.mjs)
+$pricing = json_decode((string)@file_get_contents(__DIR__ . '/pricing.json'), true);
+if (!is_array($pricing) || !isset($pricing['packages'], $pricing['extras'])) {
+    respond(500, ['ok' => false, 'error' => 'Configuración de precios no disponible.']);
+}
+$packages = $pricing['packages'];
+$extras = $pricing['extras'];
+
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 $rlFile = sys_get_temp_dir() . '/impulse_rl_' . md5($ip);
 $now = time();
@@ -47,21 +55,6 @@ function field(string $key, int $max): string {
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
     return mb_substr(trim($v), 0, $max);
 }
-
-// Keep in sync with src/data/packages.json and src/data/extras.json
-$packages = [
-    'cabina' => ['name' => 'Cabina', 'price' => 3600, 'lights' => false],
-    'cabina-luces' => ['name' => 'Cabina + Luces', 'price' => 4400, 'lights' => true],
-    'cabina-audio' => ['name' => 'Cabina + Audio', 'price' => 4600, 'lights' => false],
-    'cabina-audio-luces' => ['name' => 'Cabina + Audio + Luces', 'price' => 5400, 'lights' => true],
-];
-$extras = [
-    'luces' => ['name' => 'Luces', 'price' => 800, 'max' => 1],
-    'humo' => ['name' => 'Máquina de humo', 'price' => 1200, 'max' => 1],
-    'techo' => ['name' => 'Techo plegable 4x4', 'price' => 600, 'max' => 1],
-    'lona' => ['name' => 'Lona 3x4 adicional', 'price' => 400, 'max' => 3],
-    'transporte' => ['name' => 'Transporte a periferia', 'price' => 500, 'max' => 1],
-];
 
 $nombre = field('nombre', 100);
 $whatsapp = field('whatsapp', 30);
@@ -89,16 +82,21 @@ $total = $pkg['price'];
 $extrasLines = [];
 foreach ($extras as $id => $e) {
     if ($id === 'luces' && $pkg['lights']) continue;
-    $qty = min($e['max'], max(0, (int)($_POST['extra-' . $id] ?? 0)));
-    if ($qty > 0) {
+    $qty = min((int)$e['max'], max(0, (int)($_POST['extra-' . $id] ?? 0)));
+    if ($qty < 1) continue;
+    if ($e['price'] !== null && $total !== null) {
         $total += $e['price'] * $qty;
-        $extrasLines[] = $e['name'] . ($qty > 1 ? ' x' . $qty : '');
     }
+    $extrasLines[] = $e['name'] . ($qty > 1 ? ' x' . $qty : '') . ($e['price'] === null ? ' (por cotizar)' : '');
 }
 $clientTotal = (int)($_POST['total_estimado'] ?? 0);
 
 $hits[] = $now;
 @file_put_contents($rlFile, json_encode($hits), LOCK_EX);
+
+$totalLine = $total === null
+    ? 'Por cotizar'
+    : '$' . number_format($total) . ' MXN' . ($clientTotal !== $total ? ' [el navegador envió: ' . $clientTotal . ']' : '');
 
 $body = implode("\n", [
     'Nueva solicitud de cotización desde impulsedmg.com',
@@ -110,9 +108,9 @@ $body = implode("\n", [
     "Zona: $zona",
     'Aforo: ' . ($aforo !== '' ? $aforo : 'No indicado'),
     '',
-    'Paquete: ' . $pkg['name'] . ' ($' . number_format($pkg['price']) . ' MXN)',
+    'Paquete: ' . $pkg['name'] . ($pkg['price'] !== null ? ' ($' . number_format($pkg['price']) . ' MXN)' : ''),
     'Extras: ' . ($extrasLines ? implode(', ', $extrasLines) : 'Ninguno'),
-    'Total estimado (servidor): $' . number_format($total) . ' MXN' . ($clientTotal !== $total ? ' [el navegador envió: ' . $clientTotal . ']' : ''),
+    'Total estimado (servidor): ' . $totalLine,
     '',
     'Mensaje:',
     $mensaje !== '' ? $mensaje : '(sin mensaje)',
