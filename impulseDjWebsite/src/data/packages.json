@@ -3,7 +3,7 @@
     "id": "cabina", "index": "01", "label": "Básico", "name": "Cabina", "price": 3600, "hours": 5,
     "description": "DJ + controladora y cableado profesional.",
     "includesTitle": "Sin costo adicional:",
-    "includes": ["Mesa (opcional)", "2 biombos decorativos con enredadera", "Mantel", "Transporte en zona metropolitana de CDMX"],
+    "includes": ["Mesa (opcional)", "2 biombos decorativos con enredadera", "Mantel", "Transporte sin costo hasta 10km a la redonda del metro Portales"],
     "hasLights": false, "hasAudio": false, "recommended": false
   },
   {
@@ -15,13 +15,13 @@
   {
     "id": "cabina-audio", "index": "03", "label": "Completo", "name": "Cabina + Audio", "price": 4600, "hours": 5,
     "description": "Solución integral de sonido hasta 150 personas.",
-    "includes": ["Todo lo incluido en Cabina", "Torre de audio hasta 150 personas", "Mezcladora y cables de baja impedancia de alta calidad", "Extensiones, multicontactos y supresor de picos"],
+    "includes": ["Todo lo incluido en Cabina", "Torre de audio para hasta 150 personas", "Mezcladora y cables de alta calidad", "Extensiones, multicontactos y supresor de picos"],
     "hasLights": false, "hasAudio": true, "recommended": true
   },
   {
     "id": "cabina-audio-luces", "index": "04", "label": "Full setup", "name": "Cabina + Audio + Luces", "price": 5400, "hours": 5,
     "description": "Todo lo anterior incluido en un solo montaje.",
-    "includes": ["Cabina DJ profesional + biombos", "Torre de audio hasta 150 personas", "4 barras LED + 1 cabeza móvil audiorítmica", "Cableado, supresor y transporte CDMX"],
+    "includes": ["Cabina DJ profesional + biombos y mantel decorativos", "Torre de audio para hasta 150 personas", "4 barras LED + 1 cabeza móvil audiorítmica", "Cableado de alta calidad y supresor de picos", "Transporte sin costo hasta 10km a la redonda del metro Portales"],
     "hasLights": true, "hasAudio": true, "recommended": false
   },
   {

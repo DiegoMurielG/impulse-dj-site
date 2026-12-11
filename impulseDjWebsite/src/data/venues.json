@@ -1,12 +1,12 @@
 {
   "techno": [
-    { "name": "Bajo Mundo", "note": "2 takeovers. El aniversario de Subhaus llenó la mitad del recinto." },
-    { "name": "Subhaus Room", "note": "" },
-    { "name": "Coffee Rave MX", "note": "" },
-    { "name": "Kaie Café", "note": "" }
+    { "name": "Bajo Mundo", "note": "2 takeovers. El aniversario de Subhaus llenó la planta baja." },
+    { "name": "Subhaus Room", "note": "Diferentes mixes y apoyo a la escena con el podcast del Room de Subhaus diponible en Youtube." },
+    { "name": "Coffee Rave MX", "note": "Recidencia de 3 ediciones con horarios estelares." },
+    { "name": "Kaie Café", "note": "DJ de confianza del dueño del lugar." }
   ],
   "urbano": [
-    { "name": "Perreo Ensueño", "note": "Ediciones 1 y 2. Alrededor de 300 asistentes en la primera." }
+    { "name": "Perreo Ensueño", "note": "3 ediciones. Al rededor de 300 asistentes por edición. Takeover en Mezontle Pedregal," }
   ],
-  "others": ["Multiforo 246", "Janis Roma", "Sono Rooftop", "MrDuck", "Mamba", "Leña del Mar", "Sonora Black", "Carpe GYM", "Evento universitario en CU"]
+  "others": ["Multiforo 246", "Janis Roma", "Sono Rooftop", "MrDuck", "Mamba", "Leña del Mar", "Sonora Black", "Kaie Café", "Carpe GYM", "The Choice", "Subhaus Room", "Bajo mundo", "Partyson", "Perreo Ensueño", "Subhaus Sessions", "Disconnected Music Sessions", "Avenna Cerde Café", "Brewphoria", "La Casita del Horror Cortex", "Neon Pride Party 2025", "Room 17", "Evento universitario en CU"]
 }
