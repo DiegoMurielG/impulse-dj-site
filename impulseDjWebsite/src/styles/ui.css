@@ -1,0 +1,84 @@
+/* ---------- Scrollbar ---------- */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: #0B0D12; box-shadow: inset 1px 0 0 rgb(240 244 241 / 0.12); }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #688DFF 0%, #3F5FD0 100%);
+    border-radius: 999px;
+    border: 3px solid #0B0D12;
+    min-height: 56px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #FF8A3D 0%, #E0661A 100%); }
+  ::-webkit-scrollbar-thumb:active { background: #FF8A3D; }
+  ::-webkit-scrollbar-corner { background: #0B0D12; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #688DFF #0B0D12; }
+}
+
+/* ---------- Buttons ---------- */
+.btn,
+:is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]) {
+  border-radius: 0.75rem;
+  font-weight: 700;
+  translate: none;
+  background-image: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.34) 50%, transparent 64%);
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  background-repeat: no-repeat;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-position 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:is(.btn, :is(a, button)[class~="font-mono"][class~="uppercase"]:not([data-date]))[class~="bg-orange"] {
+  box-shadow: 0 8px 20px -10px rgb(255 138 61 / 0.65);
+}
+:is(.btn, :is(a, button)[class~="font-mono"][class~="uppercase"]:not([data-date]))[class~="bg-blue"] {
+  box-shadow: 0 8px 20px -10px rgb(104 141 255 / 0.65);
+}
+
+.btn:active,
+:is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):active {
+  transform: translateY(0) scale(0.97);
+}
+
+:is(button, a)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  a.group:is(:hover, :focus-visible) .btn,
+  :is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):not(:disabled):hover {
+    transform: translateY(-2px);
+    background-position: -40% 0;
+  }
+
+  .btn[class~="bg-orange"]:hover,
+  a.group:is(:hover, :focus-visible) .btn[class~="bg-orange"],
+  :is(a, button)[class~="font-mono"][class~="uppercase"][class~="bg-orange"]:not([data-date]):not(:disabled):hover {
+    background-color: #ffa466;
+    box-shadow: 0 14px 28px -10px rgb(255 138 61 / 0.75);
+  }
+
+  .btn[class~="bg-blue"]:hover,
+  a.group:is(:hover, :focus-visible) .btn[class~="bg-blue"],
+  :is(a, button)[class~="font-mono"][class~="uppercase"][class~="bg-blue"]:not([data-date]):not(:disabled):hover {
+    background-color: #8fa9ff;
+    box-shadow: 0 14px 28px -10px rgb(104 141 255 / 0.75);
+  }
+
+  :is(a, button)[class~="font-mono"][class~="uppercase"][class~="border-line-strong"]:not([class~="bg-orange"]):not([class~="bg-blue"]):not([data-date]):not(:disabled):hover {
+    border-color: #688DFF;
+    background-color: rgb(104 141 255 / 0.14);
+    box-shadow: 0 10px 24px -12px rgb(104 141 255 / 0.55);
+  }
+}

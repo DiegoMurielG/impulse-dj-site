@@ -13,33 +13,33 @@ const conoceImg = img(hero.conoce);
   <section data-landing class="relative isolate border-b border-line lg:min-h-[calc(100svh-73px)]">
     <h1 class="sr-only">{site.name} — DJ y productor en CDMX</h1>
 
-    <div class="relative z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:py-0">
-      <img data-landing-line src={logo} alt="" height="112" class="mb-1 h-16 w-auto max-w-[80vw] object-contain sm:h-20 lg:h-28 lg:max-w-[24vw]" />
-      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm">{site.tagline}</p>
-      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue">CDMX · DJ &amp; Producer</p>
+    <div class="relative z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:gap-4 lg:py-0">
+      <img data-landing-line src={logo} alt="" height="224" class="mb-1 h-16 w-auto max-w-[80vw] object-contain sm:h-20 lg:h-56 lg:max-w-[34vw]" />
+      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm lg:text-base">{site.tagline}</p>
+      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue lg:text-sm">CDMX · DJ &amp; Producer</p>
 
       <div class="mt-6 grid w-full max-w-md grid-cols-1 gap-3 lg:hidden">
-        <a href="/contrata" data-route class="group flex items-center justify-between gap-3 border-2 border-orange bg-orange px-5 py-4 text-left text-ink shadow-[4px_4px_0_0_#688DFF] transition-[transform,box-shadow] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none [text-shadow:none]">
+        <a href="/contrata" data-route class="btn group flex items-center justify-between gap-3 bg-orange px-5 py-4 text-left text-ink [text-shadow:none]">
           <span class="flex flex-col">
             <span class="font-display text-2xl font-bold uppercase leading-none">Contrátame</span>
-            <span class="mt-1.5 font-mono text-[11px] uppercase tracking-wider">Paquetes y cotización</span>
+            <span class="mt-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">Paquetes y cotización</span>
           </span>
-          <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-2xl text-orange">→</span>
+          <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink text-2xl text-orange">→</span>
         </a>
-        <a href="/conoce" data-route class="group flex items-center justify-between gap-3 border-2 border-blue bg-blue px-5 py-4 text-left text-ink shadow-[4px_4px_0_0_#FF8A3D] transition-[transform,box-shadow] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none [text-shadow:none]">
+        <a href="/conoce" data-route class="btn group flex items-center justify-between gap-3 bg-blue px-5 py-4 text-left text-ink [text-shadow:none]">
           <span class="flex flex-col">
             <span class="font-display text-2xl font-bold uppercase leading-none">Conóceme</span>
-            <span class="mt-1.5 font-mono text-[11px] uppercase tracking-wider">Trayectoria y música</span>
+            <span class="mt-1.5 font-mono text-[11px] font-bold uppercase tracking-wider">Trayectoria y música</span>
           </span>
-          <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-2xl text-blue">→</span>
+          <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink text-2xl text-blue">→</span>
         </a>
       </div>
     </div>
 
     <div data-cards class="flex flex-col gap-4 p-4 sm:p-6 lg:grid lg:min-h-[calc(100svh-73px)] lg:grid-cols-2 lg:gap-0 lg:p-0">
       <LandingCard href="/contrata" id="contrata" title="Contrátame" cta="Ver paquetes y cotizar" accent="orange" image={contrataImg} side="left">
-        <p class="text-lg font-semibold">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
-        <ul class="flex flex-col gap-3">
+        <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
+        <ul class="flex flex-col gap-3 [@media(max-height:820px)]:gap-1.5 [@media(max-height:820px)]:text-sm">
           <li>DJ con carrera formal y controladora</li>
           <li>Torre de audio para hasta 150 personas</li>
           <li>Mezcladora y cableado de alta calidad</li>
@@ -49,7 +49,7 @@ const conoceImg = img(hero.conoce);
       </LandingCard>
 
       <LandingCard href="/conoce" id="conoce" title="Conóceme" cta="Explorar trayectoria y música" accent="blue" image={conoceImg} side="right">
-        <ul class="flex flex-col gap-3">
+        <ul class="flex flex-col gap-3 [@media(max-height:820px)]:gap-1.5 [@media(max-height:820px)]:text-sm">
           <li>+15 eventos en 2026</li>
           <li>2 takeovers en Bajo Mundo</li>
           <li>2 ediciones de Perreo Ensueño con ~300 asistentes por cada una</li>
