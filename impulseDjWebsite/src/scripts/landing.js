@@ -17,8 +17,8 @@ function init() {
     const panels = qr('[data-landing-panel]');
 
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    if (lines.length) tl.from(lines, { y: 28, opacity: 0, duration: 0.7, stagger: 0.12 }, 0.2);
-    if (panels.length) tl.from(panels, { y: 40, opacity: 0, duration: 0.8, stagger: 0.15 }, 0.4);
+    if (lines.length) tl.from(lines, { y: 28, opacity: 0, duration: 0.7, stagger: 0.12, clearProps: 'opacity,transform' }, 0.2);
+    if (panels.length) tl.from(panels, { y: 40, opacity: 0, duration: 0.8, stagger: 0.15, clearProps: 'opacity,transform' }, 0.4);
     if (!art) return undefined;
 
     const svg = root.querySelector(`svg[data-variant="${wide ? 'wide' : 'tall'}"]`);
