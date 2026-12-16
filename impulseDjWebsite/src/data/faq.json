@@ -8,5 +8,5 @@
   { "q": "¿Hay cargo por transporte?", "a": "Dentro de la zona metropolitana, no. Para periferia (Santa Fe, Satélite y zonas alejadas) hay un cargo de $500 MXN. Para otros estados se cotiza aparte según traslado, equipo y hospedaje." },
   { "q": "¿Qué necesito proporcionar en el lugar?", "a": "Un espacio protegido con acceso a corriente eléctrica y acceso para el montaje. Si contratas máquina de humo, confirma con el lugar que lo permite (detectores de humo).", "pending": false },
   { "q": "¿Puedo pedir canciones o géneros específicos?", "a": "Sí. Antes del evento se acuerdan géneros, canciones obligatorias y canciones prohibidas. Durante el evento se atienden las peticiones de los invitados." },
-  { "q": "¿Qué pasa si falla el equipo?", "a": "", "pending": true }
+  { "q": "¿Qué pasa si falla el equipo?", "a": "Llevo cables y extenciones de respaldo junto con equipo extra para que la música no se detenga. Si una falla técnica del equipo me impide cumplir el servicio, reprogramamos la fecha sin costo o te reembolsamos la parte proporcional según tu preferencia. Las fallas por corriente eléctrica del lugar o por un espacio sin protección contra lluvia no están incluidas, por eso pedimos un lugar techado con acceso a luz.", "pending": false }
 ]
