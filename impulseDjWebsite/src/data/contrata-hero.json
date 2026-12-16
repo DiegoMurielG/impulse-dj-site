@@ -1,12 +1,12 @@
 {
   "video": {
-    "mp4": "",
-    "webm": "",
+    "mp4": "brand/Banner contrátame.mp4",
+    "webm": "brand/Banner-contrátame.webm",
     "mp4Mobile": "",
     "webmMobile": ""
   },
   "poster": {
-    "src": "",
+    "src": "brand/hero-poster.png",
     "position": "50% 40%"
   }
 }
