@@ -1,12 +1,12 @@
 {
   "left": {
-    "src": "",
+    "src": "brand/Impulse en fin de año.png",
     "alt": "Diego Muriel, Impulse DMG, DJ y productor en CDMX",
-    "position": "50% 20%"
+    "position": "-60% 20%"
   },
   "right": {
-    "src": "",
+    "src": "brand/impulse en perreo ensueño.jpg",
     "alt": "Impulse DMG tocando en vivo",
-    "position": "50% 20%"
+    "position": "100% 20%"
   }
 }

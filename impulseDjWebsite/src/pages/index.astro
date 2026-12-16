@@ -42,9 +42,9 @@ const solo = photos.length === 1;
 
     <div class="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-8 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] sm:gap-3 sm:py-12 lg:px-16">
       <img data-landing-line src={logo} alt="" height="80" class="mb-1 h-12 w-auto object-contain sm:mb-2 sm:h-14 md:h-20" />
-      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue">CDMX · DJ &amp; Producer</p>
-      <h1 data-landing-line class="font-display text-4xl font-bold uppercase tracking-tight md:text-7xl">{site.name}</h1>
+      <!-- <h1 data-landing-line class="font-display text-4xl font-bold uppercase tracking-tight md:text-7xl">{site.name}</h1> -->
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm">{site.tagline}</p>
+      <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue">CDMX · DJ &amp; Producer</p>
     </div>
 
     <div class="grid grid-cols-1 gap-3 px-4 pb-5 sm:hidden">
@@ -71,6 +71,7 @@ const solo = photos.length === 1;
             <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Contrátame</h2>
             <span aria-hidden="true">→</span>
           </div>
+          <span class="inline-flex w-fit items-center gap-2 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#688DFF] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Ver paquetes y cotizar <span aria-hidden="true">→</span></span>
           <p class="text-lg font-semibold">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
           <ul class="flex flex-col gap-3">
             <li>DJ con carrera formal y controladora</li>
@@ -80,7 +81,6 @@ const solo = photos.length === 1;
             <li>Transporte sin costo hasta 10km a la redonda del metro Portales</li>
           </ul>
         </div>
-        <span class="inline-flex w-fit items-center gap-2 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#688DFF] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Ver paquetes y cotizar <span aria-hidden="true">→</span></span>
       </a>
 
       <a href="/conoce" data-route data-landing-panel="conoce" class="group flex flex-col justify-between gap-8 border-b border-line bg-ink/45 p-6 transition-colors hover:border-blue sm:p-10 lg:border-t lg:p-12">
@@ -89,6 +89,7 @@ const solo = photos.length === 1;
             <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-5xl">Conóceme</h2>
             <span aria-hidden="true">→</span>
           </div>
+          <span class="inline-flex w-fit items-center gap-2 bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#FF8A3D] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Explorar trayectoria y música <span aria-hidden="true">→</span></span>
           <ul class="flex flex-col gap-3">
             <li>+15 eventos en 2026</li>
             <li>2 takeovers en Bajo Mundo</li>
@@ -98,7 +99,6 @@ const solo = photos.length === 1;
             <li>Single "Fear Me" ft. Nills y mezclas en Soundcloud y Youtube</li>
           </ul>
         </div>
-        <span class="inline-flex w-fit items-center gap-2 bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#FF8A3D] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Explorar trayectoria y música <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </section>
