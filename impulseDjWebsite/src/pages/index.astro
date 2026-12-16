@@ -5,19 +5,32 @@ import site from '../data/site.json';
 import media from '../data/media.json';
 import hero from '../data/hero.json';
 const logo = media.logo ?? media.fallbackCover;
+const photos = [
+  { side: 'left', ...hero.left },
+  { side: 'right', ...hero.right },
+].filter((p) => p.src);
+const solo = photos.length === 1;
 ---
 <BaseLayout title="IMPULSE DMG | DJ para eventos y antros · Productor · CDMX">
   <section data-landing class="relative isolate flex min-h-[calc(100svh-73px)] flex-col overflow-hidden border-b border-line">
-    {hero.src && (
+    {photos.length > 0 && (
       <div data-landing-photo class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <img
-          src={hero.src}
-          alt={hero.alt}
-          decoding="async"
-          fetchpriority="high"
-          style={`object-position:${hero.position}`}
-          class="absolute inset-x-0 top-0 h-[58%] w-full object-cover opacity-50 grayscale [mask-image:linear-gradient(to_bottom,black_45%,transparent)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[48%] md:opacity-70 md:[mask-image:linear-gradient(to_left,black_50%,transparent)]"
-        />
+        {photos.map((p) => (
+          <img
+            src={p.src}
+            alt={p.alt}
+            decoding="async"
+            fetchpriority="high"
+            style={`object-position:${p.position}`}
+            class:list={[
+              'absolute top-0 h-[55%] object-cover opacity-50 grayscale [mask-image:linear-gradient(to_bottom,black_40%,transparent)] md:h-full md:w-[34%] md:opacity-70',
+              solo ? 'w-full' : 'w-1/2',
+              p.side === 'left'
+                ? 'left-0 md:[mask-image:linear-gradient(to_right,black_45%,transparent)]'
+                : 'right-0 md:[mask-image:linear-gradient(to_left,black_45%,transparent)]',
+            ]}
+          />
+        ))}
       </div>
     )}
     <div data-landing-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
@@ -27,14 +40,31 @@ const logo = media.logo ?? media.fallbackCover;
     </div>
     <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/20 to-ink/85"></div>
 
-    <div class="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:px-16">
-      <img data-landing-line src={logo} alt="" height="80" class="mb-2 h-14 w-auto object-contain md:h-20" />
+    <div class="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-8 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] sm:gap-3 sm:py-12 lg:px-16">
+      <img data-landing-line src={logo} alt="" height="80" class="mb-1 h-12 w-auto object-contain sm:mb-2 sm:h-14 md:h-20" />
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue">CDMX · DJ &amp; Producer</p>
       <h1 data-landing-line class="font-display text-4xl font-bold uppercase tracking-tight md:text-7xl">{site.name}</h1>
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm">{site.tagline}</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-3 px-4 pb-5 sm:hidden">
+      <a href="/contrata" data-route data-landing-panel="contrata" class="group flex items-center justify-between gap-3 border-2 border-orange bg-orange px-5 py-4 text-ink shadow-[4px_4px_0_0_#688DFF] transition-all active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+        <span class="flex flex-col">
+          <span class="font-display text-2xl font-bold uppercase leading-none">Contrátame</span>
+          <span class="mt-1.5 font-mono text-[11px] uppercase tracking-wider">Paquetes y cotización</span>
+        </span>
+        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-2xl text-orange">→</span>
+      </a>
+      <a href="/conoce" data-route data-landing-panel="conoce" class="group flex items-center justify-between gap-3 border-2 border-blue bg-blue px-5 py-4 text-ink shadow-[4px_4px_0_0_#FF8A3D] transition-all active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+        <span class="flex flex-col">
+          <span class="font-display text-2xl font-bold uppercase leading-none">Conóceme</span>
+          <span class="mt-1.5 font-mono text-[11px] uppercase tracking-wider">Trayectoria y música</span>
+        </span>
+        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center bg-ink text-2xl text-blue">→</span>
+      </a>
+    </div>
+
+    <div class="hidden grid-cols-1 sm:grid lg:grid-cols-2">
       <a href="/contrata" data-route data-landing-panel="contrata" class="group flex flex-col justify-between gap-8 border-y border-line bg-navy/55 p-6 transition-colors hover:border-blue sm:p-10 lg:border-r lg:p-12">
         <div class="flex flex-col gap-6">
           <div class="flex items-center justify-between border-b border-line pb-4">
@@ -50,7 +80,7 @@ const logo = media.logo ?? media.fallbackCover;
             <li>Transporte sin costo hasta 10km a la redonda del metro Portales</li>
           </ul>
         </div>
-        <span class="inline-flex w-fit bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Ver paquetes y cotizar</span>
+        <span class="inline-flex w-fit items-center gap-2 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#688DFF] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Ver paquetes y cotizar <span aria-hidden="true">→</span></span>
       </a>
 
       <a href="/conoce" data-route data-landing-panel="conoce" class="group flex flex-col justify-between gap-8 border-b border-line bg-ink/45 p-6 transition-colors hover:border-blue sm:p-10 lg:border-t lg:p-12">
@@ -68,7 +98,7 @@ const logo = media.logo ?? media.fallbackCover;
             <li>Single "Fear Me" ft. Nills y mezclas en Soundcloud y Youtube</li>
           </ul>
         </div>
-        <span class="inline-flex w-fit bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink group-hover:bg-paper">Explorar trayectoria y música</span>
+        <span class="inline-flex w-fit items-center gap-2 bg-blue px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#FF8A3D] transition-all group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:bg-paper group-hover:shadow-none">Explorar trayectoria y música <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </section>
