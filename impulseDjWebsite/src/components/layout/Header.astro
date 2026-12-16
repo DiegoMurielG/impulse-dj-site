@@ -58,9 +58,15 @@ const logo = media.logo ?? media.fallbackCover;
   const closeBtn = document.getElementById('menu-close');
   const open = () => { menu?.removeAttribute('hidden'); menu?.classList.add('flex'); openBtn?.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; };
   const close = () => { menu?.setAttribute('hidden', ''); menu?.classList.remove('flex'); openBtn?.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; };
+  const isBlank = (t: EventTarget | null) => {
+    if (!(t instanceof HTMLElement)) return false;
+    if (t.closest('a, button, input, label') || t.tagName === 'IMG') return false;
+    return ![...t.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? '').trim());
+  };
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  menu?.addEventListener('click', (e) => { if (isBlank(e.target)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   document.addEventListener('page:ready', close);
 </script>

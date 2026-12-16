@@ -1,0 +1,46 @@
+---
+const { href, id, title, cta, accent = 'orange', image = null, side = 'left' } = Astro.props;
+const ctaTone = accent === 'orange' ? 'bg-orange' : 'bg-blue';
+---
+<a
+  href={href}
+  data-route
+  data-landing-panel={id}
+  data-card={id}
+  class:list={[
+    'group relative isolate flex flex-col overflow-hidden border border-line-strong bg-ink p-6 transition-colors hover:border-blue focus-visible:border-blue sm:p-10 lg:p-12 lg:pb-14',
+    side === 'right' ? 'lg:border-y-0 lg:border-r-0' : 'lg:border-y-0 lg:border-l-0 lg:border-r-0',
+  ]}
+>
+  {image && (
+    <img
+      src={image.src}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      style={`object-position:${image.position ?? '50% 50%'}`}
+      class="card-img pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-70"
+    />
+  )}
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-ink/25 via-ink/10 via-40% to-ink/90"></div>
+
+  <div class="flex flex-col gap-6 lg:mt-auto lg:w-full lg:max-w-[min(26rem,28vw)] lg:items-center lg:gap-5 lg:self-center lg:text-center">
+    <div class="flex items-center justify-between border-b border-line pb-4 lg:w-full lg:justify-center lg:gap-4">
+      <h2 class="font-display text-3xl font-bold uppercase group-hover:text-blue lg:text-4xl xl:text-5xl">{title}</h2>
+      <span aria-hidden="true">→</span>
+    </div>
+    <span class={`btn inline-flex w-fit items-center gap-2 px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink ${ctaTone}`}>{cta} <span aria-hidden="true">→</span></span>
+    <div class="flex flex-col gap-4 lg:items-center">
+      <slot />
+    </div>
+  </div>
+</a>
+
+<style is:global>
+  .card-img { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease, opacity 0.6s ease; will-change: transform; }
+  @media (hover: hover) and (min-width: 1024px) {
+    [data-cards] [data-card]:is(:hover, :focus-visible) .card-img { transform: scale(1.08); opacity: 0.9; }
+    [data-cards]:has([data-card]:is(:hover, :focus-visible)) [data-card]:not(:is(:hover, :focus-visible)) .card-img { filter: grayscale(1) brightness(0.75); }
+  }
+  @media (prefers-reduced-motion: reduce) { .card-img { transition: none; } }
+</style>

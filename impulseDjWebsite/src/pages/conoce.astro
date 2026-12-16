@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ControllerArt from '../components/landing/ControllerArt.astro';
 import DiscCarousel from '../components/conoce/DiscCarousel.astro';
 import PlayerStage from '../components/conoce/PlayerStage.astro';
 import site from '../data/site.json';
@@ -18,13 +19,22 @@ const urbanYT = media.youtube.filter((m) => urbanKeys.has(`youtube:${m.id}`));
 const pad = (n) => String(n).padStart(2, '0');
 ---
 <BaseLayout title="Conóceme | Diego Muriel — Impulse DMG" description="Diego Muriel (Impulse DMG): DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos.">
-  <section class={sec} id="bio">
-    <p class={label}>CDMX · DJ & Productor</p>
-    <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">Impulse DMG</h1>
-    <p class="mt-6 max-w-2xl text-lg text-muted">DJ y productor en CDMX. Techno y Afro house, desde la percusión del house hasta los sonidos ácidos. Intensidad, ritmo y evolución constante.</p>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="#techno" class="bg-orange px-6 py-3 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Explorar trayectoria</a>
-      <a href="/contrata" class="border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes</a>
+  <section data-hero-art class="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-center overflow-hidden border-b border-line px-6 py-16 lg:px-16 lg:py-24" id="bio">
+    <div data-landing-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="absolute right-0 top-4 translate-x-[4vw] md:inset-0 md:flex md:translate-x-0 md:items-start md:justify-center">
+        <ControllerArt />
+      </div>
+    </div>
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/25 to-ink/85"></div>
+
+    <div class="[text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
+      <p data-landing-line class={label}>CDMX · DJ & Productor</p>
+      <h1 data-landing-line class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">Impulse DMG</h1>
+      <p data-landing-line class="mt-6 max-w-2xl text-lg text-muted">DJ y productor en CDMX. Techno y Afro house, desde la percusión del house hasta los sonidos ácidos. Intensidad, ritmo y evolución constante.</p>
+      <div data-landing-line class="mt-8 flex flex-wrap gap-4">
+        <a href="#techno" class="bg-orange px-6 py-3 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Explorar trayectoria</a>
+        <a href="/contrata" class="border border-line-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes</a>
+      </div>
     </div>
   </section>
 
@@ -33,11 +43,11 @@ const pad = (n) => String(n).padStart(2, '0');
       <div class="lg:col-span-7">
         <p class={label}>01 // Bio completa</p>
         <h2 class={h2}>Sonido sin barreras de género</h2>
-        <p class="mt-6 text-lg leading-relaxed text-muted">Diego Muriel, también conocido como Impulse DMG, es DJ y productor originario de la Ciudad de México. Su propuesta rompe barreras de género: va del melodic a lo más hard, fusionando la percusión bailable del house con los sonidos ácidos y potentes del techno para crear una experiencia inmersiva e hipnótica. Formado en G-Martell, representa a la nueva ola del talento mexicano: versátil, técnico y conectado con la escena electrónica emergente.</p>
+        <p class="mt-6 text-lg leading-relaxed text-muted">Diego Muriel, también conocido como Impulse DMG, es DJ y productor originario de la Ciudad de México. Su propuesta rompe barreras de género: Va del melodic a lo acid, fusionando la percusión bailable del house con los sonidos ácidos y potentes del techno para crear una experiencia inmersiva y energética. Egrsado de G-Martell, representa a la nueva ola del talento mexicano: Versátil, técnico y conectado con la escena electrónica emergente.</p>
       </div>
       <div class="flex flex-col gap-6 lg:col-span-5">
-        <div class="border border-line bg-ink p-6"><p class={label}>Formación</p><p class="mt-2">G-Martell · Producción de Música Electrónica y DJ (egreso: enero 2023).</p></div>
-        <div class="border border-line bg-ink p-6"><p class={label}>Equipo y cabina</p><p class="mt-2">Rekordbox y controladora Pioneer DDJ-400. Conocimiento de CDJs y mixers de uso común en clubes.</p></div>
+        <div class="border border-line bg-ink p-6"><p class={label}>Formación</p><p class="mt-2">Titulado de G-Martell en Producción de Música Electrónica y DJ.</p></div>
+        <div class="border border-line bg-ink p-6"><p class={label}>Equipo y cabina</p><p class="mt-2">Rekordbox y controladora Pioneer DDJ-400. Conocimiento amplio en uso de CDJs y mixers.</p></div>
       </div>
     </div>
   </section>

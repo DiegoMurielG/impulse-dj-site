@@ -7,18 +7,74 @@ import BookingForm from '../components/contrata/BookingForm.astro';
 import site from '../data/site.json';
 import packages from '../data/packages.json';
 import extras from '../data/extras.json';
+import heroData from '../data/contrata-hero.json';
 import { mxn } from '../lib/format.js';
 const cards = packages.filter((p) => !p.custom);
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const customWa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, ocupo una cotización personalizada para mi evento (boda, XV años, bautizo o graduación).')}`;
+const abs = (s) => (s ? (s.startsWith('/') ? s : `/${s}`) : '');
+const hv = heroData.video ?? {};
+const hasVideo = Boolean(hv.mp4 || hv.webm);
+const poster = heroData.poster?.src ? { ...heroData.poster, src: abs(heroData.poster.src) } : null;
 ---
 <BaseLayout title="Contrátame | Paquetes y cotización — Impulse DMG" description="DJ para tu evento en CDMX: paquetes de 5 horas con cabina, audio y luces. Cotiza por WhatsApp o correo.">
-  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
-    <p class={label}>Booking · CDMX</p>
-    <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para tu evento</h1>
-    <p class="mt-6 max-w-2xl text-lg text-muted">Música en vivo, cabina profesional y producción adaptada a tu evento en CDMX.</p>
-    <a href="#reserva" class="mt-8 inline-flex bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Reservar mi fecha</a>
+  <section class="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-end overflow-hidden border-b border-line px-6 pb-10 pt-16 lg:justify-center lg:px-16 lg:py-24">
+    <svg aria-hidden="true" focusable="false" class="pointer-events-none absolute inset-0 -z-10 h-full w-full text-blue/90 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]">
+      <defs>
+        <pattern id="hero-triangles" width="80" height="36" patternUnits="userSpaceOnUse">
+          <path d="M4 32 L20 4 L36 32 Z M44 4 L76 4 L60 32 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#hero-triangles)" />
+    </svg>
+
+    {poster && (
+      <img
+        src={poster.src}
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+        style={`object-position:${poster.position ?? '50% 50%'}`}
+        class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
+      />
+    )}
+
+    {hasVideo && (
+      <video
+        data-hero-video
+        data-mp4={hv.mp4 || ''}
+        data-webm={hv.webm || ''}
+        data-mp4-mobile={hv.mp4Mobile || ''}
+        data-webm-mobile={hv.webmMobile || ''}
+        muted
+        loop
+        playsinline
+        preload="none"
+        disablepictureinpicture
+        aria-hidden="true"
+        tabindex="-1"
+        style={`object-position:${heroData.poster?.position ?? '50% 50%'}`}
+        class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
+      ></video>
+    )}
+
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-ink/45 to-ink/95"></div>
+
+    <div class="relative max-w-3xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
+      <p class={label}>Booking · CDMX</p>
+      <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para tu evento</h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted">Música en vivo, cabina profesional y producción adaptada a tu evento en CDMX.</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
+        <li>+15 eventos en 2026</li>
+        <li>13 recintos en CDMX</li>
+        <li>Paquetes de 5 horas</li>
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
+        <a href="#reserva" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink shadow-[4px_4px_0_0_#688DFF] transition-[transform,box-shadow,background-color] hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-paper hover:shadow-none">Reservar mi fecha <span aria-hidden="true">→</span></a>
+        <a href="#paquetes" class="inline-flex items-center justify-center gap-2 border-2 border-line-strong bg-ink/40 px-6 py-4 font-mono text-sm uppercase tracking-wider transition-colors hover:border-blue hover:text-blue">Ver paquetes <span aria-hidden="true" class="motion-safe:animate-bounce">↓</span></a>
+      </div>
+    </div>
   </section>
 
   <section class="border-b border-line bg-navy px-6 py-20 lg:px-16 lg:py-24" id="paquetes">
