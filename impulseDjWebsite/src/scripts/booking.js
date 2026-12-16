@@ -209,10 +209,19 @@ async function onSubmit(e, form) {
   try {
     const body = new FormData(form);
     body.set('total_estimado', String(s.total ?? ''));
+    const eventId = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    body.set('event_id', eventId);
+    const t = window.dmgTrack;
+    if (t) {
+      body.set('recaptcha_token', await t.recaptcha('booking'));
+      Object.entries(t.utm()).forEach(([k, v]) => body.set(k, v));
+      if (t.adsConsent()) body.set('consent_ads', '1');
+    }
     const res = await fetch('/api/contact.php', { method: 'POST', body, headers: { Accept: 'application/json' } });
     const json = await res.json().catch(() => null);
     if (!res.ok || !json?.ok) throw new Error(json?.error || 'No se pudo enviar la solicitud.');
     setStatus(form, '');
+    t?.lead(eventId, s.total);
     showConfirm(s, waUrl(s));
     form.reset();
     sync(form);
@@ -253,6 +262,7 @@ export function initBooking(root = document) {
       normalize(form);
       validate(form);
       if (!form.reportValidity()) return;
+      window.dmgTrack?.contact('formulario');
       window.open(waUrl(sync(form)), '_blank', 'noopener');
     });
     validate(form);
