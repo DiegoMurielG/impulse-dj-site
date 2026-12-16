@@ -16,8 +16,21 @@
   * { scrollbar-width: thin; scrollbar-color: #688DFF #0B0D12; }
 }
 
+/* ---------- Cursor (Tailwind v4 deja los botones con flecha) ---------- */
+button:not(:disabled),
+[role="button"],
+summary,
+select,
+input[type="range"],
+input[type="checkbox"],
+label:has(input[type="checkbox"]) {
+  cursor: pointer;
+}
+button:disabled { cursor: not-allowed; }
+
 /* ---------- Buttons ---------- */
 .btn,
+button[data-scroll-top],
 :is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]) {
   border-radius: 0.75rem;
   font-weight: 700;
@@ -43,13 +56,13 @@
 }
 
 .btn:active,
+button[data-scroll-top]:active,
 :is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):active {
   transform: translateY(0) scale(0.97);
 }
 
 :is(button, a)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):disabled {
   opacity: 0.55;
-  cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
@@ -57,6 +70,7 @@
 @media (hover: hover) {
   .btn:hover,
   a.group:is(:hover, :focus-visible) .btn,
+  button[data-scroll-top]:hover,
   :is(a, button)[class~="font-mono"][class~="uppercase"]:is([class~="bg-orange"], [class~="bg-blue"], [class~="border-line-strong"]):not([data-date]):not(:disabled):hover {
     transform: translateY(-2px);
     background-position: -40% 0;
@@ -76,9 +90,138 @@
     box-shadow: 0 14px 28px -10px rgb(104 141 255 / 0.75);
   }
 
+  button[data-scroll-top]:hover,
   :is(a, button)[class~="font-mono"][class~="uppercase"][class~="border-line-strong"]:not([class~="bg-orange"]):not([class~="bg-blue"]):not([data-date]):not(:disabled):hover {
     border-color: #688DFF;
     background-color: rgb(104 141 255 / 0.14);
     box-shadow: 0 10px 24px -12px rgb(104 141 255 / 0.55);
   }
+}
+
+/* ---------- Icon buttons: reproductor, carruseles, cerrar ---------- */
+:is([data-player-prev], [data-player-next], [data-player-toggle], [data-player-mute], [data-player-expand], [data-player-close], [data-overlay-close], [data-stage-scroll], [data-carousel-prev], [data-carousel-next], [data-wa-close]) {
+  transition:
+    scale 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+:is([data-player-prev], [data-player-next], [data-player-toggle], [data-player-mute], [data-player-expand], [data-player-close], [data-overlay-close], [data-stage-scroll], [data-carousel-prev], [data-carousel-next], [data-wa-close]):not(:disabled):active {
+  scale: 0.92;
+}
+:is([data-side-prev], [data-side-next]) { transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@media (hover: hover) {
+  :is([data-player-prev], [data-player-next], [data-player-toggle], [data-player-mute], [data-player-expand], [data-player-close], [data-overlay-close], [data-stage-scroll], [data-carousel-prev], [data-carousel-next], [data-wa-close]):not(:disabled):hover {
+    scale: 1.1;
+    box-shadow: 0 0 0 4px rgb(104 141 255 / 0.16), 0 10px 22px -10px rgb(104 141 255 / 0.7);
+  }
+  :is([data-player-close], [data-wa-close]):hover {
+    box-shadow: 0 0 0 4px rgb(255 138 61 / 0.16), 0 10px 22px -10px rgb(255 138 61 / 0.7);
+  }
+  [data-player-toggle]:not(:disabled):hover { scale: 1.14; }
+  [data-side-prev]:hover { translate: -4px 0; }
+  [data-side-next]:hover { translate: 4px 0; }
+}
+
+/* ---------- Fondos con degradado ---------- */
+body { background-color: transparent; }
+
+#ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(160deg, #0B0D12 0%, #0a1233 55%, #0B0D12 100%);
+}
+#ambient::before,
+#ambient::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+#ambient::before {
+  width: 75vmax;
+  height: 75vmax;
+  top: -30vmax;
+  left: -25vmax;
+  background: radial-gradient(circle, rgb(104 141 255 / 0.3), transparent 65%);
+  animation: dmgDriftA 38s ease-in-out infinite alternate;
+}
+#ambient::after {
+  width: 70vmax;
+  height: 70vmax;
+  bottom: -30vmax;
+  right: -25vmax;
+  background: radial-gradient(circle, rgb(156 25 37 / 0.26), transparent 65%);
+  animation: dmgDriftB 46s ease-in-out infinite alternate;
+}
+@keyframes dmgDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14vmax, 10vmax, 0) scale(1.15); }
+}
+@keyframes dmgDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-12vmax, -8vmax, 0) scale(1); }
+}
+
+:is(div, section, article, aside, figure, a, nav)[class~="bg-ink"] {
+  background-image: linear-gradient(145deg, rgb(104 141 255 / 0.08), rgb(0 22 91 / 0.22) 55%, rgb(156 25 37 / 0.07));
+}
+
+:is(section, div)[class~="bg-navy"]:not([class~="fixed"]) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:is(section, div)[class~="bg-navy"]:not([class~="fixed"])::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 50% at 18% 22%, rgb(104 141 255 / 0.3), transparent 70%),
+    radial-gradient(50% 55% at 86% 82%, rgb(156 25 37 / 0.2), transparent 70%),
+    linear-gradient(135deg, #00165B 0%, #0a2a7a 55%, #050f3d 100%);
+  animation: dmgDrift 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes dmgDrift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+  to { transform: translate3d(3%, 2%, 0) scale(1); }
+}
+[class~="bg-navy"][class~="fixed"] {
+  background-image: linear-gradient(90deg, #00165B 0%, #0a2a7a 50%, #00165B 100%);
+}
+
+footer {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, rgb(11 13 18 / 0.55) 0%, rgb(0 22 91 / 0.4) 100%);
+}
+header {
+  background-image: linear-gradient(90deg, rgb(104 141 255 / 0.08), rgb(17 19 24 / 0) 45%, rgb(255 138 61 / 0.06));
+}
+
+.bg-flow-m {
+  background-size: 180% 180%;
+  animation: dmgFlow 20s ease-in-out infinite;
+}
+@keyframes dmgFlow {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+@media (min-width: 1024px) {
+  .bg-flow-m { animation: none; background-size: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ambient::before,
+  #ambient::after,
+  :is(section, div)[class~="bg-navy"]::before,
+  .bg-flow-m { animation: none !important; }
 }

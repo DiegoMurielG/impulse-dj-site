@@ -27,6 +27,7 @@ const { title, description = site.description } = Astro.props;
     <link rel="apple-touch-icon" href="/brand/icon.png" />
   </head>
   <body class="min-h-screen bg-ink text-paper">
+    <div id="ambient" aria-hidden="true"></div>
     <Header />
     <main id="page-content" class="pt-[73px]"><slot /></main>
     <Footer />

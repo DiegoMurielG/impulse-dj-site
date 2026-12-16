@@ -13,7 +13,7 @@ const conoceImg = img(hero.conoce);
   <section data-landing class="relative isolate border-b border-line lg:min-h-[calc(100svh-73px)]">
     <h1 class="sr-only">{site.name} — DJ y productor en CDMX</h1>
 
-    <div class="relative z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:gap-4 lg:py-0">
+    <div class="bg-flow-m relative z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 bg-[linear-gradient(165deg,#9c1925_0%,#073750_100%)] px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:gap-4 lg:bg-none lg:py-0">
       <img data-landing-line src={logo} alt="" height="224" class="mb-1 h-16 w-auto max-w-[80vw] object-contain sm:h-20 lg:h-56 lg:max-w-[34vw]" />
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm lg:text-base">{site.tagline}</p>
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue lg:text-sm">CDMX · DJ &amp; Producer</p>
@@ -34,9 +34,13 @@ const conoceImg = img(hero.conoce);
           <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink text-2xl text-blue">→</span>
         </a>
       </div>
+
+      <button type="button" data-scroll-cards aria-label="Ver más: tarjetas de Contrátame y Conóceme" class="mx-auto mt-2 flex h-12 w-12 items-center justify-center rounded-full border border-paper/40 bg-ink/30 text-paper transition-[scale,background-color,border-color] hover:border-paper hover:bg-ink/50 active:scale-90 lg:hidden">
+        <svg viewBox="0 0 24 24" class="h-6 w-6 motion-safe:animate-bounce" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
     </div>
 
-    <div data-cards class="flex flex-col gap-4 p-4 sm:p-6 lg:grid lg:min-h-[calc(100svh-73px)] lg:grid-cols-2 lg:gap-0 lg:p-0">
+    <div data-cards class="flex scroll-mt-20 flex-col gap-4 p-4 sm:p-6 lg:grid lg:min-h-[calc(100svh-73px)] lg:grid-cols-2 lg:gap-0 lg:p-0">
       <LandingCard href="/contrata" id="contrata" title="Contrátame" cta="Ver paquetes y cotizar" accent="orange" image={contrataImg} side="left">
         <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
         <ul class="flex flex-col gap-3 [@media(max-height:820px)]:gap-1.5 [@media(max-height:820px)]:text-sm">

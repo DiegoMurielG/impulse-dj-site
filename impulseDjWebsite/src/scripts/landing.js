@@ -2,6 +2,13 @@ import { gsap } from 'gsap';
 
 let mm = null;
 
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest?.('[data-scroll-cards]');
+  if (!btn) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('[data-cards]')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+});
+
 function init() {
   mm?.revert();
   mm = null;
