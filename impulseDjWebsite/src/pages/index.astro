@@ -3,10 +3,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ControllerArt from '../components/landing/ControllerArt.astro';
 import site from '../data/site.json';
 import media from '../data/media.json';
+import hero from '../data/hero.json';
 const logo = media.logo ?? media.fallbackCover;
 ---
 <BaseLayout title="IMPULSE DMG | DJ para eventos y antros · Productor · CDMX">
   <section data-landing class="relative isolate flex min-h-[calc(100svh-73px)] flex-col overflow-hidden border-b border-line">
+    {hero.src && (
+      <div data-landing-photo class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <img
+          src={hero.src}
+          alt={hero.alt}
+          decoding="async"
+          fetchpriority="high"
+          style={`object-position:${hero.position}`}
+          class="absolute inset-x-0 top-0 h-[58%] w-full object-cover opacity-50 grayscale [mask-image:linear-gradient(to_bottom,black_45%,transparent)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[48%] md:opacity-70 md:[mask-image:linear-gradient(to_left,black_50%,transparent)]"
+        />
+      </div>
+    )}
     <div data-landing-art aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
       <div class="absolute right-0 top-4 translate-x-[4vw] md:inset-0 md:flex md:translate-x-0 md:items-start md:justify-center">
         <ControllerArt />
