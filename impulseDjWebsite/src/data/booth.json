@@ -8,6 +8,6 @@
     "cabina-audio-luces": { "file": "cabina-audio-luces.webp", "alt": "Cabina de DJ con torre de audio, barras LED y cabeza móvil", "dx": 0, "dy": 0 },
     "cabina-audio-luces-karaoke": { "file": "cabina-audio-luces-karaoke.webp", "alt": "Cabina de DJ con audio, luces y pantalla de karaoke", "dx": 0, "dy": 0 }
   },
-  "techo": { "file": "techo.webp", "scale": 0.66, "origin": "50% 98%" },
+  "techo": { "file": "techo.webp", "scale": 0.8, "origin": "50% 98%" },
   "lonas": { "file": "lonas.webp" }
 }
