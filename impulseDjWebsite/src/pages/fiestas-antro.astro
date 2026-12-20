@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/contrata/BookingForm.astro';
+import site from '../data/site.json';
+import venues from '../data/venues.json';
+
+const bm = venues.find((v) => v.id === 'bajo-mundo');
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero organizar una fiesta tipo antro. Me interesa conocer fechas y condiciones.')}`;
+const faq = [
+  { q: '¿Con cuánta anticipación debo reservar?', a: 'Para Bajo Mundo se necesita mínimo 1 mes de anticipación, y la fecha final depende de la disponibilidad del lugar.' },
+  { q: '¿Qué días se pueden hacer fiestas en Bajo Mundo?', a: 'Solo jueves, viernes y sábado.' },
+  { q: '¿Cuánto pagan mis invitados?', a: 'En preventa, $100 por persona. Si alguien no trae preventa, paga un cover de $200 el día del evento. El consumo dentro del lugar se paga aparte.' },
+  { q: '¿Para cuántas personas es?', a: 'En Bajo Mundo, de 100 a 400 personas. Según la cantidad de gente usamos uno de los dos escenarios o ambos.' },
+  { q: '¿Qué música se toca?', a: 'Géneros de antro: reggaetón, urbano, electrónica y hip hop.' },
+  { q: '¿Y si quiero hacerla en otro lugar?', a: 'También organizo fiestas para 50 a 400 personas fuera de Bajo Mundo, con la condición de que me ayudes a buscar el lugar.' },
+  { q: '¿Qué es SUBHAUS?', a: 'Es un proyecto del que soy socio junto con otras personas con las que trabajo. Es el puente para ofrecer eventos en Bajo Mundo.' },
+];
+---
+<BaseLayout title="DJ para fiestas tipo antro en CDMX | Bajo Mundo y fiestas de 50 a 400 personas" description="Organiza tu fiesta con DJ en CDMX: Bajo Mundo (100 a 400 personas) con SUBHAUS o en el lugar que elijas. Reggaetón, urbano, electrónica y hip hop.">
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Fiestas · CDMX</p>
+      <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas tipo antro en CDMX</h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted">Reggaetón, urbano, electrónica y hip hop para fiestas de 50 a 400 personas: en Bajo Mundo con SUBHAUS o en el lugar que elijas.</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
+        <li>+15 eventos en 2026</li>
+        <li>2 takeovers en Bajo Mundo</li>
+        <li>2 ediciones de Perreo Ensueño con ~300 asistentes por cada una</li>
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Cotizar mi fiesta <span aria-hidden="true">→</span></a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Preguntar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
+      <article class="flex flex-col gap-3 border border-line bg-ink p-6 lg:p-8">
+        <p class={label}>Opción 1</p>
+        <h2 class="font-display text-3xl font-bold uppercase">En Bajo Mundo</h2>
+        <p class="text-muted">De 100 a 400 personas, con dos escenarios y ambiente de antro. Los eventos se organizan a través de SUBHAUS.</p>
+      </article>
+      <article class="flex flex-col gap-3 border border-line bg-ink p-6 lg:p-8">
+        <p class={label}>Opción 2</p>
+        <h2 class="font-display text-3xl font-bold uppercase">En tu propio lugar</h2>
+        <p class="text-muted">Fiestas para 50 a 400 personas. Me ayudas a buscar el lugar y yo me encargo de la música.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>{bm.kind}</p>
+      <h2 class={h2}>{bm.name}</h2>
+      <p class="mt-4 max-w-2xl text-muted">{bm.description}</p>
+      <dl class="mt-8 grid gap-0 border-t border-line md:grid-cols-2">
+        {bm.details.map(([k, v]) => (
+          <div class="border-b border-line py-4 md:pr-6">
+            <dt class="font-mono text-xs uppercase text-muted">{k}</dt>
+            <dd class="mt-1">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {bm.images.length > 0 && (
+        <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {bm.images.map((i) => <img src={i.src} alt={i.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />)}
+        </div>
+      )}
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href={bm.maps} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">Ver en Google Maps ↗</a>
+        <a href="https://www.instagram.com/subhausmx/" target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">SUBHAUS en Instagram ↗</a>
+      </div>
+      <p class="mt-6 max-w-2xl text-sm text-muted">Sujeto a disponibilidad del lugar. Soy socio de SUBHAUS.</p>
+    </div>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Dudas comunes</p>
+      <h2 class={`${h2} mb-10`}>Preguntas frecuentes</h2>
+      <div class="border-t border-line">
+        {faq.map((f, i) => (
+          <details class="group border-b border-line py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold uppercase">
+              <span>{i + 1}. {f.q}</span>
+              <span aria-hidden="true" class="font-mono transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 max-w-3xl text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy px-6 py-16 lg:px-16 lg:py-20" id="cotiza">
+    <div class="mx-auto max-w-4xl">
+      <p class={label}>Solicitud de fecha</p>
+      <h2 class={`${h2} mb-8`}>Cuéntame de tu fiesta</h2>
+      <BookingForm showTotal={false} />
+    </div>
+  </section>
+</BaseLayout>

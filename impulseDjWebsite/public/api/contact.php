@@ -158,6 +158,7 @@ $total = $pkg['price'];
 $extrasLines = [];
 foreach ($extras as $id => $e) {
     if ($id === 'luces' && $pkg['lights']) continue;
+    if (!empty($e['requiresAudio']) && empty($pkg['audio'])) continue;
     $raw = (string)($_POST['extra-' . $id] ?? '0');
     $qty = ctype_digit($raw) ? min((int)$e['max'], (int)$raw) : 0;
     if ($qty < 1) continue;

@@ -19,5 +19,9 @@
     { "label": "Contrátame", "href": "/contrata" },
     { "label": "Conóceme", "href": "/conoce" },
     { "label": "Contacto", "href": "/contacto" }
+  ],
+  "services": [
+    { "label": "Fiestas tipo antro", "href": "/fiestas-antro" },
+    { "label": "Fiestas privadas", "href": "/fiestas-privadas" }
   ]
 }

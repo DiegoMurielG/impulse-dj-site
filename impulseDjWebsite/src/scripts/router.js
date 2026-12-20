@@ -1,4 +1,4 @@
-const ROUTES = new Set(['/', '/contrata', '/conoce', '/contacto']);
+const ROUTES = new Set(['/', '/contrata', '/conoce', '/contacto', '/fiestas-antro', '/fiestas-privadas']);
 const cache = new Map();
 let busy = false;
 

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BookingForm from '../components/contrata/BookingForm.astro';
+import site from '../data/site.json';
+import venues from '../data/venues.json';
+import packages from '../data/packages.json';
+import extras from '../data/extras.json';
+import { mxn } from '../lib/format.js';
+
+const spots = venues.filter((v) => ['spacio', 'umbral'].includes(v.id));
+const cards = packages.filter((p) => !p.custom);
+const karaoke = extras.find((e) => e.id === 'karaoke');
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero cotizar DJ para una fiesta privada.')}`;
+const faq = [
+  { q: '¿El precio del lugar está incluido?', a: 'No. El salón o la chinampa se cotizan aparte con el equipo de cada lugar cuando confirmas que quieres usarlos, y dependen de su disponibilidad.' },
+  { q: '¿Para cuántas personas es cada lugar?', a: 'Spacio, hasta 80 personas. Umbral Xochimilco, hasta 150.' },
+  { q: '¿Puedo hacer un bautizo, un cumpleaños o una graduación?', a: 'Sí. Los lugares sirven para eventos privados de cualquier tipo, y la música la armamos según tu evento y tus invitados.' },
+  { q: '¿Qué incluye Umbral Xochimilco?', a: 'Luz, baño, mesas y jardín. También puedes agregar una experiencia de ecoturismo, que se cobra aparte.' },
+  { q: '¿Puedo agregar karaoke?', a: karaoke ? `Sí, como adicional por ${mxn(karaoke.price)} MXN. Requiere un paquete que incluya audio.` : 'Sí, como adicional a los paquetes con audio.' },
+  { q: '¿Qué pasa si el lugar no está disponible?', a: 'Te propongo otra fecha u otra opción de lugar; también puedo tocar en el sitio que ya tengas.' },
+];
+---
+<BaseLayout title="DJ para fiestas privadas en CDMX | Salón en Coyoacán y chinampa en Xochimilco" description="DJ para cumpleaños, graduaciones, bautizos y fiestas privadas en CDMX. Opciones de salón (hasta 80 personas) y jardín en chinampa (hasta 150).">
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Eventos privados · CDMX</p>
+      <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas privadas en CDMX</h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted">Cumpleaños, graduaciones, bautizos y celebraciones familiares o de amigos, con DJ y la opción de elegir un salón en Coyoacán o un jardín en una chinampa de Xochimilco.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Cotizar mi fiesta <span aria-hidden="true">→</span></a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Preguntar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Elige el lugar</p>
+      <h2 class={`${h2} mb-10`}>Dos opciones para tu fiesta</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {spots.map((v) => (
+          <article class="flex flex-col gap-4 border border-line bg-ink p-6 lg:p-8">
+            <p class={label}>{v.kind}</p>
+            <h3 class="font-display text-3xl font-bold uppercase">{v.name}</h3>
+            <p class="text-muted">{v.description}</p>
+            <dl class="grid gap-3 border-t border-line pt-4 text-sm">
+              {v.details.map(([k, val]) => (
+                <div><dt class="font-mono text-xs uppercase text-muted">{k}</dt><dd class="mt-1">{val}</dd></div>
+              ))}
+            </dl>
+            {v.images.length > 0 && (
+              <div class="grid grid-cols-2 gap-2">
+                {v.images.map((i) => <img src={i.src} alt={i.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />)}
+              </div>
+            )}
+            <a href={v.maps} target="_blank" rel="noopener noreferrer" class="w-fit border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">Ver en Google Maps ↗</a>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que he trabajado antes. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
+    </div>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Paquetes de DJ</p>
+      <h2 class={h2}>Elige tu paquete</h2>
+      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {cards.map((p) => (
+          <div class="border border-line bg-ink p-5">
+            <p class="font-mono text-xs uppercase text-muted">{p.label}</p>
+            <p class="mt-2 font-display text-xl font-bold uppercase">{p.name}</p>
+            <p class="mt-3 font-mono text-lg text-blue">{mxn(p.price)} MXN</p>
+            <p class="mt-1 text-sm text-muted">{p.hours} horas</p>
+          </div>
+        ))}
+      </div>
+      {karaoke && (
+        <p class="mt-6 max-w-2xl text-muted">Agrega karaoke por {mxn(karaoke.price)} MXN: pantalla con 2 micrófonos y lista de canciones. Requiere un paquete con audio.</p>
+      )}
+      <p class="mt-4 text-sm text-muted">Precios en MXN, sin incluir el lugar. <a class="underline hover:text-blue" href="/contrata#paquetes">Ver detalle de cada paquete</a>.</p>
+    </div>
+  </section>
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Dudas comunes</p>
+      <h2 class={`${h2} mb-10`}>Preguntas frecuentes</h2>
+      <div class="border-t border-line">
+        {faq.map((f, i) => (
+          <details class="group border-b border-line py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold uppercase">
+              <span>{i + 1}. {f.q}</span>
+              <span aria-hidden="true" class="font-mono transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 max-w-3xl text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy px-6 py-16 lg:px-16 lg:py-20" id="cotiza">
+    <div class="mx-auto max-w-4xl">
+      <p class={label}>Solicita tu cotización</p>
+      <h2 class={`${h2} mb-8`}>Cuéntame de tu fiesta</h2>
+      <BookingForm />
+    </div>
+  </section>
+</BaseLayout>

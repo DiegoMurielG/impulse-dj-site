@@ -78,6 +78,7 @@ function readState(form) {
   for (const e of extras) {
     if (e.price === null && !e.quotable) continue;
     if (e.id === 'luces' && pkg.hasLights) continue;
+    if (e.requiresAudio && !pkg.hasAudio) continue;
     const raw = fd.get(`extra-${e.id}`);
     const qty = e.max > 1 ? Math.min(e.max, Math.max(0, parseInt(raw, 10) || 0)) : raw ? 1 : 0;
     if (qty > 0) chosen.push({ ...e, qty });
@@ -134,15 +135,19 @@ function syncBooth(s) {
   booth.querySelector('svg')?.setAttribute('aria-label', `Montaje: ${names.join(', ')}`);
 }
 
+function lockExtra(form, id, locked) {
+  const el = form.querySelector(`input[name="extra-${id}"]`);
+  if (!el) return;
+  el.disabled = locked;
+  if (locked) el.checked = false;
+  el.closest('label')?.classList.toggle('opacity-40', locked);
+}
+
 function sync(form) {
   const s = readState(form);
   form.querySelectorAll('[data-total]').forEach((el) => { el.textContent = totalLabel(s.total); });
-  const lights = form.querySelector('input[name="extra-luces"]');
-  if (lights) {
-    lights.disabled = s.pkg.hasLights;
-    if (s.pkg.hasLights) lights.checked = false;
-    lights.closest('label')?.classList.toggle('opacity-40', s.pkg.hasLights);
-  }
+  lockExtra(form, 'luces', s.pkg.hasLights);
+  lockExtra(form, 'karaoke', !s.pkg.hasAudio);
   syncBooth(s);
   return s;
 }
