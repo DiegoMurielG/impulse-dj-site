@@ -6,6 +6,7 @@ const defaultPkg = packages.find((p) => p.recommended) ?? packages[0];
 function sceneFor({ audio, lights, karaoke }) {
   if (audio && lights && karaoke) return 'cabina-audio-luces-karaoke';
   if (audio && lights) return 'cabina-audio-luces';
+  if (audio && karaoke) return 'cabina-audio-karaoke';
   if (audio) return 'cabina-audio';
   if (lights) return 'cabina-luces';
   return 'cabina';
@@ -52,7 +53,7 @@ function apply(booth, s) {
   if (count) count.textContent = `×${s.lonas}`;
 
   const showChip = {
-    karaoke: s.karaoke && scene !== 'cabina-audio-luces-karaoke',
+    karaoke: s.karaoke && !scene.includes('karaoke'),
     humo: s.humo,
     transporte: s.transporte,
     'hora-extra': s.horaExtra,
