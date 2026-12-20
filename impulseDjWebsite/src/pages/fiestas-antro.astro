@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookingForm from '../components/contrata/BookingForm.astro';
+import ReservaSection from '../components/contrata/ReservaSection.astro';
 import site from '../data/site.json';
 import lugares from '../data/lugares.json';
 
@@ -95,11 +95,5 @@ const faq = [
     </div>
   </section>
 
-  <section class="bg-navy px-6 py-16 lg:px-16 lg:py-20" id="cotiza">
-    <div class="mx-auto max-w-4xl">
-      <p class={label}>Solicitud de fecha</p>
-      <h2 class={`${h2} mb-8`}>Cuéntame de tu fiesta</h2>
-      <BookingForm showTotal={false} />
-    </div>
-  </section>
+  <ReservaSection id="cotiza" eyebrow="Solicitud de fecha" title="Cuéntame de tu fiesta" intro="Cuéntame la fecha, el aforo y qué música quieres, y te respondo con disponibilidad y propuesta." />
 </BaseLayout>

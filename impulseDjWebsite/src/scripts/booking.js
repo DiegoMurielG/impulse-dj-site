@@ -147,7 +147,6 @@ function sync(form) {
   const s = readState(form);
   form.querySelectorAll('[data-total]').forEach((el) => { el.textContent = totalLabel(s.total); });
   lockExtra(form, 'luces', s.pkg.hasLights);
-  lockExtra(form, 'karaoke', !s.pkg.hasAudio);
   syncBooth(s);
   return s;
 }
@@ -294,7 +293,7 @@ document.addEventListener('click', (e) => {
   if (!form) return;
   form.elements.paquete.value = btn.dataset.selectPackage;
   form.elements.paquete.dispatchEvent(new Event('change', { bubbles: true }));
-  document.getElementById('reserva')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (form.closest('section') ?? form).scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 initBooking();

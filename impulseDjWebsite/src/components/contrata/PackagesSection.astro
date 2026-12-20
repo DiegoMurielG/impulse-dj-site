@@ -1,0 +1,30 @@
+---
+import PackageCard from './PackageCard.astro';
+import packages from '../../data/packages.json';
+
+const {
+  id = 'paquetes',
+  eyebrow = 'Tarifas base / 5 horas',
+  title = 'Elige cómo suena tu fiesta',
+  note = 'Todos incluyen 5 horas de música continua y montaje una hora antes de que empiece tu evento.',
+  tone = 'navy',
+} = Astro.props;
+const cards = packages.filter((p) => !p.custom);
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+---
+<section class:list={['border-b border-line px-6 py-20 lg:px-16 lg:py-24', tone === 'navy' && 'bg-navy']} id={id}>
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class={label}>{eyebrow}</p>
+        <h2 class={h2}>{title}</h2>
+      </div>
+      {note && <p class="max-w-md text-sm text-muted">{note}</p>}
+    </div>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {cards.map((pkg) => <PackageCard pkg={pkg} />)}
+    </div>
+    <slot />
+  </div>
+</section>

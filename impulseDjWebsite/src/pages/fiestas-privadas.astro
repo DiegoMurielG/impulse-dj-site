@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PackagesSection from '../components/contrata/PackagesSection.astro';
 import ReservaSection from '../components/contrata/ReservaSection.astro';
 import site from '../data/site.json';
 import lugares from '../data/lugares.json';
-import packages from '../data/packages.json';
 import extras from '../data/extras.json';
 import { mxn } from '../lib/format.js';
 
 const spots = lugares.filter((v) => ['spacio', 'umbral'].includes(v.id));
-const cards = packages.filter((p) => !p.custom);
 const karaoke = extras.find((e) => e.id === 'karaoke');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
@@ -19,7 +18,7 @@ const faq = [
   { q: '¿Puedo hacer un bautizo, un cumpleaños o una graduación?', a: 'Sí. Los lugares sirven para eventos privados de cualquier tipo, y la música la armamos según tu evento y tus invitados.' },
   { q: '¿Puedo pedir canciones?', a: 'Sí. Cuéntame antes qué música quieres y cuál no, para llegar preparado. Durante el evento también recibo peticiones.' },
   { q: '¿Qué incluye Umbral Xochimilco?', a: 'Luz, baño, mesas y jardín. También puedes agregar una experiencia de ecoturismo, que se cobra aparte.' },
-  { q: '¿Puedo agregar karaoke?', a: karaoke ? `Sí, como adicional por ${mxn(karaoke.price)} MXN. Requiere un paquete que incluya audio.` : 'Sí, como adicional a los paquetes con audio.' },
+  { q: '¿Puedo agregar karaoke?', a: karaoke ? `Sí, como adicional por ${mxn(karaoke.price)} MXN con cualquier paquete.` : 'Sí, como adicional con cualquier paquete.' },
   { q: '¿Qué pasa si el lugar no está disponible?', a: 'Te propongo otra fecha u otra opción de lugar; también puedo tocar en el sitio que ya tengas.' },
 ];
 ---
@@ -64,30 +63,12 @@ const faq = [
     </div>
   </section>
 
-  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-20">
-    <div class="mx-auto max-w-7xl">
-      <p class={label}>Paquetes de DJ</p>
-      <h2 class={h2}>Elige cómo suena tu fiesta</h2>
-      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {cards.map((p) => (
-          <div class="border border-line bg-ink p-5">
-            <p class="font-mono text-xs uppercase text-muted">{p.name}</p>
-            <p class="mt-2 font-display text-xl font-bold uppercase">{p.alias ?? p.name}</p>
-            <p class="mt-3 font-mono text-lg text-blue">{mxn(p.price)} MXN</p>
-            <p class="mt-1 text-sm text-muted">{p.hours} horas</p>
-            <p class="mt-3 text-sm">{p.description}</p>
-          </div>
-        ))}
-      </div>
-      {karaoke && (
-        <p class="mt-6 max-w-2xl text-muted">Suma karaoke y que todos canten: {mxn(karaoke.price)} MXN, con pantalla, 2 micrófonos y lista de canciones. Requiere un paquete con audio.</p>
-      )}
-      <p class="mt-4 text-sm text-muted">Precios en MXN, sin incluir el lugar. <a class="underline hover:text-blue" href="/contrata#paquetes">Ver detalle de cada paquete</a>.</p>
-    </div>
-  </section>
-  
-  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
-  
+  <PackagesSection tone="ink" note="Todos incluyen 5 horas de música continua y montaje una hora antes de que empiece tu evento. Precios en MXN, sin incluir el lugar.">
+    {karaoke && (
+      <p class="mt-10 max-w-2xl text-muted">Suma karaoke y que todos canten: {mxn(karaoke.price)} MXN, con pantalla, 2 micrófonos y lista de canciones. Disponible con cualquier paquete.</p>
+    )}
+  </PackagesSection>
+
   <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
     <div class="mx-auto max-w-7xl">
       <p class={label}>Dudas comunes</p>
@@ -105,4 +86,6 @@ const faq = [
       </div>
     </div>
   </section>
+
+  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
 </BaseLayout>

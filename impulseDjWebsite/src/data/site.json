@@ -16,7 +16,15 @@
     "facebook": "https://www.facebook.com/impulse.dmg.official"
   },
   "nav": [
-    { "label": "Contrátame", "href": "/contrata" },
+    {
+      "label": "Contrátame",
+      "href": "/contrata",
+      "children": [
+        { "label": "Contrátame", "href": "/contrata" },
+        { "label": "Fiestas privadas", "href": "/fiestas-privadas" },
+        { "label": "Fiestas tipo antro", "href": "/fiestas-antro" }
+      ]
+    },
     { "label": "Conóceme", "href": "/conoce" },
     { "label": "Contacto", "href": "/contacto" }
   ],

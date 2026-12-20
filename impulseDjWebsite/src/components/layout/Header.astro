@@ -3,28 +3,56 @@ import site from '../../data/site.json';
 import media from '../../data/media.json';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const logo = media.logo ?? media.fallbackCover;
+const isActive = (item) => path === item.href || (item.children ?? []).some((c) => path === c.href);
+const linkBase = 'font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:text-blue active:scale-95';
+const activeCls = 'border-b-2 border-blue text-blue';
+const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
 ---
-<header class="fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line bg-[#111318] px-6 py-4 shadow-none lg:px-16">
+<header data-header class="site-header fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line px-6 py-4 shadow-none lg:px-16">
   <a href="/" aria-label="Impulse DMG — inicio" class="flex items-center transition-transform duration-150 active:scale-95">
     <img src={logo} alt="Impulse DMG" height="36" class="h-9 w-auto max-w-[200px] object-contain" />
   </a>
 
   <nav aria-label="Navegación principal" class="hidden items-center gap-10 md:flex">
-    {site.nav.map((item) => (
+    {site.nav.map((item) => item.children ? (
+      <div class="nav-group relative" data-nav-group>
+        <div class="flex items-center gap-1">
+          <a
+            href={item.href}
+            data-nav-parent
+            data-children={item.children.map((c) => c.href).join(',')}
+            aria-current={isActive(item) ? 'page' : undefined}
+            class:list={[linkBase, isActive(item) && activeCls]}
+          >{item.label}</a>
+          <button type="button" data-nav-toggle aria-expanded="false" aria-haspopup="true" aria-label={`Mostrar opciones de ${item.label}`} class="p-1 transition-colors duration-150 hover:text-blue" set:html={chevron}></button>
+        </div>
+        <div class="nav-panel absolute left-0 top-full z-10 min-w-[16rem] pt-3" data-nav-panel>
+          <ul class="nav-panel-box border border-line bg-ink/95 py-2">
+            {item.children.map((c) => (
+              <li>
+                <a
+                  href={c.href}
+                  data-nav-sub
+                  aria-current={path === c.href ? 'page' : undefined}
+                  class="block px-5 py-3 font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:bg-navy hover:text-blue"
+                >{c.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ) : (
       <a
         href={item.href}
         data-nav-link
         aria-current={path === item.href ? 'page' : undefined}
-        class:list={[
-          'font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:text-blue active:scale-95',
-          path === item.href && 'border-b-2 border-blue text-blue',
-        ]}
+        class:list={[linkBase, path === item.href && activeCls]}
       >{item.label}</a>
     ))}
   </nav>
 
   <div class="flex items-center gap-4">
-    <a href="/contacto" class="bg-orange px-4 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-paper active:scale-95 sm:px-6">Cotizar</a>
+    <a href="/contacto" class="header-cta bg-orange px-4 py-2.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors duration-150 hover:bg-paper active:scale-95 sm:px-6">Cotizar</a>
     <button id="menu-open" type="button" aria-label="Abrir menú" aria-expanded="false" class="p-1 text-paper transition-colors duration-150 hover:text-blue active:scale-95 md:hidden">
       <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
@@ -37,7 +65,19 @@ const logo = media.logo ?? media.fallbackCover;
     <button id="menu-close" type="button" aria-label="Cerrar menú" class="border border-line-strong px-3 py-2 font-mono text-sm uppercase">Cerrar</button>
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">
-    {site.nav.map((item) => (
+    {site.nav.map((item) => item.children ? (
+      <div class="border-b border-line pb-4">
+        <button type="button" data-mobile-toggle aria-expanded="false" class="flex w-full items-center justify-between font-display text-3xl font-bold uppercase hover:text-blue">
+          <span>{item.label}</span>
+          <Fragment set:html={chevron} />
+        </button>
+        <div data-mobile-sub hidden class="mt-4 flex flex-col gap-4 pl-4">
+          {item.children.map((c) => (
+            <a href={c.href} data-nav-sub aria-current={path === c.href ? 'page' : undefined} class="font-mono text-lg uppercase tracking-wider text-muted hover:text-blue">{c.label}</a>
+          ))}
+        </div>
+      </div>
+    ) : (
       <a href={item.href} class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
     ))}
     <a href="/contacto" class="mt-2 bg-orange px-6 py-4 text-center font-mono text-sm uppercase tracking-wider text-ink">Cotizar</a>
@@ -51,6 +91,68 @@ const logo = media.logo ?? media.fallbackCover;
     <span>{site.contact.whatsappDisplay}</span>
   </div>
 </div>
+
+<style is:global>
+  .site-header {
+    background-color: #111318;
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+  }
+  .site-header[data-scrolled] {
+    background-color: rgba(11, 13, 18, 0.38);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .site-header[data-scrolled] [data-nav-parent]:not([aria-current]),
+  .site-header[data-scrolled] [data-nav-link]:not([aria-current]),
+  .site-header[data-scrolled] [data-nav-toggle],
+  .site-header[data-scrolled] #menu-open {
+    color: #ffffff;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+  }
+  .site-header[data-scrolled] .header-cta {
+    background-color: color-mix(in srgb, var(--color-orange, #ff8a3d) 16%, transparent);
+    color: var(--color-orange, #ff8a3d);
+    border: 1px solid color-mix(in srgb, var(--color-orange, #ff8a3d) 70%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    text-shadow: none;
+  }
+  .site-header[data-scrolled] .header-cta:hover {
+    background-color: var(--color-orange, #ff8a3d);
+    color: #0b0d12;
+  }
+  .nav-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .nav-panel-box { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .nav-group[data-open] .nav-panel,
+  .nav-group:focus-within .nav-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  @media (hover: hover) {
+    .nav-group:hover .nav-panel {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition-delay: 0s;
+    }
+    .nav-group:hover [data-chevron] { transform: rotate(180deg); }
+  }
+  .nav-group[data-open] [data-chevron],
+  [data-mobile-toggle][aria-expanded="true"] [data-chevron] { transform: rotate(180deg); }
+  [data-nav-sub][aria-current="page"] { color: #688dff; }
+  .site-header[data-scrolled] .nav-panel-box { background-color: rgba(11, 13, 18, 0.7); }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header, .nav-panel, [data-chevron] { transition: none !important; }
+  }
+</style>
 
 <script>
   const menu = document.getElementById('menu');
@@ -67,6 +169,67 @@ const logo = media.logo ?? media.fallbackCover;
   closeBtn?.addEventListener('click', close);
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
   menu?.addEventListener('click', (e) => { if (isBlank(e.target)) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  document.addEventListener('page:ready', close);
+
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const norm = (p: string) => p.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1') || '/';
+  const groups = () => [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];
+  const closeGroups = (except?: Element | null) => {
+    groups().forEach((g) => {
+      if (g === except) return;
+      g.removeAttribute('data-open');
+      g.querySelector('[data-nav-toggle]')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const syncActive = () => {
+    const p = norm(location.pathname);
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-parent]').forEach((a) => {
+      const hrefs = (a.dataset.children ?? '').split(',').filter(Boolean);
+      hrefs.push(norm(new URL(a.href).pathname));
+      const on = hrefs.includes(p);
+      ['border-b-2', 'border-blue', 'text-blue'].forEach((c) => a.classList.toggle(c, on));
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-sub]').forEach((a) => {
+      if (norm(new URL(a.href).pathname) === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const toggle = t.closest<HTMLElement>('[data-nav-toggle]');
+    if (toggle) {
+      const g = toggle.closest<HTMLElement>('[data-nav-group]');
+      const willOpen = !g?.hasAttribute('data-open');
+      closeGroups(g);
+      g?.toggleAttribute('data-open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      return;
+    }
+    const mobile = t.closest<HTMLElement>('[data-mobile-toggle]');
+    if (mobile) {
+      const willOpen = mobile.getAttribute('aria-expanded') !== 'true';
+      mobile.setAttribute('aria-expanded', String(willOpen));
+      mobile.parentElement?.querySelector('[data-mobile-sub]')?.toggleAttribute('hidden', !willOpen);
+      return;
+    }
+    if (!t.closest('[data-nav-group]') || t.closest('[data-nav-panel] a')) closeGroups();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    close();
+    closeGroups();
+  });
+
+  document.addEventListener('page:ready', () => {
+    close();
+    closeGroups();
+    onScroll();
+    syncActive();
+  });
 </script>
