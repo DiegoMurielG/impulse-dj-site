@@ -14,7 +14,7 @@ const chips = [
     <span class="text-blue">Tu montaje</span>
     <span class="text-muted" data-booth-count>1 elemento</span>
   </div>
-  <div class="relative mx-auto aspect-[5/4] w-full max-w-[26rem] overflow-hidden" data-booth-stage>
+  <div class="booth-stage relative mx-auto aspect-[5/4] w-full max-w-[26rem] overflow-hidden" data-booth-stage>
     <img data-booth-techo src={src(booth.techo.file)} alt="Techo plegable para la cabina" width="960" height="768" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain" />
     <div data-booth-scene-wrap data-techo-scale={booth.techo.scale} data-techo-origin={booth.techo.origin} class="absolute inset-0 transition-transform duration-500">
       {scenes.map(([id, s]) => (
@@ -32,7 +32,7 @@ const chips = [
         />
       ))}
     </div>
-    <div data-booth-lonas class="absolute bottom-0 right-0 w-[32%]">
+    <div data-booth-lonas class="absolute bottom-1 right-1 w-[32%]">
       <img src={src(booth.lonas.file)} alt="Lonas adicionales" width="860" height="450" loading="lazy" decoding="async" class="w-full" />
       <span data-booth-lona-count class="absolute -top-1 right-0 bg-blue px-1.5 py-0.5 font-mono text-[10px] uppercase text-ink">×0</span>
     </div>
@@ -46,6 +46,12 @@ const chips = [
 </figure>
 
 <style is:global>
+  [data-booth] .booth-stage {
+    background:
+      radial-gradient(120% 70% at 50% 100%, rgba(120, 132, 160, 0.28) 0%, rgba(120, 132, 160, 0) 60%),
+      linear-gradient(180deg, #f6f8fc 0%, #dfe4ef 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
   [data-booth] [data-scene],
   [data-booth] [data-booth-techo],
   [data-booth] [data-booth-lonas] { opacity: 0; transition: opacity 0.3s ease; }
