@@ -1,0 +1,103 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const { lugar, notice } = Astro.props;
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+
+let files = [];
+try {
+  const dir = path.join(process.cwd(), 'public', 'lugares', lugar.id);
+  files = fs
+    .readdirSync(dir)
+    .filter((f) => /\.(webp|jpe?g|png|avif)$/i.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((f) => ({ src: `/lugares/${lugar.id}/${f}`, alt: '' }));
+} catch {
+  files = [];
+}
+const images = files.length ? files : (lugar.images ?? []);
+const slides = images.map((i, n) => ({ src: i.src, alt: i.alt || `${lugar.name}, foto ${n + 1}` }));
+const r = lugar.rating;
+const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de este lugar. Antes de confirmarte una fecha la reviso directamente con ellos, así que no puedo asegurarla antes de hablarlo con el lugar.';
+---
+<article class="grid border border-line bg-ink lg:grid-cols-2" data-lugar={lugar.id}>
+  <div class="relative border-b border-line lg:border-b-0 lg:border-r" data-carousel>
+    {slides.length > 0 ? (
+      <>
+        <div data-carousel-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${lugar.name}`} class="flex aspect-[4/3] w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {slides.map((s, n) => (
+            <div class="h-full w-full shrink-0 snap-center">
+              <img src={s.src} alt={s.alt} width="1200" height="900" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+        {slides.length > 1 && (
+          <>
+            <button type="button" data-carousel-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 -translate-y-1/2 border border-line-strong bg-ink/70 px-3 py-2 font-mono text-sm backdrop-blur hover:border-blue hover:text-blue">←</button>
+            <button type="button" data-carousel-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 border border-line-strong bg-ink/70 px-3 py-2 font-mono text-sm backdrop-blur hover:border-blue hover:text-blue">→</button>
+            <p class="absolute bottom-3 right-3 bg-ink/70 px-2 py-1 font-mono text-xs uppercase backdrop-blur" aria-live="polite"><span data-carousel-index>1</span> / {slides.length}</p>
+          </>
+        )}
+      </>
+    ) : (
+      <div class="flex aspect-[4/3] w-full items-center justify-center bg-navy font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
+    )}
+  </div>
+
+  <div class="flex flex-col gap-4 p-6 lg:p-8">
+    <p class={label}>{lugar.kind}</p>
+    <h3 class="font-display text-3xl font-bold uppercase">{lugar.name}</h3>
+    {r && (
+      <a href={lugar.maps} target="_blank" rel="noopener noreferrer" class="w-fit font-mono text-sm hover:text-blue" aria-label={`Calificación en Google: ${r.score.toFixed(1)} de 5 con ${r.count} reseñas`}>
+        <span class="text-orange" aria-hidden="true">★</span> {r.score.toFixed(1)} · {r.count} reseñas en Google <span class="text-muted">({r.asOf})</span>
+      </a>
+    )}
+    <p class="text-muted">{lugar.description}</p>
+    <dl class="grid gap-3 border-t border-line pt-4 text-sm">
+      <div><dt class="font-mono text-xs uppercase text-muted">Capacidad máxima</dt><dd class="mt-1 font-medium">{lugar.capacity}</dd></div>
+      <div><dt class="font-mono text-xs uppercase text-muted">Dirección</dt><dd class="mt-1">{lugar.address}</dd></div>
+      {lugar.details.map(([k, v]) => (
+        <div><dt class="font-mono text-xs uppercase text-muted">{k}</dt><dd class="mt-1">{v}</dd></div>
+      ))}
+    </dl>
+    <div class="border-l-4 border-orange bg-orange/10 p-4 text-sm" role="note">
+      <p class="font-mono text-xs uppercase tracking-widest text-orange">Importante</p>
+      <p class="mt-2">{text}</p>
+    </div>
+    <div class="mt-auto flex flex-wrap gap-3 pt-2">
+      <a href={lugar.maps} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">Ver en Google Maps ↗</a>
+      {(lugar.links ?? []).map((l) => (
+        <a href={l.href} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">{l.label} ↗</a>
+      ))}
+    </div>
+  </div>
+</article>
+
+<script>
+  const track = (el) => el.closest('[data-carousel]')?.querySelector('[data-carousel-track]');
+  const go = (t, dir) => {
+    const last = t.scrollWidth - t.clientWidth - 4;
+    if (dir > 0 && t.scrollLeft >= last) t.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && t.scrollLeft <= 4) t.scrollTo({ left: t.scrollWidth, behavior: 'smooth' });
+    else t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('[data-carousel-prev], [data-carousel-next]');
+    if (!b) return;
+    const t = track(b);
+    if (t) go(t, b.hasAttribute('data-carousel-next') ? 1 : -1);
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (!t.matches?.('[data-carousel-track]')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(t, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(t, -1); }
+  });
+  document.addEventListener('scroll', (e) => {
+    const t = e.target;
+    if (!t.matches?.('[data-carousel-track]')) return;
+    const n = t.closest('[data-carousel]')?.querySelector('[data-carousel-index]');
+    if (n) n.textContent = String(Math.round(t.scrollLeft / t.clientWidth) + 1);
+  }, { capture: true, passive: true });
+</script>

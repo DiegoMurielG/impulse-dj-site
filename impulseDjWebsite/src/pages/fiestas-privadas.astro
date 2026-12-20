@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PackagesSection from '../components/contrata/PackagesSection.astro';
 import ReservaSection from '../components/contrata/ReservaSection.astro';
+import HeroBackdrop from '../components/contrata/HeroBackdrop.astro';
+import LugarCard from '../components/LugarCard.astro';
 import site from '../data/site.json';
 import lugares from '../data/lugares.json';
 import extras from '../data/extras.json';
+import hero from '../data/privadas-hero.json';
 import { mxn } from '../lib/format.js';
 
 const spots = lugares.filter((v) => ['spacio', 'umbral'].includes(v.id));
@@ -14,7 +17,7 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero cotizar DJ para una fiesta privada.')}`;
 const faq = [
   { q: '¿El precio del lugar está incluido?', a: 'No. El salón o la chinampa se cotizan aparte con el equipo de cada lugar cuando confirmas que quieres usarlos, y dependen de su disponibilidad.' },
-  { q: '¿Para cuántas personas es cada lugar?', a: 'Spacio, hasta 80 personas. Umbral Xochimilco, hasta 150.' },
+  { q: '¿Para cuántas personas es cada lugar?', a: 'Spacio, hasta 60 personas. Umbral Xochimilco, hasta 150.' },
   { q: '¿Puedo hacer un bautizo, un cumpleaños o una graduación?', a: 'Sí. Los lugares sirven para eventos privados de cualquier tipo, y la música la armamos según tu evento y tus invitados.' },
   { q: '¿Puedo pedir canciones?', a: 'Sí. Cuéntame antes qué música quieres y cuál no, para llegar preparado. Durante el evento también recibo peticiones.' },
   { q: '¿Qué incluye Umbral Xochimilco?', a: 'Luz, baño, mesas y jardín. También puedes agregar una experiencia de ecoturismo, que se cobra aparte.' },
@@ -22,15 +25,16 @@ const faq = [
   { q: '¿Qué pasa si el lugar no está disponible?', a: 'Te propongo otra fecha u otra opción de lugar; también puedo tocar en el sitio que ya tengas.' },
 ];
 ---
-<BaseLayout title="DJ para fiestas privadas en CDMX | Salón en Coyoacán y chinampa en Xochimilco" description="Tu fiesta con música, sonido y lugar resueltos en CDMX: salón en Coyoacán (hasta 80 personas) o jardín en una chinampa de Xochimilco (hasta 150).">
-  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
-    <div class="mx-auto max-w-7xl">
+<BaseLayout title="DJ para fiestas privadas en CDMX | Salón en Coyoacán y chinampa en Xochimilco" description="Tu fiesta con música, sonido y lugar resueltos en CDMX: salón en Coyoacán (hasta 60 personas) o jardín en una chinampa de Xochimilco (hasta 150).">
+  <section class="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden border-b border-line px-6 pb-12 pt-20 lg:justify-center lg:px-16 lg:py-24">
+    <HeroBackdrop hero={hero} id="privadas" />
+    <div class="relative mx-auto w-full max-w-7xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
       <p class={label}>Eventos privados · CDMX</p>
       <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas privadas en CDMX</h1>
       <p class="mt-6 max-w-2xl text-lg text-muted">Tu fiesta con música, sonido y lugar resueltos. Elige un salón en Coyoacán o un jardín en una chinampa de Xochimilco, y yo me encargo de que tú y tus invitados solo disfruten.</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
         <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Quiero reservar mi fecha <span aria-hidden="true">→</span></a>
-        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong bg-ink/40 px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
       </div>
     </div>
   </section>
@@ -39,25 +43,8 @@ const faq = [
     <div class="mx-auto max-w-7xl">
       <p class={label}>Elige el lugar</p>
       <h2 class={`${h2} mb-10`}>Dos opciones para tu fiesta</h2>
-      <div class="grid gap-6 md:grid-cols-2">
-        {spots.map((v) => (
-          <article class="flex flex-col gap-4 border border-line bg-ink p-6 lg:p-8">
-            <p class={label}>{v.kind}</p>
-            <h3 class="font-display text-3xl font-bold uppercase">{v.name}</h3>
-            <p class="text-muted">{v.description}</p>
-            <dl class="grid gap-3 border-t border-line pt-4 text-sm">
-              {v.details.map(([k, val]) => (
-                <div><dt class="font-mono text-xs uppercase text-muted">{k}</dt><dd class="mt-1">{val}</dd></div>
-              ))}
-            </dl>
-            {v.images.length > 0 && (
-              <div class="grid grid-cols-2 gap-2">
-                {v.images.map((i) => <img src={i.src} alt={i.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />)}
-              </div>
-            )}
-            <a href={v.maps} target="_blank" rel="noopener noreferrer" class="w-fit border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">Ver en Google Maps ↗</a>
-          </article>
-        ))}
+      <div class="flex flex-col gap-8">
+        {spots.map((v) => <LugarCard lugar={v} />)}
       </div>
       <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que he trabajado antes. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
     </div>

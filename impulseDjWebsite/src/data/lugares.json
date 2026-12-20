@@ -4,13 +4,15 @@
     "name": "Spacio",
     "kind": "Salón privado",
     "description": "Salón privado para eventos de cualquier tipo, con horario de medio día a media noche.",
+    "address": "Floresta Coyoacán, Tlalpan, 14310 Ciudad de México, CDMX",
+    "capacity": "Hasta 60 personas",
+    "rating": { "score": 4.0, "count": 21, "asOf": "dic 2026" },
     "details": [
-      ["Dirección", "Floresta Coyoacán, Tlalpan, 14310 Ciudad de México, CDMX"],
-      ["Aforo", "Hasta 80 personas"],
       ["Horario", "De medio día a media noche"],
-      ["Costo del salón", "Se cotiza aparte con el equipo del lugar cuando confirmas que quieres usarlo, sujeto a disponibilidad"]
+      ["Costo del salón", "Se cotiza aparte con el equipo del lugar cuando confirmas que quieres usarlo"]
     ],
-    "maps": "https://www.google.com/maps/place/Spacio/@19.3058015,-99.1294866,87m/data=!3m1!1e3!4m6!3m5!1s0x85ce012e98524aa9:0xc4e57274aa8dfb0f!8m2!3d19.3059338!4d-99.1297909!16s%2Fg%2F11trvwlp8l",
+    "maps": "https://www.google.com/maps/place/Spacio/@19.3059338,-99.1323712,1389m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85ce012e98524aa9:0xc4e57274aa8dfb0f!8m2!3d19.3059338!4d-99.1297909!16s%2Fg%2F11trvwlp8l",
+    "links": [],
     "images": []
   },
   {
@@ -18,14 +20,16 @@
     "name": "Umbral Xochimilco",
     "kind": "Jardín en una chinampa",
     "description": "Jardín al aire libre en una chinampa de Xochimilco, con luz, baño, mesas y áreas verdes.",
+    "address": "Antiguo Canal Cuemanco S/N, Pista Olímpica Virgilio Uribe, Xochimilco, 16034 Ciudad de México, CDMX",
+    "capacity": "Hasta 150 personas",
+    "rating": { "score": 5.0, "count": 104, "asOf": "dic 2026" },
     "details": [
-      ["Dirección", "Antiguo Canal Cuemanco S/N, Pista Olímpica Virgilio Uribe, Xochimilco, 16034 Ciudad de México, CDMX"],
-      ["Aforo", "Hasta 150 personas"],
       ["Incluye", "Luz, baño, mesas y jardín"],
       ["Ecoturismo", "Experiencia opcional que se cobra aparte"],
-      ["Costo del lugar", "Se cotiza aparte con el equipo del lugar cuando confirmas que quieres usarlo, sujeto a disponibilidad"]
+      ["Costo del lugar", "Se cotiza aparte con el equipo del lugar cuando confirmas que quieres usarlo"]
     ],
     "maps": "https://www.google.com/maps/place/Umbral+Xochimilco/@19.283395,-99.1059704,1390m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85ce016db9fbb5a7:0x4cfc118613cc9c53!8m2!3d19.283395!4d-99.1033901!16s%2Fg%2F11zf2jg_4w",
+    "links": [],
     "images": []
   },
   {
@@ -33,17 +37,19 @@
     "name": "Bajo Mundo",
     "kind": "Antro · vía SUBHAUS",
     "description": "Antro en la colonia Hipódromo con dos escenarios. Los eventos se organizan a través de SUBHAUS.",
+    "address": "Saltillo 129, Hipódromo, Cuauhtémoc, 06100 Ciudad de México, CDMX",
+    "capacity": "De 100 a 400 personas",
+    "rating": { "score": 4.0, "count": 134, "asOf": "dic 2026" },
     "details": [
-      ["Dirección", "Saltillo 129, Hipódromo, Cuauhtémoc, 06100 Ciudad de México, CDMX"],
-      ["Aforo", "De 100 a 400 personas"],
       ["Días", "Jueves, viernes y sábado"],
-      ["Anticipación", "Mínimo 1 mes; la fecha depende de la disponibilidad del lugar"],
+      ["Anticipación", "Mínimo 1 mes"],
       ["Escenarios", "2: usamos uno o ambos según la cantidad de gente"],
       ["Música", "Reggaetón, urbano, electrónica y hip hop"],
       ["Entrada de tus invitados", "Preventa de $100 por persona; sin preventa, cover de $200 el día del evento"],
       ["Consumo", "Se paga aparte dentro del lugar"]
     ],
-    "maps": "https://www.google.com/maps/place/Bajo+Mundo+Bar/@19.4055063,-99.1777505,1389m/data=!3m2!1e3!4b1!4m6!3m5!1s0x85d1ff3f4e8ca6b3:0xe4ffb5efbb256e6c!8m2!3d19.4055063!4d-99.1751702!16s%2Fg%2F1th5_47f",
+    "maps": "https://www.google.com/maps/place/Bajo+Mundo+Bar/@19.4055063,-99.1751702,1389m/data=!3m1!1e3!4m6!3m5!1s0x85d1ff3f4e8ca6b3:0xe4ffb5efbb256e6c!8m2!3d19.4055063!4d-99.1751702!16s%2Fg%2F1th5_47f",
+    "links": [{ "label": "SUBHAUS en Instagram", "href": "https://www.instagram.com/subhausmx/" }],
     "images": []
   }
 ]

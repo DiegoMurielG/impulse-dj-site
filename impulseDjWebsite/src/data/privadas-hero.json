@@ -1,0 +1,12 @@
+{
+  "video": {
+    "mp4": "brand/hero-privadas.mp4",
+    "webm": "brand/hero-privadas.webm",
+    "mp4Mobile": "",
+    "webmMobile": ""
+  },
+  "poster": {
+    "src": "brand/hero-privadas-poster.jpg",
+    "position": "50% 50%"
+  }
+}

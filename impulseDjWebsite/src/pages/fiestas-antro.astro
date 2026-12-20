@@ -1,13 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReservaSection from '../components/contrata/ReservaSection.astro';
+import HeroBackdrop from '../components/contrata/HeroBackdrop.astro';
+import LugarCard from '../components/LugarCard.astro';
 import site from '../data/site.json';
 import lugares from '../data/lugares.json';
+import hero from '../data/antro-hero.json';
 
 const bm = lugares.find((v) => v.id === 'bajo-mundo');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero organizar una fiesta tipo antro. Me interesa conocer fechas y condiciones.')}`;
+const bmNotice = 'La disponibilidad está sujeta a las reservaciones de Bajo Mundo. Antes de confirmarte una fecha la reviso con el lugar y con SUBHAUS, así que no puedo asegurarla antes de hablarlo con ellos.';
 const faq = [
   { q: '¿Con cuánta anticipación debo reservar?', a: 'Para Bajo Mundo se necesita mínimo 1 mes de anticipación, y la fecha final depende de la disponibilidad del lugar.' },
   { q: '¿Qué días se pueden hacer fiestas en Bajo Mundo?', a: 'Solo jueves, viernes y sábado.' },
@@ -19,8 +23,9 @@ const faq = [
 ];
 ---
 <BaseLayout title="DJ para fiestas tipo antro en CDMX | Bajo Mundo y fiestas de 50 a 400 personas" description="Tu fiesta con ambiente de antro en CDMX: Bajo Mundo (100 a 400 personas) con SUBHAUS o en el lugar que elijas. Reggaetón, urbano, electrónica y hip hop.">
-  <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
-    <div class="mx-auto max-w-7xl">
+  <section class="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden border-b border-line px-6 pb-12 pt-20 lg:justify-center lg:px-16 lg:py-24">
+    <HeroBackdrop hero={hero} id="antro" />
+    <div class="relative mx-auto w-full max-w-7xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
       <p class={label}>Fiestas · CDMX</p>
       <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas tipo antro en CDMX</h1>
       <p class="mt-6 max-w-2xl text-lg text-muted">Reggaetón, urbano, electrónica y hip hop para que tu grupo no se siente. Tú pones la fecha y a tus invitados; yo me encargo de que se baile.</p>
@@ -29,9 +34,9 @@ const faq = [
         <li>2 takeovers en Bajo Mundo</li>
         <li>3 ediciones de Perreo Ensueño con ~300 asistentes por edición</li>
       </ul>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
         <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Quiero reservar mi fecha <span aria-hidden="true">→</span></a>
-        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong bg-ink/40 px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
       </div>
     </div>
   </section>
@@ -53,27 +58,10 @@ const faq = [
 
   <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
     <div class="mx-auto max-w-7xl">
-      <p class={label}>{bm.kind}</p>
-      <h2 class={h2}>{bm.name}</h2>
-      <p class="mt-4 max-w-2xl text-muted">{bm.description}</p>
-      <dl class="mt-8 grid gap-0 border-t border-line md:grid-cols-2">
-        {bm.details.map(([k, v]) => (
-          <div class="border-b border-line py-4 md:pr-6">
-            <dt class="font-mono text-xs uppercase text-muted">{k}</dt>
-            <dd class="mt-1">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      {bm.images.length > 0 && (
-        <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {bm.images.map((i) => <img src={i.src} alt={i.alt} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />)}
-        </div>
-      )}
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a href={bm.maps} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">Ver en Google Maps ↗</a>
-        <a href="https://www.instagram.com/subhausmx/" target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider">SUBHAUS en Instagram ↗</a>
-      </div>
-      <p class="mt-6 max-w-2xl text-sm text-muted">Sujeto a disponibilidad del lugar. Soy socio de SUBHAUS.</p>
+      <p class={label}>El lugar</p>
+      <h2 class={`${h2} mb-10`}>Bajo Mundo</h2>
+      <LugarCard lugar={bm} notice={bmNotice} />
+      <p class="mt-6 max-w-2xl text-sm text-muted">Soy socio de SUBHAUS.</p>
     </div>
   </section>
 
