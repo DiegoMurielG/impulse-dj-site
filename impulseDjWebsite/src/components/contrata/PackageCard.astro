@@ -14,7 +14,8 @@ const { pkg } = Astro.props;
       <span class:list={['font-mono text-xs uppercase', pkg.recommended ? 'text-blue' : 'text-muted']}>{pkg.index} / {pkg.label}</span>
       {pkg.recommended && <span class="bg-blue px-2.5 py-1 font-mono text-xs uppercase text-ink">Recomendado</span>}
     </div>
-    <h3 class="mb-2 font-display text-2xl font-bold uppercase">{pkg.name}</h3>
+    <h3 class="mb-1 font-display text-2xl font-bold uppercase">{pkg.alias ?? pkg.name}</h3>
+    {pkg.alias && <p class="mb-2 font-mono text-xs uppercase text-muted">{pkg.name}</p>}
     <div class="my-4 border-y border-line py-4">
       <span class="font-display text-4xl font-bold text-blue">{mxn(pkg.price)}</span>
       <span class="ml-1 font-mono text-xs uppercase text-muted">MXN / {pkg.hours} h</span>

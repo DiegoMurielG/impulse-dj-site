@@ -13,25 +13,25 @@ const faq = [
   { q: '¿Qué días se pueden hacer fiestas en Bajo Mundo?', a: 'Solo jueves, viernes y sábado.' },
   { q: '¿Cuánto pagan mis invitados?', a: 'En preventa, $100 por persona. Si alguien no trae preventa, paga un cover de $200 el día del evento. El consumo dentro del lugar se paga aparte.' },
   { q: '¿Para cuántas personas es?', a: 'En Bajo Mundo, de 100 a 400 personas. Según la cantidad de gente usamos uno de los dos escenarios o ambos.' },
-  { q: '¿Qué música se toca?', a: 'Géneros de antro: reggaetón, urbano, electrónica y hip hop.' },
+  { q: '¿Qué música se toca?', a: 'Géneros de antro: reggaetón, urbano, electrónica y hip hop. Si tienes canciones favoritas o que no quieres escuchar, dímelas antes y llego preparado; durante la fiesta también recibo peticiones.' },
   { q: '¿Y si quiero hacerla en otro lugar?', a: 'También organizo fiestas para 50 a 400 personas fuera de Bajo Mundo, con la condición de que me ayudes a buscar el lugar.' },
   { q: '¿Qué es SUBHAUS?', a: 'Es un proyecto del que soy socio junto con otras personas con las que trabajo. Es el puente para ofrecer eventos en Bajo Mundo.' },
 ];
 ---
-<BaseLayout title="DJ para fiestas tipo antro en CDMX | Bajo Mundo y fiestas de 50 a 400 personas" description="Organiza tu fiesta con DJ en CDMX: Bajo Mundo (100 a 400 personas) con SUBHAUS o en el lugar que elijas. Reggaetón, urbano, electrónica y hip hop.">
+<BaseLayout title="DJ para fiestas tipo antro en CDMX | Bajo Mundo y fiestas de 50 a 400 personas" description="Tu fiesta con ambiente de antro en CDMX: Bajo Mundo (100 a 400 personas) con SUBHAUS o en el lugar que elijas. Reggaetón, urbano, electrónica y hip hop.">
   <section class="border-b border-line px-6 py-16 lg:px-16 lg:py-24">
     <div class="mx-auto max-w-7xl">
       <p class={label}>Fiestas · CDMX</p>
       <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas tipo antro en CDMX</h1>
-      <p class="mt-6 max-w-2xl text-lg text-muted">Reggaetón, urbano, electrónica y hip hop para fiestas de 50 a 400 personas: en Bajo Mundo con SUBHAUS o en el lugar que elijas.</p>
+      <p class="mt-6 max-w-2xl text-lg text-muted">Reggaetón, urbano, electrónica y hip hop para que tu grupo no se siente. Tú pones la fecha y a tus invitados; yo me encargo de que se baile.</p>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
         <li>+15 eventos en 2026</li>
         <li>2 takeovers en Bajo Mundo</li>
-        <li>Perreo Ensueño: ~300 asistentes por edición</li>
+        <li>3 ediciones de Perreo Ensueño · ~300 asistentes por edición</li>
       </ul>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Cotizar mi fiesta <span aria-hidden="true">→</span></a>
-        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Preguntar por WhatsApp</a>
+        <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Quiero reservar mi fecha <span aria-hidden="true">→</span></a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
       </div>
     </div>
   </section>
@@ -40,13 +40,13 @@ const faq = [
     <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
       <article class="flex flex-col gap-3 border border-line bg-ink p-6 lg:p-8">
         <p class={label}>Opción 1</p>
-        <h2 class="font-display text-3xl font-bold uppercase">En Bajo Mundo</h2>
-        <p class="text-muted">De 100 a 400 personas, con dos escenarios y ambiente de antro. Los eventos se organizan a través de SUBHAUS.</p>
+        <h2 class="font-display text-3xl font-bold uppercase">Una noche de antro de verdad</h2>
+        <p class="text-muted">Bajo Mundo: dos escenarios y ambiente de antro ya listo para 100 a 400 personas. Tus invitados ahorran $100 si entran con preventa ($100 contra $200 en la puerta). Los eventos se organizan a través de SUBHAUS.</p>
       </article>
       <article class="flex flex-col gap-3 border border-line bg-ink p-6 lg:p-8">
         <p class={label}>Opción 2</p>
-        <h2 class="font-display text-3xl font-bold uppercase">En tu propio lugar</h2>
-        <p class="text-muted">Fiestas para 50 a 400 personas. Me ayudas a buscar el lugar y yo me encargo de la música.</p>
+        <h2 class="font-display text-3xl font-bold uppercase">Tu fiesta, tu sede</h2>
+        <p class="text-muted">Para 50 a 400 personas. Tú me ayudas a conseguir el lugar y yo me encargo de que se baile.</p>
       </article>
     </div>
   </section>

@@ -8,7 +8,7 @@ const def = packages.find((p) => p.recommended) ?? packages[0];
 const field = 'w-full border border-line-strong bg-ink px-3.5 py-3 text-sm focus:border-blue focus:outline-none';
 const label = 'mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted';
 const stepBtn = 'flex h-8 w-8 items-center justify-center border border-line-strong text-base leading-none transition-colors hover:border-blue hover:text-blue';
-const optionText = (p) => p.custom ? p.optionLabel : `${p.name} — ${mxn(p.price)} MXN / ${p.hours} h${p.recommended ? ' (recomendado)' : ''}`;
+const optionText = (p) => p.custom ? p.optionLabel : `${p.alias ? p.alias + ' · ' : ''}${p.name} — ${mxn(p.price)} MXN / ${p.hours} h${p.recommended ? ' (recomendado)' : ''}`;
 const extraText = (e) => {
   const n = e.short ?? e.name;
   if (e.price === null) return `${n} (por cotizar)`;
@@ -66,7 +66,7 @@ const extraText = (e) => {
     </div>
   </fieldset>
 
-  <div><label class={label} for="mensaje">Mensaje</label><textarea class={field} id="mensaje" name="mensaje" rows="3" maxlength="600" placeholder="Cuéntame horarios, géneros musicales o requerimientos especiales…"></textarea></div>
+  <div><label class={label} for="mensaje">Mensaje</label><textarea class={field} id="mensaje" name="mensaje" rows="3" maxlength="600" placeholder="Cuéntame qué música quieres escuchar (y cuál no), horarios o requerimientos especiales…"></textarea></div>
 
   {showTotal && (
     <div class="flex flex-col gap-1 border-t border-line pt-5">
