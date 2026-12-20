@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PackageCard from '../components/contrata/PackageCard.astro';
-import BoothVisual from '../components/contrata/BoothVisual.astro';
+import ReservaSection from '../components/contrata/ReservaSection.astro';
 import Faq from '../components/contrata/Faq.astro';
-import BookingForm from '../components/contrata/BookingForm.astro';
 import site from '../data/site.json';
 import packages from '../data/packages.json';
 import extras from '../data/extras.json';
@@ -67,7 +66,7 @@ const poster = heroData.poster?.src ? { ...heroData.poster, src: abs(heroData.po
       <p class="mt-6 max-w-2xl text-lg text-muted">Llego una hora antes, monto todo y me adapto a tu público. Tú solo disfrutas.</p>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
         <li>+15 eventos en 2026</li>
-        <li>13 lugares en CDMX</li>
+        <li>13 recintos en CDMX</li>
         <li>5 horas continuas</li>
       </ul>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
@@ -122,37 +121,7 @@ const poster = heroData.poster?.src ? { ...heroData.poster, src: abs(heroData.po
     </div>
   </section>
 
-  <section class="border-b border-line bg-navy px-6 py-20 lg:px-16 lg:py-24" id="reserva">
-    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <div class="flex flex-col gap-5 lg:sticky lg:top-[6.5rem] lg:max-h-[calc(100svh-7.5rem)] lg:overflow-y-auto lg:[scrollbar-width:none]">
-          <div>
-            <p class={label}>Solicita tu cotización</p>
-            <h2 class={h2}>Reserva tu fecha</h2>
-            <p class="mt-3 text-muted [@media(max-height:820px)]:hidden">Cuéntame tu evento y qué música quieres. Si hay canciones que no quieres escuchar, dímelas también y llego preparado.</p>
-          </div>
-
-          <BoothVisual />
-
-          <div class="space-y-3 border-t border-line pt-5">
-            <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
-              <div><span class="block font-mono text-xs uppercase text-blue">WhatsApp directo</span><span>{site.contact.whatsappDisplay}</span></div>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`mailto:${site.contact.email}`}>
-              <div><span class="block font-mono text-xs uppercase text-blue">Correo electrónico</span><span>{site.contact.email}</span></div>
-              <span aria-hidden="true">✉</span>
-            </a>
-            <p class="font-mono text-xs uppercase text-muted [@media(max-height:820px)]:hidden">Precios en MXN. Pueden variar según fecha y ubicación.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="border border-line bg-ink p-6 lg:col-span-7 lg:p-8">
-        <BookingForm />
-      </div>
-    </div>
-  </section>
+  <ReservaSection intro="Cuéntame tu evento y qué música quieres. Si hay canciones que no quieres escuchar, dímelas también y llego preparado." />
 
   <section class="px-6 py-16 lg:px-16" id="faq">
     <div class="mx-auto max-w-7xl">
