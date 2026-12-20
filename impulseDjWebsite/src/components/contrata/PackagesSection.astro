@@ -1,6 +1,8 @@
 ---
 import PackageCard from './PackageCard.astro';
 import packages from '../../data/packages.json';
+import extras from '../../data/extras.json';
+import { mxn } from '../../lib/format.js';
 
 const {
   id = 'paquetes',
@@ -10,6 +12,7 @@ const {
   tone = 'navy',
 } = Astro.props;
 const cards = packages.filter((p) => !p.custom);
+const karaoke = extras.find((e) => e.id === 'karaoke');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 ---
@@ -25,6 +28,9 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
       {cards.map((pkg) => <PackageCard pkg={pkg} />)}
     </div>
+    {karaoke && (
+      <p class="mt-10 max-w-2xl text-muted">Suma karaoke y que todos canten: {mxn(karaoke.price)} MXN, con pantalla, 2 micrófonos y lista de canciones. Disponible con cualquier paquete.</p>
+    )}
     <slot />
   </div>
 </section>
