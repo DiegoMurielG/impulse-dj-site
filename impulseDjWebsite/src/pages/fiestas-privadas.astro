@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingForm from '../components/contrata/BookingForm.astro';
 import site from '../data/site.json';
-import venues from '../data/venues.json';
+import lugares from '../data/lugares.json';
 import packages from '../data/packages.json';
 import extras from '../data/extras.json';
 import { mxn } from '../lib/format.js';
 
-const spots = venues.filter((v) => ['spacio', 'umbral'].includes(v.id));
+const spots = lugares.filter((v) => ['spacio', 'umbral'].includes(v.id));
 const cards = packages.filter((p) => !p.custom);
 const karaoke = extras.find((e) => e.id === 'karaoke');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';

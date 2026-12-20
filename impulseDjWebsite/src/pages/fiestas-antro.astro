@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BookingForm from '../components/contrata/BookingForm.astro';
 import site from '../data/site.json';
-import venues from '../data/venues.json';
+import lugares from '../data/lugares.json';
 
-const bm = venues.find((v) => v.id === 'bajo-mundo');
+const bm = lugares.find((v) => v.id === 'bajo-mundo');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero organizar una fiesta tipo antro. Me interesa conocer fechas y condiciones.')}`;
@@ -27,7 +27,7 @@ const faq = [
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
         <li>+15 eventos en 2026</li>
         <li>2 takeovers en Bajo Mundo</li>
-        <li>2 ediciones de Perreo Ensueño con ~300 asistentes por cada una</li>
+        <li>Perreo Ensueño: ~300 asistentes por edición</li>
       </ul>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Cotizar mi fiesta <span aria-hidden="true">→</span></a>
