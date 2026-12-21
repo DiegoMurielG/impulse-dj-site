@@ -3,11 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ControllerArt from '../components/landing/ControllerArt.astro';
 import MuestraSonora from '../components/conoce/MuestraSonora.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
+import EventPoster from '../components/EventPoster.astro';
 import site from '../data/site.json';
 import venues from '../data/venues.json';
 import media from '../data/media.json';
 import photos from '../data/photos.json';
 import lines from '../data/lines.json';
+import eventos from '../data/eventos.json';
 const sec = 'border-b border-line px-6 py-16 lg:px-16 lg:py-24';
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
@@ -21,6 +23,8 @@ const slidesOf = (list) => list.filter((p) => p.src).map((p) => ({ src: p.src, a
 const technoSlides = slidesOf(photos.techno);
 const urbanSlides = slidesOf(photos.urbano);
 const galleryBox = 'relative mt-10 aspect-[4/3] overflow-hidden border border-line md:aspect-[16/9]';
+const destacados = eventos.filter((e) => e.destacado).slice(0, 3);
+const preview = destacados.length === 3 ? destacados : eventos.slice(0, 3);
 ---
 <BaseLayout title="Conóceme | Diego Muriel — Impulse DMG" description="Diego Muriel (Impulse DMG): DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos.">
   <section data-hero-art class="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-center overflow-hidden border-b border-line px-6 py-16 lg:px-16 lg:py-24" id="bio">
@@ -92,6 +96,15 @@ const galleryBox = 'relative mt-10 aspect-[4/3] overflow-hidden border border-li
     <ul class="mt-10 flex flex-wrap gap-3">
       {venues.others.map((v) => <li class="border border-line px-4 py-2 font-mono text-xs uppercase transition-colors hover:border-blue hover:text-blue">{v}</li>)}
     </ul>
+
+    <div class="mt-16">
+      <div class="ev-grid ev-grid--three mx-auto max-w-5xl">
+        {preview.map((e, i) => <EventPoster evento={e} index={i} />)}
+      </div>
+      <div class="mt-10 flex justify-center">
+        <a href="/muro-de-eventos" class="inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver muro de eventos</a>
+      </div>
+    </div>
   </section>
 
   <section class="px-6 py-16 lg:px-16" id="contratar">
@@ -106,6 +119,7 @@ const galleryBox = 'relative mt-10 aspect-[4/3] overflow-hidden border border-li
     <div class="mt-10 flex flex-wrap gap-4">
       <a href="/contacto" class="inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Contratar</a>
       <a href="/contrata" class="inline-flex border border-line-strong px-8 py-4 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes para eventos privados</a>
+      <a href="/muro-de-eventos#bookers" class="inline-flex border border-line-strong px-8 py-4 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Contacto para bookers</a>
     </div>
   </section>
 </BaseLayout>

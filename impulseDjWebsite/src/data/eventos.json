@@ -1,0 +1,9 @@
+[
+  { "id": "aniversario-subhaus", "nombre": "Aniversario Subhaus", "fecha": "", "genero": "Techno", "organiza": "SUBHAUS", "flyer": "/brand/Aniversario Subhaus.png", "destacado": true },
+  { "id": "perreo-ensueno-1", "nombre": "Perreo Ensueño ed. 1", "fecha": "", "genero": "Reggaetón", "organiza": "", "flyer": "/brand/Perreo Ensueño ed. 1.png", "destacado": true },
+  { "id": "coffee-rave-mx", "nombre": "Coffee Rave MX", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Coffee Rave MX.png", "destacado": true },
+  { "id": "set-bajo-mundo", "nombre": "Set en Bajo Mundo", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Set en Bajo Mundo.jpg", "destacado": false },
+  { "id": "subhaus-room", "nombre": "Subhaus Room", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Impulse de espéndas en fin de año.png", "destacado": false },
+  { "id": "kaie-cafe", "nombre": "Kaie Café", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Kaie Café.png", "destacado": false },
+  { "id": "perreo-ensueno-2", "nombre": "Perreo Ensueño ed. 2", "fecha": "", "genero": "Reggaetón", "organiza": "", "flyer": "/brand/Perreo Ensueño ed. 2.png", "destacado": false }
+]

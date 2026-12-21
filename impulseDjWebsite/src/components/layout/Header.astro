@@ -1,12 +1,11 @@
 ---
 import site from '../../data/site.json';
 import media from '../../data/media.json';
+import NavDropdown from './NavDropdown.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const logo = media.logo ?? media.fallbackCover;
-const isActive = (item) => path === item.href || (item.children ?? []).some((c) => path === c.href);
 const linkBase = 'font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:text-blue active:scale-95';
 const activeCls = 'border-b-2 border-blue text-blue';
-const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
 ---
 <header data-header class="site-header fixed left-0 top-0 z-50 flex w-full max-w-full items-center justify-between rounded-none border-b border-line px-6 py-4 shadow-none lg:px-16">
   <a href="/" aria-label="Impulse DMG — inicio" class="flex items-center transition-transform duration-150 active:scale-95">
@@ -15,32 +14,7 @@ const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition
 
   <nav aria-label="Navegación principal" class="hidden items-center gap-10 md:flex">
     {site.nav.map((item) => item.children ? (
-      <div class="nav-group relative" data-nav-group>
-        <div class="flex items-center gap-1">
-          <a
-            href={item.href}
-            data-nav-parent
-            data-children={item.children.map((c) => c.href).join(',')}
-            aria-current={isActive(item) ? 'page' : undefined}
-            class:list={[linkBase, isActive(item) && activeCls]}
-          >{item.label}</a>
-          <button type="button" data-nav-toggle aria-expanded="false" aria-haspopup="true" aria-label={`Mostrar opciones de ${item.label}`} class="p-1 transition-colors duration-150 hover:text-blue" set:html={chevron}></button>
-        </div>
-        <div class="nav-panel absolute left-0 top-full z-10 min-w-[16rem] pt-3" data-nav-panel>
-          <ul class="nav-panel-box border border-line bg-ink/95 py-2">
-            {item.children.map((c) => (
-              <li>
-                <a
-                  href={c.href}
-                  data-nav-sub
-                  aria-current={path === c.href ? 'page' : undefined}
-                  class="block px-5 py-3 font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:bg-navy hover:text-blue"
-                >{c.label}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <NavDropdown item={item} path={path} variant="desktop" />
     ) : (
       <a
         href={item.href}
@@ -66,17 +40,7 @@ const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition
   </div>
   <nav class="my-auto flex flex-col gap-6" aria-label="Navegación móvil">
     {site.nav.map((item) => item.children ? (
-      <div class="border-b border-line pb-4">
-        <button type="button" data-mobile-toggle aria-expanded="false" class="flex w-full items-center justify-between font-display text-3xl font-bold uppercase hover:text-blue">
-          <span>{item.label}</span>
-          <Fragment set:html={chevron} />
-        </button>
-        <div data-mobile-sub hidden class="mt-4 flex flex-col gap-4 pl-4">
-          {item.children.map((c) => (
-            <a href={c.href} data-nav-sub aria-current={path === c.href ? 'page' : undefined} class="font-mono text-lg uppercase tracking-wider text-muted hover:text-blue">{c.label}</a>
-          ))}
-        </div>
-      </div>
+      <NavDropdown item={item} path={path} variant="mobile" />
     ) : (
       <a href={item.href} class="border-b border-line pb-4 font-display text-3xl font-bold uppercase hover:text-blue">{item.label}</a>
     ))}
@@ -187,15 +151,22 @@ const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition
 
   const syncActive = () => {
     const p = norm(location.pathname);
+    const h = location.hash;
+    const subs = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-sub]')];
+    const hashes = new Set(subs.map((a) => a.hash).filter(Boolean));
+    const claimed = h && hashes.has(h) ? subs.find((a) => a.hash === h && norm(new URL(a.href).pathname) === p) : undefined;
+    subs.forEach((a) => {
+      const same = norm(new URL(a.href).pathname) === p;
+      const on = same && (a.hash ? a.hash === h : !claimed);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
     document.querySelectorAll<HTMLAnchorElement>('[data-nav-parent]').forEach((a) => {
       const hrefs = (a.dataset.children ?? '').split(',').filter(Boolean);
       hrefs.push(norm(new URL(a.href).pathname));
-      const on = hrefs.includes(p);
+      let on = hrefs.includes(p);
+      if (claimed) on = claimed.closest('[data-nav-group]') === a.closest('[data-nav-group]');
       ['border-b-2', 'border-blue', 'text-blue'].forEach((c) => a.classList.toggle(c, on));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    document.querySelectorAll<HTMLAnchorElement>('[data-nav-sub]').forEach((a) => {
-      if (norm(new URL(a.href).pathname) === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   };
 
@@ -226,10 +197,12 @@ const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition
     closeGroups();
   });
 
+  window.addEventListener('hashchange', syncActive);
   document.addEventListener('page:ready', () => {
     close();
     closeGroups();
     onScroll();
     syncActive();
   });
+  syncActive();
 </script>

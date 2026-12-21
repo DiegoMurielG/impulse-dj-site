@@ -25,8 +25,22 @@
         { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" }
       ]
     },
-    { "label": "Conóceme", "href": "/conoce" },
-    { "label": "Contacto", "href": "/contacto" }
+    {
+      "label": "Conóceme",
+      "href": "/conoce",
+      "children": [
+        { "label": "Conóceme", "href": "/conoce" },
+        { "label": "Muro de eventos", "href": "/muro-de-eventos" }
+      ]
+    },
+    {
+      "label": "Contacto",
+      "href": "/contacto",
+      "children": [
+        { "label": "Contacto para eventos privados", "href": "/contacto" },
+        { "label": "Contacto para bookers", "href": "/muro-de-eventos#bookers" }
+      ]
+    }
   ],
   "services": [
     { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" },

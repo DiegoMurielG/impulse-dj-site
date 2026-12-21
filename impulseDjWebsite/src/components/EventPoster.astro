@@ -1,0 +1,66 @@
+---
+const { evento, index = 0, eager = false } = Astro.props;
+const ROT = [-1.4, 0.9, -0.6, 1.6, -1.0, 0.5, 1.2, -1.8];
+const rot = ROT[index % ROT.length];
+const fmt = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fecha = /^\d{4}-\d{2}-\d{2}$/.test(evento.fecha ?? '') ? fmt.format(new Date(`${evento.fecha}T00:00:00Z`)) : '';
+const rows = [['Fecha', fecha], ['Género', evento.genero ?? ''], ['Organiza', evento.organiza ?? '']].filter(([, v]) => v);
+const src = encodeURI(evento.flyer);
+---
+<article class="ev-poster" style={`--r:${rot}deg`} data-poster data-src={src} data-name={evento.nombre} data-rows={JSON.stringify(rows)} tabindex="0" role="button" aria-label={`Flyer: ${evento.nombre}`}>
+  <div class="ev-frame">
+    <img src={src} alt={`Flyer de ${evento.nombre}`} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    <div class="ev-info">
+      <h3 class="ev-info-name">{evento.nombre}</h3>
+      <dl class="ev-info-list">
+        {rows.map(([k, v]) => (
+          <div><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</article>
+
+<style is:global>
+  .ev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .ev-poster { position: relative; display: block; cursor: pointer; outline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+  .ev-frame { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: #1a1d26; }
+  .ev-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ev-info { display: none; }
+
+  .ev-info-name { margin: 0; font-family: var(--font-display, inherit); font-size: 1.25rem; font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+  .ev-info-list { display: grid; gap: 0.7rem; margin: 0; }
+  .ev-info-list dt { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: #8fa9ff; }
+  .ev-info-list dd { margin: 0.15rem 0 0; font-size: 0.95rem; }
+
+  @media (min-width: 768px) {
+    .ev-grid { display: block; column-count: 3; column-gap: 2.5rem; }
+    .ev-grid--three { column-count: 3 !important; }
+    .ev-poster { break-inside: avoid; margin: 0 0 2.75rem; transform: rotate(var(--r, 0deg)); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.22), 0 14px 24px -10px rgba(0, 0, 0, 0.4); }
+    .ev-poster::before { content: ""; position: absolute; top: -0.8rem; left: 50%; z-index: 3; width: 5.5rem; height: 1.6rem; transform: translateX(-50%) rotate(-2deg); background: rgba(232, 222, 190, 0.78); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); pointer-events: none; }
+    .ev-poster:nth-child(even)::before { transform: translateX(-50%) rotate(3deg); }
+    .ev-frame { aspect-ratio: auto; }
+    .ev-frame img { position: static; height: auto; object-fit: initial; }
+    .ev-info { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.25rem; text-align: center; color: #fff; background: rgba(11, 13, 18, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+  }
+  @media (min-width: 768px) and (hover: hover) {
+    .ev-poster:hover { z-index: 2; transform: rotate(0deg) scale(1.03); box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2), 0 24px 36px -12px rgba(0, 0, 0, 0.5); }
+    .ev-poster:hover .ev-info, .ev-poster:focus-visible .ev-info { opacity: 1; }
+  }
+  @media (min-width: 1280px) {
+    .ev-grid { column-count: 4; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ev-poster, .ev-info { transition: none; }
+  }
+
+  html.pl-open { overflow: hidden; }
+  .pl-box { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.95); }
+  .pl-box[hidden] { display: none; }
+  .pl-close { position: absolute; top: max(0.75rem, env(safe-area-inset-top)); right: max(0.75rem, env(safe-area-inset-right)); z-index: 3; display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 9999px; background: rgba(11, 13, 18, 0.75); color: #fff; font-size: 1.1rem; }
+  .pl-fig { position: relative; width: 100vw; height: 100svh; margin: 0; outline: none; }
+  .pl-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .pl-info { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; text-align: center; color: #fff; background: rgba(11, 13, 18, 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+  .pl-info .ev-info-name { font-size: 1.6rem; }
+  .pl-fig[data-info] .pl-info { opacity: 1; }
+</style>
