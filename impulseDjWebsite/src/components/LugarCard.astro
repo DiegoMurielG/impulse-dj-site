@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import PhotoCarousel from './PhotoCarousel.astro';
 
 const { lugar, notice } = Astro.props;
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
@@ -26,27 +27,8 @@ const notes = lugar.notes ?? [];
 const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de este lugar. Antes de confirmarte una fecha la reviso directamente con ellos, así que no puedo asegurarla antes de hablarlo con el lugar.';
 ---
 <article class="grid border border-line bg-ink lg:grid-cols-2" data-lugar={lugar.id}>
-  <div class="relative aspect-[4/3] border-b border-line bg-navy lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r" data-carousel>
-    {slides.length > 0 ? (
-      <>
-        <div data-carousel-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${lugar.name}`} class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {slides.map((s, n) => (
-            <div class="h-full w-full shrink-0 snap-center">
-              <img src={s.src} alt={s.alt} width="1200" height="900" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" class="h-full w-full object-cover" />
-            </div>
-          ))}
-        </div>
-        {slides.length > 1 && (
-          <>
-            <button type="button" data-carousel-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">←</button>
-            <button type="button" data-carousel-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">→</button>
-            <p class="absolute bottom-3 right-3 bg-ink/70 px-2 py-1 font-mono text-xs uppercase backdrop-blur" aria-live="polite"><span data-carousel-index>1</span> / {slides.length}</p>
-          </>
-        )}
-      </>
-    ) : (
-      <div class="absolute inset-0 flex items-center justify-center font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
-    )}
+  <div class="relative aspect-[4/3] border-b border-line bg-navy lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r">
+    <PhotoCarousel slides={slides} name={lugar.name} />
   </div>
 
   <div class="flex flex-col gap-4 p-6 lg:p-8">
@@ -102,97 +84,3 @@ const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de es
     </div>
   </div>
 </article>
-
-<script>
-  const AUTO_MS = 5000;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const states = new WeakMap();
-
-  const trackOf = (c) => c.querySelector('[data-carousel-track]');
-  const setCounter = (c, i) => {
-    const n = c.querySelector('[data-carousel-index]');
-    if (n) n.textContent = String(i + 1);
-  };
-
-  function stop(s) {
-    clearInterval(s.timer);
-    s.timer = null;
-  }
-
-  function goTo(c, i, smooth = true) {
-    const t = trackOf(c);
-    const s = states.get(c);
-    const n = t.children.length;
-    s.index = ((i % n) + n) % n;
-    s.lock = true;
-    clearTimeout(s.lockTimer);
-    s.lockTimer = setTimeout(() => { s.lock = false; }, smooth ? 800 : 50);
-    t.scrollTo({ left: s.index * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
-    setCounter(c, s.index);
-  }
-
-  function restart(c) {
-    const s = states.get(c);
-    stop(s);
-    if (reduce.matches || trackOf(c).children.length < 2) return;
-    s.timer = setInterval(() => {
-      if (document.hidden || !s.visible || s.hover || s.lock) return;
-      goTo(c, s.index + 1);
-    }, AUTO_MS);
-  }
-
-  function setup(c) {
-    const t = trackOf(c);
-    if (!t || states.has(c)) return;
-    const s = { index: 0, lock: false, visible: false, hover: false, timer: null, lockTimer: null, settle: null, resize: null };
-    states.set(c, s);
-
-    t.addEventListener('scroll', () => {
-      if (s.lock) return;
-      clearTimeout(s.settle);
-      s.settle = setTimeout(() => {
-        if (s.lock) return;
-        s.index = Math.round(t.scrollLeft / t.clientWidth);
-        setCounter(c, s.index);
-        restart(c);
-      }, 150);
-    }, { passive: true });
-
-    ['touchstart', 'pointerdown'].forEach((ev) => t.addEventListener(ev, () => stop(s), { passive: true }));
-    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') s.hover = true; });
-    c.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') s.hover = false; });
-
-    new IntersectionObserver(([entry]) => { s.visible = entry.isIntersecting; }, { threshold: 0.25 }).observe(c);
-    window.addEventListener('resize', () => {
-      clearTimeout(s.resize);
-      s.resize = setTimeout(() => goTo(c, s.index, false), 150);
-    });
-    restart(c);
-  }
-
-  const init = () => document.querySelectorAll('[data-carousel]').forEach(setup);
-
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest?.('[data-carousel-prev], [data-carousel-next]');
-    if (!b) return;
-    const c = b.closest('[data-carousel]');
-    const s = states.get(c);
-    if (!s) return;
-    goTo(c, s.index + (b.hasAttribute('data-carousel-next') ? 1 : -1));
-    restart(c);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    const t = e.target;
-    if (!t.matches?.('[data-carousel-track]')) return;
-    const c = t.closest('[data-carousel]');
-    const s = states.get(c);
-    if (!s || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    e.preventDefault();
-    goTo(c, s.index + (e.key === 'ArrowRight' ? 1 : -1));
-    restart(c);
-  });
-
-  init();
-  document.addEventListener('page:ready', init);
-</script>

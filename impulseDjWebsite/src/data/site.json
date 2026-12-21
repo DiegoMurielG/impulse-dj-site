@@ -22,14 +22,14 @@
       "children": [
         { "label": "Contrátame", "href": "/contrata" },
         { "label": "Fiestas privadas", "href": "/fiestas-privadas" },
-        { "label": "Fiestas tipo antro", "href": "/fiestas-antro" }
+        { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" }
       ]
     },
     { "label": "Conóceme", "href": "/conoce" },
     { "label": "Contacto", "href": "/contacto" }
   ],
   "services": [
-    { "label": "Fiestas tipo antro", "href": "/fiestas-antro" },
+    { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" },
     { "label": "Fiestas privadas", "href": "/fiestas-privadas" }
   ]
 }

@@ -1,0 +1,113 @@
+---
+const { slides = [], name = '' } = Astro.props;
+const many = slides.length > 1;
+---
+{slides.length > 0 ? (
+  <div data-carousel class="absolute inset-0 overflow-hidden bg-navy" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${name}`}>
+    <div data-viewport tabindex="0" class="h-full w-full touch-pan-y select-none overflow-hidden">
+      <div data-track class="flex h-full w-full transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none">
+        {slides.map((s, n) => (
+          <div class="h-full shrink-0 grow-0 basis-full">
+            <img src={s.src} alt={s.alt} width="1200" height="900" loading={n < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" class="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
+    {many && (
+      <>
+        <button type="button" data-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">←</button>
+        <button type="button" data-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">→</button>
+        <p class="pointer-events-none absolute bottom-3 right-3 bg-ink/70 px-2 py-1 font-mono text-xs uppercase backdrop-blur" aria-live="polite"><span data-counter>1</span> / {slides.length}</p>
+      </>
+    )}
+  </div>
+) : (
+  <div class="absolute inset-0 flex items-center justify-center bg-navy font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
+)}
+
+<script>
+  const AUTO_MS = 5000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setup(root) {
+    if (root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const view = root.querySelector('[data-viewport]');
+    const track = root.querySelector('[data-track]');
+    const counter = root.querySelector('[data-counter]');
+    const n = track.children.length;
+    let i = 0;
+    let timer = null;
+    let visible = false;
+    let hover = false;
+    let drag = null;
+
+    const warm = () => root.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+    const render = () => {
+      track.style.transition = '';
+      track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
+      if (counter) counter.textContent = String(i + 1);
+    };
+    const go = (k) => {
+      warm();
+      i = ((k % n) + n) % n;
+      render();
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const restart = () => {
+      stop();
+      if (reduce.matches || n < 2) return;
+      timer = setInterval(() => {
+        if (document.hidden || !visible || hover || drag) return;
+        go(i + 1);
+      }, AUTO_MS);
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => { go(i - 1); restart(); });
+    root.querySelector('[data-next]')?.addEventListener('click', () => { go(i + 1); restart(); });
+    view.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      go(i + (e.key === 'ArrowRight' ? 1 : -1));
+      restart();
+    });
+
+    view.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, dx: 0, axis: null };
+      stop();
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis !== 'x') return;
+      drag.dx = dx;
+      try { view.setPointerCapture(e.pointerId); } catch {}
+      track.style.transition = 'none';
+      track.style.transform = `translate3d(calc(${-i * 100}% + ${dx}px), 0, 0)`;
+    });
+    const end = () => {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      if (d.axis === 'x' && Math.abs(d.dx) > Math.min(60, view.clientWidth * 0.15)) go(i + (d.dx < 0 ? 1 : -1));
+      else render();
+      restart();
+    };
+    view.addEventListener('pointerup', end);
+    view.addEventListener('pointercancel', end);
+
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; warm(); } });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.25 }).observe(root);
+
+    render();
+    restart();
+  }
+
+  const init = () => document.querySelectorAll('[data-carousel]').forEach(setup);
+  init();
+  document.addEventListener('page:ready', init);
+</script>

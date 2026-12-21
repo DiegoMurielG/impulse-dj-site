@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReservaSection from '../components/contrata/ReservaSection.astro';
+import HeroBackdrop from '../components/contrata/HeroBackdrop.astro';
+import LugarCard from '../components/LugarCard.astro';
+import site from '../data/site.json';
+import lugares from '../data/lugares.json';
+import hero from '../data/antro-hero.json';
+
+const bm = lugares.find((v) => v.id === 'bajo-mundo');
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero organizar una fiesta en un antro bar. Me interesa conocer fechas y condiciones.')}`;
+const bmNotice = 'La disponibilidad está sujeta a las reservaciones de Bajo Mundo. Antes de confirmarte una fecha la reviso con el lugar y con SUBHAUS, así que no puedo asegurarla antes de hablarlo con ellos.';
+const faq = [
+  { q: '¿Con cuánta anticipación debo reservar?', a: 'Para Bajo Mundo se necesita mínimo 1 mes de anticipación, y la fecha final depende de la disponibilidad del lugar.' },
+  { q: '¿Qué días se pueden hacer fiestas en Bajo Mundo?', a: 'Solo jueves, viernes y sábado.' },
+  { q: '¿Cuánto pagan mis invitados?', a: 'En preventa, $100 por persona. Si alguien no trae preventa, paga un cover de $200 el día del evento. El consumo dentro del lugar se paga aparte.' },
+  { q: '¿Para cuántas personas es?', a: 'En Bajo Mundo, de 100 a 400 personas. Según la cantidad de gente usamos uno de los dos escenarios o ambos.' },
+  { q: '¿Qué música se toca?', a: 'Géneros de antro: reggaetón, urbano, electrónica y hip hop. Si tienes canciones favoritas o que no quieres escuchar, dímelas antes y llego preparado; durante la fiesta también recibo peticiones.' },
+  { q: '¿Y si quiero hacerla en otro lugar?', a: 'También organizo fiestas para 50 a 400 personas fuera de Bajo Mundo, con la condición de que me ayudes a buscar el lugar.' },
+  { q: '¿Qué es SUBHAUS?', a: 'Es un proyecto del que soy socio junto con otras personas con las que trabajo. Es el puente para ofrecer eventos en Bajo Mundo.' },
+];
+---
+<BaseLayout title="DJ + lugar para fiestas en antro bar en CDMX | Bajo Mundo" description="DJ y lugar para tu fiesta en un antro bar de CDMX: Bajo Mundo (100 a 400 personas) con SUBHAUS o en el lugar que elijas. Yo organizo, llevo dinámicas y mantengo la pista encendida.">
+  <section class="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden border-b border-line px-6 pb-12 pt-20 lg:justify-center lg:px-16 lg:py-24">
+    <HeroBackdrop hero={hero} id="antro" />
+    <div class="relative mx-auto w-full max-w-7xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
+      <p class={label}>Fiestas · CDMX</p>
+      <h1 class="mt-4 font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl lg:text-6xl">DJ + lugar para fiestas en antro bar (Bajo Mundo)</h1>
+      <p class="mt-6 max-w-2xl text-lg text-muted"><span class="font-medium text-paper">¿Quieres que tu fiesta sea en un antro bar?</span> Tú pones la fecha y a tus invitados, yo me encargo de organizar el lugar, llevar dinámicas y mantener la pista siempre encendida.</p>
+      <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-muted">
+        <li>+15 eventos en 2026</li>
+        <li>2 takeovers en Bajo Mundo</li>
+        <li>3 ediciones de Perreo Ensueño con ~300 asistentes por edición</li>
+      </ul>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
+        <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Quiero reservar mi fecha <span aria-hidden="true">→</span></a>
+        <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong bg-ink/40 px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>El lugar</p>
+      <h2 class={`${h2} mb-10`}>Bajo Mundo</h2>
+      <LugarCard lugar={bm} notice={bmNotice} />
+
+      <article class="mt-8 flex flex-col gap-3 border border-line bg-ink p-6 lg:p-8">
+        <p class={label}>¿Prefieres otro lugar?</p>
+        <h3 class="font-display text-3xl font-bold uppercase">Tu fiesta, tu sede</h3>
+        <p class="max-w-2xl text-muted">Para 50 a 400 personas. Tú me ayudas a conseguir el lugar y yo me encargo de que se baile.</p>
+      </article>
+    </div>
+  </section>
+
+  <ReservaSection id="cotiza" eyebrow="Solicitud de fecha" title="Cuéntame de tu fiesta" intro="Cuéntame la fecha, el aforo y qué música quieres, y te respondo con disponibilidad y propuesta." />
+
+  <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
+    <div class="mx-auto max-w-7xl">
+      <p class={label}>Dudas comunes</p>
+      <h2 class={`${h2} mb-10`}>Preguntas frecuentes</h2>
+      <div class="border-t border-line">
+        {faq.map((f, i) => (
+          <details class="group border-b border-line py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold uppercase">
+              <span>{i + 1}. {f.q}</span>
+              <span aria-hidden="true" class="font-mono transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 max-w-3xl text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
