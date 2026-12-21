@@ -1,5 +1,5 @@
 ---
-const { hero, id = 'hero' } = Astro.props;
+const { hero, id = 'hero', mobileOnly = false } = Astro.props;
 const abs = (s) => (s ? (s.startsWith('/') ? s : `/${s}`) : '');
 const hv = hero.video ?? {};
 const hasVideo = Boolean(hv.mp4 || hv.webm);
@@ -30,6 +30,7 @@ const pos = hero.poster?.position ?? '50% 50%';
 {hasVideo && (
   <video
     data-hero-video
+    data-mobile-only={mobileOnly ? '' : undefined}
     data-mp4={abs(hv.mp4)}
     data-webm={abs(hv.webm)}
     data-mp4-mobile={abs(hv.mp4Mobile)}

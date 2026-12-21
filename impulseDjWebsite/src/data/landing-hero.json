@@ -1,0 +1,12 @@
+{
+  "video": {
+    "mp4": "brand/hero-landing.mp4",
+    "webm": "brand/hero-landing.webm",
+    "mp4Mobile": "",
+    "webmMobile": ""
+  },
+  "poster": {
+    "src": "brand/hero-landing-poster.jpg",
+    "position": "50% 50%"
+  }
+}

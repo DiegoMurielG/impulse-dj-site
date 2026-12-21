@@ -108,9 +108,23 @@ function initCarousel(root) {
 
   function step(dir) {
     const base = glideIdx ?? currentIdx;
-    const idx = Math.min(slides.length - 1, Math.max(0, base + dir));
-    glideIdx = idx;
-    glideTo(idx);
+    let target = base + dir;
+    const S = period();
+    let shift = 0;
+    if (target < N) shift = S;
+    else if (target >= 2 * N) shift = -S;
+    if (shift) {
+      cancelAnimationFrame(glideRaf);
+      glideRaf = 0;
+      track.classList.add('is-recentering');
+      track.scrollLeft += shift;
+      target += shift > 0 ? N : -N;
+      update();
+      requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('is-recentering')));
+    }
+    target = Math.min(slides.length - 1, Math.max(0, target));
+    glideIdx = target;
+    glideTo(target);
   }
 
   let raf = 0;

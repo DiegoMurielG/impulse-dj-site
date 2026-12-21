@@ -1,4 +1,5 @@
 const MOBILE = '(max-width: 767px)';
+const PHONE_ONLY = '(max-width: 1023px)';
 const SLOW = new Set(['slow-2g', '2g', '3g']);
 const GIVE_UP_MS = 8000;
 
@@ -11,6 +12,7 @@ function allowed() {
 
 function start(video) {
   if (video.dataset.ready) return;
+  if (video.hasAttribute('data-mobile-only') && !matchMedia(PHONE_ONLY).matches) return;
   video.dataset.ready = '1';
   if (!allowed()) return;
 
