@@ -21,6 +21,7 @@ html.player-open { overflow: hidden; }
 .tron-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
 
 .tron-slide {
+  position: relative;
   flex: 0 0 240px;
   scroll-snap-align: center;
   display: flex;
@@ -37,6 +38,25 @@ html.player-open { overflow: hidden; }
 .tron-slide[data-pos="right"] { transform: scale(0.8) rotateY(-25deg); opacity: 0.55; z-index: 2; }
 .tron-slide[data-pos="far-left"] { transform: scale(0.75) rotateY(25deg); opacity: 0.35; z-index: 1; }
 .tron-slide[data-pos="far-right"] { transform: scale(0.75) rotateY(-25deg); opacity: 0.35; z-index: 1; }
+
+.tron-cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 244, 241, 0.35);
+  background-color: #0B0D12;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F0F4F1;
+  pointer-events: none;
+}
+.tron-cat[data-cat="Techno"] { border-color: #688DFF; color: #688DFF; }
+.tron-cat[data-cat="Reggaetón"] { border-color: #FF8A3D; color: #FF8A3D; }
 
 .tron-disc-btn {
   position: relative;

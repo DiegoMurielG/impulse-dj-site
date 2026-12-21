@@ -2,7 +2,7 @@
 import media from '../../data/media.json';
 import generated from '../../data/media.generated.json';
 
-const { source, title, items, placeholders = 0, quiet = false } = Astro.props;
+const { source, title, items, placeholders = 0, quiet = false, showCategory = false } = Astro.props;
 const FALLBACK = media.fallbackCover;
 const pad = (n) => String(n).padStart(2, '0');
 const total = items.length;
@@ -30,6 +30,7 @@ const copies = [0, 1, 2];
       <div class="tron-track" data-carousel-track>
         {copies.map((copy) => slots.map((t, idx) => (
           <div class="tron-slide" data-copy={copy} data-idx={idx} data-key={t.placeholder ? undefined : t.key} aria-hidden={copy === 1 ? undefined : 'true'}>
+            {showCategory && t.category && <span class="tron-cat" data-cat={t.category}>{t.category}</span>}
             <button
               type="button"
               class="tron-disc-btn"

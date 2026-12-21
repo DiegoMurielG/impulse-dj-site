@@ -13,9 +13,22 @@ function initCarousel(root) {
   const counter = root.querySelector('[data-carousel-counter]');
   const pad = (n) => String(n).padStart(2, '0');
 
-  const left = (el) => el.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-  const centerScroll = (el) => left(el) - (track.clientWidth - el.offsetWidth) / 2;
-  const period = () => left(slides[N]) - left(slides[0]);
+  const geom = () => {
+    const cs = getComputedStyle(track);
+    const gap = parseFloat(cs.columnGap) || parseFloat(cs.gap) || 0;
+    const w = slides[0].offsetWidth;
+    return { w, step: w + gap, pad: parseFloat(cs.paddingLeft) || 0 };
+  };
+  const centerOf = (i) => {
+    const g = geom();
+    return g.pad + i * g.step + g.w / 2 - track.clientWidth / 2;
+  };
+  const nearest = () => {
+    const g = geom();
+    const i = Math.round((track.scrollLeft + track.clientWidth / 2 - g.pad - g.w / 2) / g.step);
+    return Math.min(slides.length - 1, Math.max(0, i));
+  };
+  const period = () => N * geom().step;
 
   let currentIdx = 0;
   let glideRaf = 0;
@@ -25,15 +38,7 @@ function initCarousel(root) {
   let idle = 0;
 
   function update() {
-    const rect = track.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
-    let best = 0;
-    let bestDist = Infinity;
-    slides.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const d = Math.abs(r.left + r.width / 2 - center);
-      if (d < bestDist) { bestDist = d; best = i; }
-    });
+    const best = nearest();
     currentIdx = best;
     slides.forEach((el, i) => {
       const diff = i - best;
@@ -48,7 +53,7 @@ function initCarousel(root) {
   function recenter() {
     if (glideRaf || down) return;
     const S = period();
-    const L1 = centerScroll(slides[N]);
+    const L1 = centerOf(N);
     const x = track.scrollLeft;
     let shift = 0;
     if (x < L1 - S / 2) shift = S;
@@ -68,9 +73,9 @@ function initCarousel(root) {
     track.classList.remove('is-gliding');
   }
 
-  function glideTo(el, duration = 520) {
+  function glideTo(idx, duration = 520) {
     cancelAnimationFrame(glideRaf);
-    const to = centerScroll(el);
+    const to = centerOf(idx);
     const from = track.scrollLeft;
     const dist = to - from;
     track.classList.add('is-gliding');
@@ -78,6 +83,7 @@ function initCarousel(root) {
       track.scrollLeft = to;
       glideRaf = 0;
       glideIdx = null;
+      update();
       requestAnimationFrame(() => track.classList.remove('is-gliding'));
       setTimeout(recenter, 60);
       return;
@@ -93,7 +99,8 @@ function initCarousel(root) {
       track.scrollLeft = to;
       glideRaf = 0;
       glideIdx = null;
-      track.classList.remove('is-gliding');
+      update();
+      requestAnimationFrame(() => track.classList.remove('is-gliding'));
       setTimeout(recenter, 60);
     };
     glideRaf = requestAnimationFrame(tick);
@@ -103,7 +110,7 @@ function initCarousel(root) {
     const base = glideIdx ?? currentIdx;
     const idx = Math.min(slides.length - 1, Math.max(0, base + dir));
     glideIdx = idx;
-    glideTo(slides[idx]);
+    glideTo(idx);
   }
 
   let raf = 0;
@@ -165,21 +172,21 @@ function initCarousel(root) {
     e.preventDefault();
     btn.focus({ preventScroll: true });
     glideIdx = slides.indexOf(sibling);
-    glideTo(sibling);
+    glideTo(glideIdx);
   });
 
   function centerOn(key) {
-    const candidates = slides.filter((el) => el.dataset.key === key);
+    const candidates = slides.map((el, i) => ({ el, i })).filter((c) => c.el.dataset.key === key);
     if (!candidates.length) return false;
     const cur = track.scrollLeft;
     let best = candidates[0];
     let bestDist = Infinity;
-    candidates.forEach((el) => {
-      const d = Math.abs(centerScroll(el) - cur);
-      if (d < bestDist) { bestDist = d; best = el; }
+    candidates.forEach((c) => {
+      const d = Math.abs(centerOf(c.i) - cur);
+      if (d < bestDist) { bestDist = d; best = c; }
     });
-    glideIdx = slides.indexOf(best);
-    glideTo(best, 650);
+    glideIdx = best.i;
+    glideTo(best.i, 650);
     return true;
   }
 
@@ -187,7 +194,7 @@ function initCarousel(root) {
 
   requestAnimationFrame(() => {
     track.classList.add('is-recentering');
-    track.scrollLeft = centerScroll(slides[N]);
+    track.scrollLeft = centerOf(N);
     requestAnimationFrame(() => {
       track.classList.remove('is-recentering');
       update();

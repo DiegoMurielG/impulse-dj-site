@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingCard from '../components/landing/LandingCard.astro';
+import MuestraSonora from '../components/conoce/MuestraSonora.astro';
 import site from '../data/site.json';
 import media from '../data/media.json';
 import hero from '../data/hero.json';
@@ -8,6 +9,7 @@ const logo = media.logo ?? media.fallbackCover;
 const img = (p) => (p?.src ? { ...p, src: p.src.startsWith('/') ? p.src : `/${p.src}` } : null);
 const contrataImg = img(hero.contrata);
 const conoceImg = img(hero.conoce);
+const label = 'font-mono text-xs uppercase tracking-widest';
 ---
 <BaseLayout title="IMPULSE DMG | DJ para eventos y antros · Productor · CDMX">
   <section data-landing class="relative isolate border-b border-line lg:min-h-[calc(100svh-73px)]">
@@ -49,5 +51,24 @@ const conoceImg = img(hero.conoce);
         <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">+15 eventos en 2026 en 13 lugares de CDMX.</p>
       </LandingCard>
     </div>
+  </section>
+
+  <section aria-label="Fiestas" class="grid gap-4 border-b border-line p-4 sm:p-6 md:grid-cols-2 lg:p-10">
+    <a href="/fiestas-privadas" data-route class="group relative isolate flex min-h-[16rem] flex-col justify-end overflow-hidden border border-line p-6 transition-colors hover:border-blue lg:p-8" style="background:linear-gradient(135deg,#073750 0%,#0b0d12 100%)">
+      <p class={`${label} text-blue`}>Fiestas privadas</p>
+      <h2 class="mt-2 font-display text-3xl font-bold uppercase lg:text-4xl">DJ, sonido y lugar para tu fiesta</h2>
+      <p class="mt-3 max-w-md text-muted">Cumpleaños, baby showers y eventos privados. Elige tu paquete y un salón en Coapa o un jardín en Xochimilco.</p>
+      <span class="mt-5 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-blue transition-all group-hover:gap-3">Ver fiestas privadas <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="/fiestas-antro-bar" data-route class="group relative isolate flex min-h-[16rem] flex-col justify-end overflow-hidden border border-line p-6 transition-colors hover:border-orange lg:p-8" style="background:linear-gradient(135deg,#9c1925 0%,#0b0d12 100%)">
+      <p class={`${label} text-orange`}>Fiestas en antro bar</p>
+      <h2 class="mt-2 font-display text-3xl font-bold uppercase lg:text-4xl">DJ + lugar para tu noche de antro</h2>
+      <p class="mt-3 max-w-md text-muted">Bajo Mundo, de 100 a 400 personas. Yo organizo el lugar, llevo dinámicas y mantengo la pista encendida.</p>
+      <span class="mt-5 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-orange transition-all group-hover:gap-3">Ver fiestas en antro bar <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <section class="border-b border-line px-6 pb-16 pt-4 lg:px-16 lg:pb-24" id="muestra">
+    <MuestraSonora class="pt-12 scroll-mt-24" showCategory />
   </section>
 </BaseLayout>

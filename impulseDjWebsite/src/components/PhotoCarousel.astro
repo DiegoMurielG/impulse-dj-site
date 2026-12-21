@@ -3,27 +3,45 @@ const { slides = [], name = '' } = Astro.props;
 const many = slides.length > 1;
 ---
 {slides.length > 0 ? (
-  <div data-carousel class="absolute inset-0 overflow-hidden bg-navy" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${name}`}>
-    <div data-viewport tabindex="0" class="h-full w-full touch-pan-y select-none overflow-hidden">
-      <div data-track class="flex h-full w-full transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none">
+  <div data-carousel class="pc-root" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${name}`}>
+    <div data-viewport tabindex="0" class="pc-viewport">
+      <div data-track class="pc-track">
         {slides.map((s, n) => (
-          <div class="h-full shrink-0 grow-0 basis-full">
-            <img src={s.src} alt={s.alt} width="1200" height="900" loading={n < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" class="h-full w-full object-cover" />
+          <div class="pc-slide">
+            <img class="pc-bg" src={s.src} alt="" aria-hidden="true" loading={n < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+            <img class="pc-fg" src={s.src} alt={s.alt} width="1200" height="900" loading={n < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </div>
         ))}
       </div>
     </div>
     {many && (
       <>
-        <button type="button" data-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">←</button>
-        <button type="button" data-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">→</button>
-        <p class="pointer-events-none absolute bottom-3 right-3 bg-ink/70 px-2 py-1 font-mono text-xs uppercase backdrop-blur" aria-live="polite"><span data-counter>1</span> / {slides.length}</p>
+        <button type="button" data-prev aria-label="Foto anterior" class="pc-btn pc-prev">←</button>
+        <button type="button" data-next aria-label="Foto siguiente" class="pc-btn pc-next">→</button>
+        <p class="pc-count" aria-live="polite"><span data-counter>1</span> / {slides.length}</p>
       </>
     )}
   </div>
 ) : (
-  <div class="absolute inset-0 flex items-center justify-center bg-navy font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
+  <div class="pc-empty">Fotos próximamente</div>
 )}
+
+<style is:global>
+  .pc-root, .pc-empty { position: absolute; inset: 0; overflow: hidden; background: #00165b; }
+  .pc-empty { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #aab2c5; }
+  .pc-viewport { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; user-select: none; }
+  .pc-track { display: flex; width: 100%; height: 100%; will-change: transform; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pc-track.pc-still { transition: none; }
+  .pc-slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
+  .pc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(24px) brightness(0.7); transform: scale(1.2); }
+  .pc-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .pc-btn { position: absolute; top: 50%; z-index: 2; display: flex; height: 2.75rem; width: 2.75rem; transform: translateY(-50%); align-items: center; justify-content: center; border: 1px solid rgba(240, 244, 241, 0.35); background: rgba(11, 13, 18, 0.7); color: #f0f4f1; font-size: 1rem; backdrop-filter: blur(6px); }
+  .pc-btn:hover { border-color: #688dff; color: #688dff; }
+  .pc-prev { left: 0.75rem; }
+  .pc-next { right: 0.75rem; }
+  .pc-count { position: absolute; bottom: 0.75rem; right: 0.75rem; z-index: 2; pointer-events: none; background: rgba(11, 13, 18, 0.7); padding: 0.25rem 0.5rem; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; text-transform: uppercase; backdrop-filter: blur(6px); }
+  @media (prefers-reduced-motion: reduce) { .pc-track { transition: none; } }
+</style>
 
 <script>
   const AUTO_MS = 5000;
@@ -35,44 +53,88 @@ const many = slides.length > 1;
     const view = root.querySelector('[data-viewport]');
     const track = root.querySelector('[data-track]');
     const counter = root.querySelector('[data-counter]');
-    const n = track.children.length;
-    let i = 0;
+    const real = [...track.children];
+    const n = real.length;
+    const loop = n > 1;
+
+    if (loop) {
+      const head = real[n - 1].cloneNode(true);
+      const tail = real[0].cloneNode(true);
+      [head, tail].forEach((c) => {
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+      });
+      track.prepend(head);
+      track.append(tail);
+    }
+
+    let p = loop ? 1 : 0;
+    let busy = false;
+    let queue = 0;
     let timer = null;
+    let fallback = null;
     let visible = false;
     let hover = false;
     let drag = null;
 
+    const logical = () => (loop ? (p - 1 + n) % n : 0);
+    const place = (animate) => {
+      track.classList.toggle('pc-still', !animate);
+      track.style.transform = `translate3d(${-p * 100}%, 0, 0)`;
+      if (!animate) void track.offsetWidth;
+      if (counter) counter.textContent = String(logical() + 1);
+    };
     const warm = () => root.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
-    const render = () => {
-      track.style.transition = '';
-      track.style.transform = `translate3d(${-i * 100}%, 0, 0)`;
-      if (counter) counter.textContent = String(i + 1);
-    };
-    const go = (k) => {
+
+    function move(d) {
       warm();
-      i = ((k % n) + n) % n;
-      render();
-    };
+      if (busy) { queue = Math.max(-3, Math.min(3, queue + d)); return; }
+      p += d;
+      busy = true;
+      place(!reduce.matches);
+      if (reduce.matches) finish();
+      else fallback = setTimeout(finish, 650);
+    }
+    function finish() {
+      clearTimeout(fallback);
+      if (!busy) return;
+      busy = false;
+      if (loop) {
+        if (p === n + 1) { p = 1; place(false); }
+        else if (p === 0) { p = n; place(false); }
+      }
+      if (queue !== 0) {
+        const d = Math.sign(queue);
+        queue -= d;
+        move(d);
+      }
+    }
+
+    track.addEventListener('transitionend', (e) => {
+      if (e.target === track && e.propertyName === 'transform') finish();
+    });
+
     const stop = () => { clearInterval(timer); timer = null; };
     const restart = () => {
       stop();
-      if (reduce.matches || n < 2) return;
+      if (reduce.matches || !loop) return;
       timer = setInterval(() => {
-        if (document.hidden || !visible || hover || drag) return;
-        go(i + 1);
+        if (document.hidden || !visible || hover || drag || busy) return;
+        move(1);
       }, AUTO_MS);
     };
 
-    root.querySelector('[data-prev]')?.addEventListener('click', () => { go(i - 1); restart(); });
-    root.querySelector('[data-next]')?.addEventListener('click', () => { go(i + 1); restart(); });
+    root.querySelector('[data-prev]')?.addEventListener('click', () => { move(-1); restart(); });
+    root.querySelector('[data-next]')?.addEventListener('click', () => { move(1); restart(); });
     view.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       e.preventDefault();
-      go(i + (e.key === 'ArrowRight' ? 1 : -1));
+      move(e.key === 'ArrowRight' ? 1 : -1);
       restart();
     });
 
     view.addEventListener('pointerdown', (e) => {
+      if (busy || !loop) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       drag = { x: e.clientX, y: e.clientY, dx: 0, axis: null };
       stop();
@@ -85,15 +147,16 @@ const many = slides.length > 1;
       if (drag.axis !== 'x') return;
       drag.dx = dx;
       try { view.setPointerCapture(e.pointerId); } catch {}
-      track.style.transition = 'none';
-      track.style.transform = `translate3d(calc(${-i * 100}% + ${dx}px), 0, 0)`;
+      track.classList.add('pc-still');
+      track.style.transform = `translate3d(calc(${-p * 100}% + ${dx}px), 0, 0)`;
     });
     const end = () => {
       if (!drag) return;
       const d = drag;
       drag = null;
-      if (d.axis === 'x' && Math.abs(d.dx) > Math.min(60, view.clientWidth * 0.15)) go(i + (d.dx < 0 ? 1 : -1));
-      else render();
+      track.classList.remove('pc-still');
+      if (d.axis === 'x' && Math.abs(d.dx) > Math.min(60, view.clientWidth * 0.15)) move(d.dx < 0 ? 1 : -1);
+      else place(true);
       restart();
     };
     view.addEventListener('pointerup', end);
@@ -103,11 +166,11 @@ const many = slides.length > 1;
     root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.25 }).observe(root);
 
-    render();
+    place(false);
     restart();
   }
 
-  const init = () => document.querySelectorAll('[data-carousel]').forEach(setup);
+  const init = () => document.querySelectorAll('[data-carousel].pc-root').forEach(setup);
   init();
   document.addEventListener('page:ready', init);
 </script>

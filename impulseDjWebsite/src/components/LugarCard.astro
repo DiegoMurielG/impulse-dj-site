@@ -27,7 +27,7 @@ const notes = lugar.notes ?? [];
 const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de este lugar. Antes de confirmarte una fecha la reviso directamente con ellos, así que no puedo asegurarla antes de hablarlo con el lugar.';
 ---
 <article class="grid border border-line bg-ink lg:grid-cols-2" data-lugar={lugar.id}>
-  <div class="relative aspect-[4/3] border-b border-line bg-navy lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r">
+  <div class="relative aspect-[4/3] border-b border-line lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r" style="background:#00165b">
     <PhotoCarousel slides={slides} name={lugar.name} />
   </div>
 
