@@ -14,6 +14,8 @@ const {
 } = Astro.props;
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
+const contactLink = 'flex items-center justify-between border border-line-strong bg-[#f1f4fa] p-3 text-[#0b0d12] transition-colors hover:border-blue hover:bg-white';
+const contactLabel = 'block font-mono text-xs uppercase text-[#2f55d4]';
 ---
 <section class="border-b border-line bg-navy px-6 py-20 lg:px-16 lg:py-24" id={id}>
   <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12">
@@ -28,12 +30,12 @@ const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
         {showBooth && <BoothVisual />}
 
         <div class="space-y-3 border-t border-line pt-5">
-          <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
-            <div><span class="block font-mono text-xs uppercase text-blue">WhatsApp directo</span><span>{site.contact.whatsappDisplay}</span></div>
+          <a class={contactLink} href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <div><span class={contactLabel}>WhatsApp directo</span><span>{site.contact.whatsappDisplay}</span></div>
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="flex items-center justify-between border border-line bg-ink p-3 transition-colors hover:border-blue" href={`mailto:${site.contact.email}`}>
-            <div><span class="block font-mono text-xs uppercase text-blue">Correo electrónico</span><span>{site.contact.email}</span></div>
+          <a class={contactLink} href={`mailto:${site.contact.email}`}>
+            <div><span class={contactLabel}>Correo electrónico</span><span>{site.contact.email}</span></div>
             <span aria-hidden="true">✉</span>
           </a>
           {note && <p class="font-mono text-xs uppercase text-muted [@media(max-height:820px)]:hidden">{note}</p>}

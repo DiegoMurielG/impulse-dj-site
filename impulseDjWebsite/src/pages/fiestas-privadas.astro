@@ -10,28 +10,30 @@ import extras from '../data/extras.json';
 import hero from '../data/privadas-hero.json';
 import { mxn } from '../lib/format.js';
 
-const spots = lugares.filter((v) => ['spacio', 'umbral'].includes(v.id));
+const spots = lugares.filter((v) => ['spacio', 'jardin-xochimilco'].includes(v.id));
 const karaoke = extras.find((e) => e.id === 'karaoke');
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const wa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, quiero cotizar DJ para una fiesta privada.')}`;
 const faq = [
-  { q: '¿El precio del lugar está incluido?', a: 'No. El salón o la chinampa se cotizan aparte con el equipo de cada lugar cuando confirmas que quieres usarlos, y dependen de su disponibilidad.' },
-  { q: '¿Para cuántas personas es cada lugar?', a: 'Spacio, hasta 60 personas. Umbral Xochimilco, hasta 150.' },
+  { q: '¿El precio del lugar está incluido?', a: 'No. El salón o el jardín se cotizan aparte con el equipo de cada lugar cuando confirmas que quieres usarlos, y dependen de su disponibilidad.' },
+  { q: '¿Para cuántas personas es cada lugar?', a: 'Spacio, hasta 60 personas. El jardín en Xochimilco, hasta 150.' },
+  { q: '¿Qué incluye Spacio?', a: 'Salón privado con mesas, sillas, cocina, 2 baños y pantallas. Incluye 1 hora para decorar, 30 minutos para el ingreso de tus invitados y 30 minutos para el retiro. El horario máximo es hasta las 9:00 p. m. Como opcionales hay paquetes de alimentos con meseros y área de juegos.' },
   { q: '¿Puedo hacer un bautizo, un cumpleaños o una graduación?', a: 'Sí. Los lugares sirven para eventos privados de cualquier tipo, y la música la armamos según tu evento y tus invitados.' },
   { q: '¿Puedo pedir canciones?', a: 'Sí. Cuéntame antes qué música quieres y cuál no, para llegar preparado. Durante el evento también recibo peticiones.' },
-  { q: '¿Qué incluye Umbral Xochimilco?', a: 'Luz, baño, mesas y jardín. También puedes agregar una experiencia de ecoturismo, que se cobra aparte.' },
+  { q: '¿Qué incluye el jardín en Xochimilco?', a: 'Luz, baño, mesas y jardín. También puedes agregar una experiencia de ecoturismo, que se cobra aparte.' },
+  { q: '¿Por qué el jardín tiene horarios de entrada y salida?', a: 'Porque está en una chinampa y el único transporte dentro de los canales son las trajineras, que se piden con anticipación. El equipo del lugar te confirma los horarios al reservar.' },
   { q: '¿Puedo agregar karaoke?', a: karaoke ? `Sí, como adicional por ${mxn(karaoke.price)} MXN con cualquier paquete.` : 'Sí, como adicional con cualquier paquete.' },
   { q: '¿Qué pasa si el lugar no está disponible?', a: 'Te propongo otra fecha u otra opción de lugar; también puedo tocar en el sitio que ya tengas.' },
 ];
 ---
-<BaseLayout title="DJ para fiestas privadas en CDMX | Salón en Coyoacán y chinampa en Xochimilco" description="Tu fiesta con música, sonido y lugar resueltos en CDMX: salón en Coyoacán (hasta 60 personas) o jardín en una chinampa de Xochimilco (hasta 150).">
+<BaseLayout title="DJ para fiestas privadas en CDMX | Salón en Coapa y jardín en Xochimilco" description="Tu fiesta con música, sonido y lugar resueltos en CDMX: salón en Coapa (hasta 60 personas) o jardín privado en una chinampa de Xochimilco (hasta 150).">
   <section class="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden border-b border-line px-6 pb-12 pt-20 lg:justify-center lg:px-16 lg:py-24">
     <HeroBackdrop hero={hero} id="privadas" />
     <div class="relative mx-auto w-full max-w-7xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
       <p class={label}>Eventos privados · CDMX</p>
       <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight lg:text-7xl">DJ para fiestas privadas en CDMX</h1>
-      <p class="mt-6 max-w-2xl text-lg text-muted">Tu fiesta con música, sonido y lugar resueltos. Elige un salón en Coyoacán o un jardín en una chinampa de Xochimilco, y yo me encargo de que tú y tus invitados solo disfruten.</p>
+      <p class="mt-6 max-w-2xl text-lg text-muted">Tu fiesta con música, sonido y lugar resueltos. Elige un salón en Coapa o un jardín en una chinampa de Xochimilco, y yo me encargo de que tú y tus invitados solo disfruten.</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row [text-shadow:none]">
         <a href="#cotiza" class="inline-flex items-center justify-center gap-2 bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink">Quiero reservar mi fecha <span aria-hidden="true">→</span></a>
         <a href={wa} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-line-strong bg-ink/40 px-6 py-4 font-mono text-sm uppercase tracking-wider">Platícame tu evento</a>
@@ -39,22 +41,20 @@ const faq = [
     </div>
   </section>
 
-  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
+  <PackagesSection tone="ink" note="Todos incluyen 5 horas de música continua y montaje una hora antes de que empiece tu evento. Precios en MXN, sin incluir el lugar." />
+
+  <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20" id="lugares">
     <div class="mx-auto max-w-7xl">
-      <p class={label}>Elige el lugar (opcional)</p>
-      <h2 class={`${h2} mb-10`}>Dos opciones para tu fiesta</h2>
+      <p class={label}>Lugares para tu evento</p>
+      <h2 class={h2}>¿Aún no tienes lugar para tu evento?</h2>
+      <p class="mb-10 mt-4 max-w-2xl text-lg text-muted">No te preocupes, a continuación te presento 2 lugares excelentes para todo tipo de evento:</p>
       <div class="flex flex-col gap-8">
         {spots.map((v) => <LugarCard lugar={v} />)}
       </div>
-      <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que trabajo. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
+      <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que he trabajado antes. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
     </div>
   </section>
 
-  <PackagesSection tone="ink" note="Todos incluyen 5 horas de música continua y montaje una hora antes de que empiece tu evento. Precios en MXN, sin incluir el lugar." />
-
-  
-  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
-  
   <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
     <div class="mx-auto max-w-7xl">
       <p class={label}>Dudas comunes</p>
@@ -72,4 +72,6 @@ const faq = [
       </div>
     </div>
   </section>
+
+  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
 </BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PackagesSection from '../components/contrata/PackagesSection.astro';
 import ReservaSection from '../components/contrata/ReservaSection.astro';
+import HeroBackdrop from '../components/contrata/HeroBackdrop.astro';
 import Faq from '../components/contrata/Faq.astro';
 import site from '../data/site.json';
 import extras from '../data/extras.json';
@@ -10,53 +11,10 @@ import { mxn } from '../lib/format.js';
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
 const customWa = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent('Hola Diego, ocupo una cotización personalizada para mi evento (boda, XV años, bautizo o graduación).')}`;
-const abs = (s) => (s ? (s.startsWith('/') ? s : `/${s}`) : '');
-const hv = heroData.video ?? {};
-const hasVideo = Boolean(hv.mp4 || hv.webm);
-const poster = heroData.poster?.src ? { ...heroData.poster, src: abs(heroData.poster.src) } : null;
 ---
 <BaseLayout title="Contrátame | Paquetes y cotización — Impulse DMG" description="DJ para tu evento en CDMX: paquetes de 5 horas con cabina, audio y luces. Cotiza por WhatsApp o correo.">
   <section class="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-end overflow-hidden border-b border-line px-6 pb-10 pt-16 lg:justify-center lg:px-16 lg:py-24">
-    <svg aria-hidden="true" focusable="false" class="pointer-events-none absolute inset-0 -z-10 h-full w-full text-blue/90 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]">
-      <defs>
-        <pattern id="hero-triangles" width="80" height="36" patternUnits="userSpaceOnUse">
-          <path d="M4 32 L20 4 L36 32 Z M44 4 L76 4 L60 32 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#hero-triangles)" />
-    </svg>
-
-    {poster && (
-      <img
-        src={poster.src}
-        alt=""
-        decoding="async"
-        fetchpriority="high"
-        style={`object-position:${poster.position ?? '50% 50%'}`}
-        class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
-      />
-    )}
-
-    {hasVideo && (
-      <video
-        data-hero-video
-        data-mp4={hv.mp4 || ''}
-        data-webm={hv.webm || ''}
-        data-mp4-mobile={hv.mp4Mobile || ''}
-        data-webm-mobile={hv.webmMobile || ''}
-        muted
-        loop
-        playsinline
-        preload="none"
-        disablepictureinpicture
-        aria-hidden="true"
-        tabindex="-1"
-        style={`object-position:${heroData.poster?.position ?? '50% 50%'}`}
-        class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
-      ></video>
-    )}
-
-    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-ink/45 to-ink/95"></div>
+    <HeroBackdrop hero={heroData} id="contrata" />
 
     <div class="relative max-w-3xl [text-shadow:0_2px_24px_rgba(11,13,18,0.9)]">
       <p class={label}>Booking · CDMX</p>

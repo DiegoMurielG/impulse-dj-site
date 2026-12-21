@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const { lugar, notice } = Astro.props;
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const sub = 'font-mono text-xs uppercase text-muted';
 
 let files = [];
 try {
@@ -19,29 +20,32 @@ try {
 const images = files.length ? files : (lugar.images ?? []);
 const slides = images.map((i, n) => ({ src: i.src, alt: i.alt || `${lugar.name}, foto ${n + 1}` }));
 const r = lugar.rating;
+const includes = lugar.includes ?? [];
+const optional = lugar.optional ?? [];
+const notes = lugar.notes ?? [];
 const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de este lugar. Antes de confirmarte una fecha la reviso directamente con ellos, así que no puedo asegurarla antes de hablarlo con el lugar.';
 ---
 <article class="grid border border-line bg-ink lg:grid-cols-2" data-lugar={lugar.id}>
-  <div class="relative border-b border-line lg:border-b-0 lg:border-r" data-carousel>
+  <div class="relative aspect-[4/3] border-b border-line bg-navy lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r" data-carousel>
     {slides.length > 0 ? (
       <>
-        <div data-carousel-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${lugar.name}`} class="flex aspect-[4/3] w-full snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div data-carousel-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label={`Fotos de ${lugar.name}`} class="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {slides.map((s, n) => (
             <div class="h-full w-full shrink-0 snap-center">
-              <img src={s.src} alt={s.alt} width="1200" height="900" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover" />
+              <img src={s.src} alt={s.alt} width="1200" height="900" loading={n === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false" class="h-full w-full object-cover" />
             </div>
           ))}
         </div>
         {slides.length > 1 && (
           <>
-            <button type="button" data-carousel-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 -translate-y-1/2 border border-line-strong bg-ink/70 px-3 py-2 font-mono text-sm backdrop-blur hover:border-blue hover:text-blue">←</button>
-            <button type="button" data-carousel-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 border border-line-strong bg-ink/70 px-3 py-2 font-mono text-sm backdrop-blur hover:border-blue hover:text-blue">→</button>
+            <button type="button" data-carousel-prev aria-label="Foto anterior" class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">←</button>
+            <button type="button" data-carousel-next aria-label="Foto siguiente" class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-line-strong bg-ink/70 font-mono text-base backdrop-blur hover:border-blue hover:text-blue">→</button>
             <p class="absolute bottom-3 right-3 bg-ink/70 px-2 py-1 font-mono text-xs uppercase backdrop-blur" aria-live="polite"><span data-carousel-index>1</span> / {slides.length}</p>
           </>
         )}
       </>
     ) : (
-      <div class="flex aspect-[4/3] w-full items-center justify-center bg-navy font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
+      <div class="absolute inset-0 flex items-center justify-center font-mono text-xs uppercase tracking-widest text-muted">Fotos próximamente</div>
     )}
   </div>
 
@@ -54,13 +58,38 @@ const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de es
       </a>
     )}
     <p class="text-muted">{lugar.description}</p>
+
+    {includes.length > 0 && (
+      <div class="border-t border-line pt-4">
+        <p class={sub}>Incluye</p>
+        <ul class="mt-2 grid gap-1.5 text-sm">
+          {includes.map((i) => <li class="flex gap-2"><span class="text-blue" aria-hidden="true">✓</span><span>{i}</span></li>)}
+        </ul>
+      </div>
+    )}
+    {optional.length > 0 && (
+      <div>
+        <p class={sub}>Servicios opcionales</p>
+        <ul class="mt-2 grid gap-1.5 text-sm">
+          {optional.map((i) => <li class="flex gap-2"><span class="text-muted" aria-hidden="true">+</span><span>{i}</span></li>)}
+        </ul>
+      </div>
+    )}
+
     <dl class="grid gap-3 border-t border-line pt-4 text-sm">
-      <div><dt class="font-mono text-xs uppercase text-muted">Capacidad máxima</dt><dd class="mt-1 font-medium">{lugar.capacity}</dd></div>
-      <div><dt class="font-mono text-xs uppercase text-muted">Dirección</dt><dd class="mt-1">{lugar.address}</dd></div>
+      <div><dt class={sub}>Capacidad máxima</dt><dd class="mt-1 font-medium">{lugar.capacity}</dd></div>
+      <div><dt class={sub}>Dirección</dt><dd class="mt-1">{lugar.address}</dd></div>
       {lugar.details.map(([k, v]) => (
-        <div><dt class="font-mono text-xs uppercase text-muted">{k}</dt><dd class="mt-1">{v}</dd></div>
+        <div><dt class={sub}>{k}</dt><dd class="mt-1">{v}</dd></div>
       ))}
     </dl>
+
+    {notes.map((n) => (
+      <div class="border-l-4 border-blue bg-blue/10 p-4 text-sm" role="note">
+        <p class="font-mono text-xs uppercase tracking-widest text-blue">{n.title}</p>
+        <p class="mt-2">{n.text}</p>
+      </div>
+    ))}
     <div class="border-l-4 border-orange bg-orange/10 p-4 text-sm" role="note">
       <p class="font-mono text-xs uppercase tracking-widest text-orange">Importante</p>
       <p class="mt-2">{text}</p>
@@ -75,29 +104,95 @@ const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de es
 </article>
 
 <script>
-  const track = (el) => el.closest('[data-carousel]')?.querySelector('[data-carousel-track]');
-  const go = (t, dir) => {
-    const last = t.scrollWidth - t.clientWidth - 4;
-    if (dir > 0 && t.scrollLeft >= last) t.scrollTo({ left: 0, behavior: 'smooth' });
-    else if (dir < 0 && t.scrollLeft <= 4) t.scrollTo({ left: t.scrollWidth, behavior: 'smooth' });
-    else t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' });
+  const AUTO_MS = 5000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const states = new WeakMap();
+
+  const trackOf = (c) => c.querySelector('[data-carousel-track]');
+  const setCounter = (c, i) => {
+    const n = c.querySelector('[data-carousel-index]');
+    if (n) n.textContent = String(i + 1);
   };
+
+  function stop(s) {
+    clearInterval(s.timer);
+    s.timer = null;
+  }
+
+  function goTo(c, i, smooth = true) {
+    const t = trackOf(c);
+    const s = states.get(c);
+    const n = t.children.length;
+    s.index = ((i % n) + n) % n;
+    s.lock = true;
+    clearTimeout(s.lockTimer);
+    s.lockTimer = setTimeout(() => { s.lock = false; }, smooth ? 800 : 50);
+    t.scrollTo({ left: s.index * t.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    setCounter(c, s.index);
+  }
+
+  function restart(c) {
+    const s = states.get(c);
+    stop(s);
+    if (reduce.matches || trackOf(c).children.length < 2) return;
+    s.timer = setInterval(() => {
+      if (document.hidden || !s.visible || s.hover || s.lock) return;
+      goTo(c, s.index + 1);
+    }, AUTO_MS);
+  }
+
+  function setup(c) {
+    const t = trackOf(c);
+    if (!t || states.has(c)) return;
+    const s = { index: 0, lock: false, visible: false, hover: false, timer: null, lockTimer: null, settle: null, resize: null };
+    states.set(c, s);
+
+    t.addEventListener('scroll', () => {
+      if (s.lock) return;
+      clearTimeout(s.settle);
+      s.settle = setTimeout(() => {
+        if (s.lock) return;
+        s.index = Math.round(t.scrollLeft / t.clientWidth);
+        setCounter(c, s.index);
+        restart(c);
+      }, 150);
+    }, { passive: true });
+
+    ['touchstart', 'pointerdown'].forEach((ev) => t.addEventListener(ev, () => stop(s), { passive: true }));
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') s.hover = true; });
+    c.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') s.hover = false; });
+
+    new IntersectionObserver(([entry]) => { s.visible = entry.isIntersecting; }, { threshold: 0.25 }).observe(c);
+    window.addEventListener('resize', () => {
+      clearTimeout(s.resize);
+      s.resize = setTimeout(() => goTo(c, s.index, false), 150);
+    });
+    restart(c);
+  }
+
+  const init = () => document.querySelectorAll('[data-carousel]').forEach(setup);
+
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('[data-carousel-prev], [data-carousel-next]');
     if (!b) return;
-    const t = track(b);
-    if (t) go(t, b.hasAttribute('data-carousel-next') ? 1 : -1);
+    const c = b.closest('[data-carousel]');
+    const s = states.get(c);
+    if (!s) return;
+    goTo(c, s.index + (b.hasAttribute('data-carousel-next') ? 1 : -1));
+    restart(c);
   });
+
   document.addEventListener('keydown', (e) => {
     const t = e.target;
     if (!t.matches?.('[data-carousel-track]')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(t, 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(t, -1); }
+    const c = t.closest('[data-carousel]');
+    const s = states.get(c);
+    if (!s || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault();
+    goTo(c, s.index + (e.key === 'ArrowRight' ? 1 : -1));
+    restart(c);
   });
-  document.addEventListener('scroll', (e) => {
-    const t = e.target;
-    if (!t.matches?.('[data-carousel-track]')) return;
-    const n = t.closest('[data-carousel]')?.querySelector('[data-carousel-index]');
-    if (n) n.textContent = String(Math.round(t.scrollLeft / t.clientWidth) + 1);
-  }, { capture: true, passive: true });
+
+  init();
+  document.addEventListener('page:ready', init);
 </script>

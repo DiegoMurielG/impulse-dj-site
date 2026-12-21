@@ -9,10 +9,10 @@ const chips = [
   ['hora-extra', 'Hora extra'],
 ];
 ---
-<figure class="border border-line bg-ink p-4" data-booth>
+<figure class="booth-panel border border-line-strong p-4 text-[#0b0d12]" data-booth>
   <div class="mb-3 flex items-center justify-between font-mono text-xs uppercase">
-    <span class="text-blue">Tu montaje</span>
-    <span class="text-muted" data-booth-count>1 elemento</span>
+    <span class="text-[#2f55d4]">Tu montaje</span>
+    <span class="text-[#4a5368]" data-booth-count>1 elemento</span>
   </div>
   <div class="booth-stage relative mx-auto aspect-[5/4] w-full max-w-[26rem] overflow-hidden" data-booth-stage>
     <img data-booth-techo src={src(booth.techo.file)} alt="Techo plegable para la cabina" width="960" height="768" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain" />
@@ -39,18 +39,18 @@ const chips = [
   </div>
   <ul class="mt-3 flex flex-wrap gap-2">
     {chips.map(([id, label]) => (
-      <li data-chip={id} hidden class="border border-line px-2 py-1 font-mono text-[10px] uppercase text-muted">{label}</li>
+      <li data-chip={id} hidden class="border border-[#b9c1d4] px-2 py-1 font-mono text-[10px] uppercase text-[#4a5368]">{label}</li>
     ))}
   </ul>
-  <figcaption class="mt-3 text-sm text-muted" data-booth-caption>Cabina</figcaption>
+  <figcaption class="mt-3 text-sm text-[#2b3345]" data-booth-caption>Cabina</figcaption>
 </figure>
 
 <style is:global>
+  [data-booth].booth-panel {
+    background: linear-gradient(180deg, #f6f8fc 0%, #dfe4ef 100%);
+  }
   [data-booth] .booth-stage {
-    background:
-      radial-gradient(120% 70% at 50% 100%, rgba(120, 132, 160, 0.28) 0%, rgba(120, 132, 160, 0) 60%),
-      linear-gradient(180deg, #f6f8fc 0%, #dfe4ef 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    background: radial-gradient(120% 70% at 50% 100%, rgba(120, 132, 160, 0.28) 0%, rgba(120, 132, 160, 0) 60%);
   }
   [data-booth] [data-scene],
   [data-booth] [data-booth-techo],
