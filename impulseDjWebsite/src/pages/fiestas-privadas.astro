@@ -41,17 +41,20 @@ const faq = [
 
   <section class="border-b border-line bg-navy px-6 py-16 lg:px-16 lg:py-20">
     <div class="mx-auto max-w-7xl">
-      <p class={label}>Elige el lugar</p>
+      <p class={label}>Elige el lugar (opcional)</p>
       <h2 class={`${h2} mb-10`}>Dos opciones para tu fiesta</h2>
       <div class="flex flex-col gap-8">
         {spots.map((v) => <LugarCard lugar={v} />)}
       </div>
-      <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que he trabajado antes. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
+      <p class="mt-6 max-w-2xl text-sm text-muted">Los lugares son de socios con los que trabajo. Si ya tienes tu propio lugar, también puedo tocar ahí.</p>
     </div>
   </section>
 
   <PackagesSection tone="ink" note="Todos incluyen 5 horas de música continua y montaje una hora antes de que empiece tu evento. Precios en MXN, sin incluir el lugar." />
 
+  
+  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
+  
   <section class="border-b border-line px-6 py-16 lg:px-16" id="faq">
     <div class="mx-auto max-w-7xl">
       <p class={label}>Dudas comunes</p>
@@ -69,6 +72,4 @@ const faq = [
       </div>
     </div>
   </section>
-
-  <ReservaSection id="cotiza" eyebrow="Solicita tu cotización" title="Cuéntame de tu fiesta" intro="Arma tu montaje, cuéntame qué música quieres y te respondo con disponibilidad y propuesta." />
 </BaseLayout>

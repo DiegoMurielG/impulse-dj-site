@@ -36,17 +36,17 @@
     "id": "bajo-mundo",
     "name": "Bajo Mundo",
     "kind": "Antro · vía SUBHAUS",
-    "description": "Antro en la colonia Hipódromo con dos escenarios. Los eventos se organizan a través de SUBHAUS.",
+    "description": "Antro en la colonia Hipódromo con dos escenarios, apto para tu evento en un antro.",
     "address": "Saltillo 129, Hipódromo, Cuauhtémoc, 06100 Ciudad de México, CDMX",
     "capacity": "De 100 a 400 personas",
     "rating": { "score": 4.0, "count": 134, "asOf": "dic 2026" },
     "details": [
-      ["Días", "Jueves, viernes y sábado"],
-      ["Anticipación", "Mínimo 1 mes"],
-      ["Escenarios", "2: usamos uno o ambos según la cantidad de gente"],
+      ["Días disponibles", "Jueves, viernes y sábado"],
+      ["Anticipación para planear tu evento", "Mínimo 1 mes"],
+      ["Escenarios", "Cuenta con 2 escenarios, usamos uno o ambos según la cantidad de gente"],
       ["Música", "Reggaetón, urbano, electrónica y hip hop"],
-      ["Entrada de tus invitados", "Preventa de $100 por persona; sin preventa, cover de $200 el día del evento"],
-      ["Consumo", "Se paga aparte dentro del lugar"]
+      ["Entrada de tus invitados", "Preventa de $100 por persona; sin preventa se paga cover de $200 el día del evento por persona"],
+      ["Consumo", "Se paga aparte dentro del lugar, no hay descorche"]
     ],
     "maps": "https://www.google.com/maps/place/Bajo+Mundo+Bar/@19.4055063,-99.1751702,1389m/data=!3m1!1e3!4m6!3m5!1s0x85d1ff3f4e8ca6b3:0xe4ffb5efbb256e6c!8m2!3d19.4055063!4d-99.1751702!16s%2Fg%2F1th5_47f",
     "links": [{ "label": "SUBHAUS en Instagram", "href": "https://www.instagram.com/subhausmx/" }],
