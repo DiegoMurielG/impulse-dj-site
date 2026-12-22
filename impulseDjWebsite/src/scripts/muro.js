@@ -1,12 +1,14 @@
 const LIGHTBOX = '(max-width: 767px), (hover: none)';
+const DURATION = 300;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let box = null;
-let fig = null;
+let card = null;
 let img = null;
 let info = null;
 let closeBtn = null;
 let lastFocus = null;
+let closeTimer = 0;
 
 function fillInfo(target, d) {
   target.replaceChildren();
@@ -29,6 +31,14 @@ function fillInfo(target, d) {
   target.append(h, dl);
 }
 
+function fit() {
+  if (!card || !img) return;
+  const ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.8;
+  const w = Math.min(window.innerWidth, window.innerHeight * ratio);
+  card.style.width = `${w}px`;
+  card.style.height = `${w / ratio}px`;
+}
+
 function build() {
   if (box?.isConnected) return;
   box = document.createElement('div');
@@ -37,40 +47,58 @@ function build() {
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Flyer del evento');
-  box.innerHTML = '<button type="button" class="pl-close" aria-label="Cerrar flyer">✕</button><figure class="pl-fig" tabindex="0"><img class="pl-img" alt="" /><figcaption class="pl-info" aria-live="polite"></figcaption></figure>';
+  box.innerHTML = '<button type="button" class="pl-close" aria-label="Cerrar flyer">✕</button>'
+    + '<figure class="pl-fig"><div class="pl-card" tabindex="0"><img class="pl-img" alt="" /><figcaption class="pl-info" aria-live="polite"></figcaption></div></figure>'
+    + '<p class="pl-hint" aria-hidden="true"><span class="pl-hint-a">Toca el flyer para ver la información</span><span class="pl-hint-b">Toca para volver al flyer</span></p>';
   document.body.appendChild(box);
   closeBtn = box.querySelector('.pl-close');
-  fig = box.querySelector('.pl-fig');
+  card = box.querySelector('.pl-card');
   img = box.querySelector('.pl-img');
   info = box.querySelector('.pl-info');
+  img.addEventListener('load', fit);
+  window.addEventListener('resize', () => { if (!box.hidden) fit(); });
   closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeBox(); });
-  fig.addEventListener('click', () => fig.toggleAttribute('data-info'));
-  fig.addEventListener('keydown', (e) => {
+  card.addEventListener('click', () => box.toggleAttribute('data-info'));
+  card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      fig.toggleAttribute('data-info');
+      box.toggleAttribute('data-info');
     }
+  });
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('.pl-card') || e.target.closest('.pl-close')) return;
+    closeBox();
   });
 }
 
 function openBox(poster) {
   build();
+  clearTimeout(closeTimer);
   const d = poster.dataset;
   img.src = d.src;
   img.alt = d.name || '';
   fillInfo(info, d);
-  fig.removeAttribute('data-info');
+  box.removeAttribute('data-info');
+  fit();
   box.hidden = false;
   document.documentElement.classList.add('pl-open');
   lastFocus = poster;
+  void box.offsetWidth;
+  box.classList.add('is-open');
   closeBtn.focus({ preventScroll: true });
 }
 
 function closeBox() {
   if (!box || box.hidden) return;
-  box.hidden = true;
-  document.documentElement.classList.remove('pl-open');
-  lastFocus?.focus?.({ preventScroll: true });
+  box.classList.remove('is-open');
+  const done = () => {
+    box.hidden = true;
+    document.documentElement.classList.remove('pl-open');
+    lastFocus?.focus?.({ preventScroll: true });
+  };
+  clearTimeout(closeTimer);
+  if (reduce()) done();
+  else closeTimer = setTimeout(done, DURATION);
 }
 
 document.addEventListener('click', (e) => {

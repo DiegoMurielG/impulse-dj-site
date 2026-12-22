@@ -10,6 +10,7 @@ const {
   showCategory = false,
   stage = true,
   banner = true,
+  bannerHref = '/muro-de-eventos#bookers',
   titleSuffix = '',
   quietSoundcloud = false,
   eyebrow = 'Mixes y tracks',
@@ -47,7 +48,7 @@ const label = 'font-mono text-xs uppercase tracking-widest text-blue';
         <span class="block font-mono text-xs uppercase text-orange">Booking clubes y bares</span>
         <p class="font-display text-2xl font-bold uppercase">Tarifa desde $750 MXN por set de 1 hora en antro o club</p>
       </div>
-      <a href="/contacto" class="shrink-0 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Contactar para booking</a>
+      <a href={bannerHref} class="shrink-0 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Contactar para booking</a>
     </div>
   )}
 </div>
