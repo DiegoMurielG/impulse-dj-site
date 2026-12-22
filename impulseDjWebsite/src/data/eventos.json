@@ -1,9 +1,19 @@
 [
-  { "id": "aniversario-subhaus", "nombre": "Aniversario Subhaus", "fecha": "", "genero": "Techno", "organiza": "SUBHAUS", "flyer": "/brand/Aniversario Subhaus.png", "destacado": true },
-  { "id": "perreo-ensueno-1", "nombre": "Perreo Ensueño ed. 1", "fecha": "", "genero": "Reggaetón", "organiza": "", "flyer": "/brand/Perreo Ensueño ed. 1.png", "destacado": true },
-  { "id": "coffee-rave-mx", "nombre": "Coffee Rave MX", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Coffee Rave MX.png", "destacado": true },
-  { "id": "set-bajo-mundo", "nombre": "Set en Bajo Mundo", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Set en Bajo Mundo.jpg", "destacado": false },
-  { "id": "subhaus-room", "nombre": "Subhaus Room", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Impulse de espéndas en fin de año.png", "destacado": false },
-  { "id": "kaie-cafe", "nombre": "Kaie Café", "fecha": "", "genero": "Techno", "organiza": "", "flyer": "/brand/Kaie Café.png", "destacado": false },
-  { "id": "perreo-ensueno-2", "nombre": "Perreo Ensueño ed. 2", "fecha": "", "genero": "Reggaetón", "organiza": "", "flyer": "/brand/Perreo Ensueño ed. 2.png", "destacado": false }
+  { "id": "perreo-ensueno-3", "nombre": "Perreo Ensueño del Terror", "fecha": "2026-10-23", "genero": "Reggaetón", "organiza": "SUBHAUS y Perreo Ensueño", "flyer": "/eventos/techno-reggaeton/Perreo Ensueño Vol 3 Perreo Ensueño del Terror.webp", "destacado": true },
+  { "id": "subhaus-sessions-4", "nombre": "Subhaus Sessions 004 - Room 17", "fecha": "2026-10-03", "genero": "Techno y Afro", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Subhaus Sessions 004 Room 17.webp", "destacado": false },
+  { "id": "subhaus-sessions-3", "nombre": "Subhaus Sessions 003 - Aniversario en Bajo Mundo", "fecha": "2026-06-13", "genero": "Techno", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Subhaus Sessions 003 Aniversario en Bajo Mundo.webp", "destacado": true },
+  { "id": "perreo-ensueno-2", "nombre": "Perreo Ensueño Vol 2 - Mezontle Pedregal", "fecha": "2026-05-28", "genero": "Reggaetón", "organiza": "SUBHAUS y Perreo Ensueño", "flyer": "/eventos/techno-reggaeton/Perreo Ensueño Vol 2 Mezontle Pedregal.webp", "destacado": false },
+  { "id": "perreo-ensueno-1", "nombre": "Perreo Ensueño Vol 1", "fecha": "2026-04-24", "genero": "Reggaetón", "organiza": "SUBHAUS y Perreo Ensueño", "flyer": "/eventos/techno-reggaeton/Perreo Ensueño Vol 1.webp", "destacado": false },
+  { "id": "brewphoria-3", "nombre": "Brewphoria Janis Take over", "fecha": "2026-01-29", "genero": "Techno", "organiza": "Brewphoria", "flyer": "/eventos/techno-reggaeton/Brewphoria Janis Take over.webp", "destacado": true },
+  { "id": "subhaus-sessions-2", "nombre": "Subhaus Sessions 002 - Bajo Mundo", "fecha": "2026-01-17", "genero": "Techno", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Subhaus session 002 Bajo Mundo.webp", "destacado": false },
+  { "id": "run-and-rave", "nombre": "Run and Rave - Avenna Verde", "fecha": "2025-11-16", "genero": "Techno", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Run and rave.webp", "destacado": false },
+  { "id": "partyson-1", "nombre": "Partyson Mexa", "fecha": "2025-09-20", "genero": "Reggaetón", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Partyson mexa.webp", "destacado": false },
+  { "id": "Casita-del-horror", "nombre": "La casita del horror Vortex", "fecha": "2025-10-11", "genero": "Techno y Afro", "organiza": "Cosmo Visión", "flyer": "/eventos/techno-reggaeton/La casita del horror bortex 1.webp", "destacado": false },
+  { "id": "brewphoria-2", "nombre": "Brewphoria Snowfall - Mamba", "fecha": "2025-11-30", "genero": "Techno", "organiza": "Brewphoria", "flyer": "/eventos/techno-reggaeton/Brewphoria snowfall Vol 2.webp", "destacado": false },
+  { "id": "subhaus-sessions-1", "nombre": "Subhaus Sessions 001 - Kaie Café", "fecha": "2025-08-09", "genero": "Techno y Afro", "organiza": "SUBHAUS", "flyer": "/eventos/techno-reggaeton/Subhaus Session 001.webp", "destacado": false },
+  { "id": "neon-pride-party-1", "nombre": "Neón Pride Party 2025", "fecha": "2025-06-28", "genero": "Techno, Afro y Reggaetón", "organiza": "IMPULSE DMG", "flyer": "/eventos/techno-reggaeton/NPP Vol 1.webp", "destacado": false },
+  { "id": "coffee-rave-mx-3", "nombre": "Coffee Rave MX Vol 3", "fecha": "2025-03-01", "genero": "Techno y Afro", "organiza": "Coffee Rave Mx", "flyer": "/eventos/techno-reggaeton/Coffee Rave Mx Vol 3.webp", "destacado": false },
+  { "id": "coffee-rave-mx-2", "nombre": "Coffee Rave MX Vol 2", "fecha": "2025-02-15", "genero": "Techno y Afro", "organiza": "Coffee Rave Mx", "flyer": "/eventos/techno-reggaeton/Coffee Rave Mx Vol 2.webp", "destacado": false },
+  { "id": "coffee-rave-mx-1", "nombre": "Coffee Rave MX Vol 1", "fecha": "2025-02-01", "genero": "Techno y Afro", "organiza": "Coffee Rave Mx", "flyer": "/eventos/techno-reggaeton/Coffee Rave Mx Vol 1.webp", "destacado": false },
+  { "id": "disconnected-music-1", "nombre": "Fiesta de fin de año", "fecha": "2024-12-28", "genero": "Techno", "organiza": "Disconnected Music", "flyer": "/eventos/techno-reggaeton/Fiesta de fin de año disconnected music 2024.webp", "destacado": false }
 ]

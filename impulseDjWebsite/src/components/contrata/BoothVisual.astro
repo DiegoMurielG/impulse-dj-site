@@ -14,7 +14,7 @@ const chips = [
     <span class="text-[#2f55d4]">Tu montaje</span>
     <span class="text-[#4a5368]" data-booth-count>1 elemento</span>
   </div>
-  <div class="booth-stage relative mx-auto aspect-[5/4] w-full max-w-[26rem] overflow-hidden" data-booth-stage>
+  <div class="relative mx-auto aspect-[5/4] w-full max-w-[26rem] overflow-hidden" data-booth-stage>
     <img data-booth-techo src={src(booth.techo.file)} alt="Techo plegable para la cabina" width="960" height="768" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-contain" />
     <div data-booth-scene-wrap data-techo-scale={booth.techo.scale} data-techo-origin={booth.techo.origin} class="absolute inset-0 transition-transform duration-500">
       {scenes.map(([id, s]) => (
@@ -47,10 +47,7 @@ const chips = [
 
 <style is:global>
   [data-booth].booth-panel {
-    background: linear-gradient(180deg, #f6f8fc 0%, #dfe4ef 100%);
-  }
-  [data-booth] .booth-stage {
-    background: radial-gradient(120% 70% at 50% 100%, rgba(120, 132, 160, 0.28) 0%, rgba(120, 132, 160, 0) 60%);
+    background: linear-gradient(225deg, #d1d1d1 0%, #f6f8fc 100%);
   }
   [data-booth] [data-scene],
   [data-booth] [data-booth-techo],
