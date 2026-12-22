@@ -35,7 +35,8 @@ const src = encodeURI(evento.flyer);
 
   @media (min-width: 768px) {
     .ev-grid { display: block; column-count: 3; column-gap: 2.5rem; }
-    .ev-grid--three { column-count: 3 !important; }
+    .ev-grid--three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; align-items: start; }
+    .ev-grid--three .ev-poster { margin: 0; }
     .ev-poster { display: inline-block; width: 100%; vertical-align: top; break-inside: avoid; margin: 0 0 2.75rem; transform: rotate(var(--r, 0deg)); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.22), 0 14px 24px -10px rgba(0, 0, 0, 0.4); }
     .ev-poster::before { content: ""; position: absolute; top: -0.8rem; left: 50%; z-index: 3; width: 5.5rem; height: 1.6rem; transform: translateX(-50%) rotate(-2deg); background: rgba(232, 222, 190, 0.78); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); pointer-events: none; }
     .ev-poster:nth-child(even)::before { transform: translateX(-50%) rotate(3deg); }
@@ -49,7 +50,7 @@ const src = encodeURI(evento.flyer);
     .ev-poster:hover .ev-info, .ev-poster:focus-visible .ev-info { opacity: 1; }
   }
   @media (min-width: 1280px) {
-    .ev-grid { column-count: 4; }
+    .ev-grid:not(.ev-grid--three) { column-count: 4; }
   }
   @media (prefers-reduced-motion: reduce) {
     .ev-poster, .ev-info { transition: none; }

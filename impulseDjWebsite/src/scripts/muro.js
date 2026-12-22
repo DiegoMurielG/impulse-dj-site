@@ -9,6 +9,7 @@ let info = null;
 let closeBtn = null;
 let lastFocus = null;
 let closeTimer = 0;
+let settling = 0;
 
 function fillInfo(target, d) {
   target.replaceChildren();
@@ -101,6 +102,32 @@ function closeBox() {
   else closeTimer = setTimeout(done, DURATION);
 }
 
+function settleHash() {
+  const hash = location.hash;
+  if (!hash || !document.querySelector('.ev-wall')) return;
+  let target = null;
+  try { target = document.querySelector(hash); } catch { return; }
+  if (!target) return;
+  const token = ++settling;
+  const imgs = [...document.querySelectorAll('.ev-wall img')];
+  imgs.forEach((i) => { i.loading = 'eager'; });
+  const pending = imgs.filter((i) => !i.complete).map((i) => new Promise((resolve) => {
+    i.addEventListener('load', resolve, { once: true });
+    i.addEventListener('error', resolve, { once: true });
+  }));
+  const jump = () => { if (token === settling) target.scrollIntoView({ block: 'start' }); };
+  jump();
+  Promise.race([Promise.all(pending), new Promise((resolve) => setTimeout(resolve, 5000))]).then(() => {
+    jump();
+    setTimeout(jump, 150);
+  });
+}
+
+const cancelSettle = () => { settling += 1; };
+window.addEventListener('wheel', cancelSettle, { passive: true });
+window.addEventListener('touchstart', cancelSettle, { passive: true });
+window.addEventListener('hashchange', settleHash);
+
 document.addEventListener('click', (e) => {
   const poster = e.target.closest?.('[data-poster]');
   if (!poster || !matchMedia(LIGHTBOX).matches) return;
@@ -128,4 +155,9 @@ document.addEventListener('click', (e) => {
   target.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
 });
 
-document.addEventListener('page:ready', closeBox);
+document.addEventListener('page:ready', () => {
+  closeBox();
+  settleHash();
+});
+
+settleHash();
