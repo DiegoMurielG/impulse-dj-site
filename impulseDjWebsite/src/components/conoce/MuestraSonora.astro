@@ -1,0 +1,54 @@
+---
+import DiscCarousel from './DiscCarousel.astro';
+import PlayerStage from './PlayerStage.astro';
+import media from '../../data/media.json';
+import lines from '../../data/lines.json';
+
+const {
+  soundcloud = media.soundcloud,
+  youtube = media.youtube,
+  showCategory = false,
+  stage = true,
+  banner = true,
+  bannerHref = '/muro-de-eventos#bookers',
+  titleSuffix = '',
+  quietSoundcloud = false,
+  eyebrow = 'Mixes y tracks',
+  title = 'Muestra sonora',
+  id,
+  class: className = 'mt-16 scroll-mt-24',
+} = Astro.props;
+
+const TOTAL = 7;
+const ph = (n) => Math.max(0, TOTAL - n);
+const urbanKeys = new Set(lines.urbano ?? []);
+const tag = (source, list) => list.map((m) => ({ ...m, category: urbanKeys.has(`${source}:${m.id}`) ? 'Reggaetón' : 'Techno' }));
+const sc = tag('soundcloud', soundcloud);
+const yt = tag('youtube', youtube);
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+---
+<div class={className} id={id}>
+  {title && (
+    <div>
+      <p class={label}>{eyebrow}</p>
+      <h3 class="mt-3 font-display text-4xl font-extrabold uppercase lg:text-5xl">{title}</h3>
+    </div>
+  )}
+  <div class="mt-12">
+    {stage && <PlayerStage />}
+    <div data-carousels={stage ? '' : undefined} class="scroll-mt-24 space-y-16">
+      {sc.length > 0 && <DiscCarousel source="soundcloud" title={`SoundCloud${titleSuffix}`} items={sc} placeholders={ph(sc.length)} quiet={quietSoundcloud} showCategory={showCategory} />}
+      {yt.length > 0 && <DiscCarousel source="youtube" title={`YouTube${titleSuffix}`} items={yt} placeholders={ph(yt.length)} showCategory={showCategory} />}
+    </div>
+  </div>
+
+  {banner && (
+    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-line p-8 lg:flex-row lg:items-center lg:p-10">
+      <div class="space-y-2">
+        <span class="block font-mono text-xs uppercase text-orange">Booking clubes y bares</span>
+        <p class="font-display text-2xl font-bold uppercase">Tarifa desde $750 MXN por set de 1 hora en antro o club</p>
+      </div>
+      <a href={bannerHref} class="shrink-0 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Contactar para booking</a>
+    </div>
+  )}
+</div>

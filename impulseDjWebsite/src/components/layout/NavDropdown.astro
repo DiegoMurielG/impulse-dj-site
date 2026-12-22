@@ -1,0 +1,48 @@
+---
+const { item, path, variant = 'desktop' } = Astro.props;
+const linkBase = 'font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:text-blue active:scale-95';
+const activeCls = 'border-b-2 border-blue text-blue';
+const chevron = '<svg data-chevron viewBox="0 0 24 24" class="h-4 w-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
+const plain = item.children.filter((c) => !c.href.includes('#')).map((c) => c.href);
+const active = path === item.href || plain.includes(path);
+---
+{variant === 'mobile' ? (
+  <div class="border-b border-line pb-4">
+    <button type="button" data-mobile-toggle aria-expanded="false" class="flex w-full items-center justify-between font-display text-3xl font-bold uppercase hover:text-blue">
+      <span>{item.label}</span>
+      <Fragment set:html={chevron} />
+    </button>
+    <div data-mobile-sub hidden class="mt-4 flex flex-col gap-4 pl-4">
+      {item.children.map((c) => (
+        <a href={c.href} data-nav-sub aria-current={path === c.href ? 'page' : undefined} class="font-mono text-lg uppercase tracking-wider text-muted hover:text-blue">{c.label}</a>
+      ))}
+    </div>
+  </div>
+) : (
+  <div class="nav-group relative" data-nav-group>
+    <div class="flex items-center gap-1">
+      <a
+        href={item.href}
+        data-nav-parent
+        data-children={plain.join(',')}
+        aria-current={active ? 'page' : undefined}
+        class:list={[linkBase, active && activeCls]}
+      >{item.label}</a>
+      <button type="button" data-nav-toggle aria-expanded="false" aria-haspopup="true" aria-label={`Mostrar opciones de ${item.label}`} class="p-1 transition-colors duration-150 hover:text-blue" set:html={chevron}></button>
+    </div>
+    <div class="nav-panel absolute left-0 top-full z-10 min-w-[16rem] pt-3" data-nav-panel>
+      <ul class="nav-panel-box border border-line bg-ink/95 py-2">
+        {item.children.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              data-nav-sub
+              aria-current={path === c.href ? 'page' : undefined}
+              class="block px-5 py-3 font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:bg-navy hover:text-blue"
+            >{c.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}

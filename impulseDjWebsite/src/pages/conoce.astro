@@ -1,22 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ControllerArt from '../components/landing/ControllerArt.astro';
-import DiscCarousel from '../components/conoce/DiscCarousel.astro';
-import PlayerStage from '../components/conoce/PlayerStage.astro';
+import MuestraSonora from '../components/conoce/MuestraSonora.astro';
+import PhotoCarousel from '../components/PhotoCarousel.astro';
+import EventPoster from '../components/EventPoster.astro';
 import site from '../data/site.json';
 import venues from '../data/venues.json';
 import media from '../data/media.json';
 import photos from '../data/photos.json';
 import lines from '../data/lines.json';
+import eventos from '../data/eventos.json';
 const sec = 'border-b border-line px-6 py-16 lg:px-16 lg:py-24';
 const label = 'font-mono text-xs uppercase tracking-widest text-blue';
 const h2 = 'mt-3 font-display text-4xl font-bold uppercase lg:text-5xl';
-const TOTAL = 7;
-const ph = (n) => Math.max(0, TOTAL - n);
 const urbanKeys = new Set(lines.urbano ?? []);
-const urbanSC = media.soundcloud.filter((m) => urbanKeys.has(`soundcloud:${m.id}`));
-const urbanYT = media.youtube.filter((m) => urbanKeys.has(`youtube:${m.id}`));
-const pad = (n) => String(n).padStart(2, '0');
+const isUrban = (source) => (m) => urbanKeys.has(`${source}:${m.id}`);
+const urbanSC = media.soundcloud.filter(isUrban('soundcloud'));
+const urbanYT = media.youtube.filter(isUrban('youtube'));
+const technoSC = media.soundcloud.filter((m) => !isUrban('soundcloud')(m));
+const technoYT = media.youtube.filter((m) => !isUrban('youtube')(m));
+const slidesOf = (list) => list.filter((p) => p.src).map((p) => ({ src: p.src, alt: p.alt || p.title || '' }));
+const technoSlides = slidesOf(photos.techno);
+const urbanSlides = slidesOf(photos.urbano);
+const galleryBox = 'relative mt-10 aspect-[4/3] overflow-hidden border border-line md:aspect-[16/9]';
+const destacados = eventos.filter((e) => e.destacado).slice(0, 3);
+const preview = destacados.length === 3 ? destacados : eventos.slice(0, 3);
 ---
 <BaseLayout title="Conóceme | Diego Muriel — Impulse DMG" description="Diego Muriel (Impulse DMG): DJ y productor de CDMX. Techno de melodic a hard, con percusión de house y sonidos ácidos.">
   <section data-hero-art class="relative isolate flex min-h-[calc(100svh-73px)] flex-col justify-center overflow-hidden border-b border-line px-6 py-16 lg:px-16 lg:py-24" id="bio">
@@ -64,77 +72,39 @@ const pad = (n) => String(n).padStart(2, '0');
         </div>
       ))}
     </div>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {photos.techno.map((p, i) => (
-        <figure class="relative aspect-square overflow-hidden border border-line">
-          {p.src ? (
-            <img src={p.src} alt={p.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
-          ) : (
-            <div class="flex h-full flex-col justify-between p-6">
-              <span class="font-mono text-xs text-blue">{pad(i + 1)} / {pad(photos.techno.length)}</span>
-              <p class="font-mono text-xs uppercase text-muted">Foto pendiente: {p.title}</p>
-            </div>
-          )}
-        </figure>
-      ))}
+    <div class={galleryBox} style="background:#00165b">
+      <PhotoCarousel slides={technoSlides} name="trayectoria Techno" />
     </div>
 
-    <div class="mt-16 scroll-mt-24" id="muestra-sonora">
-      <p class={label}>Mixes y tracks</p>
-      <h3 class="mt-3 font-display text-4xl font-extrabold uppercase lg:text-5xl">Muestra sonora</h3>
-      <div class="mt-12">
-        <PlayerStage />
-        <div data-carousels class="scroll-mt-24 space-y-16">
-          <DiscCarousel source="soundcloud" title="SoundCloud" items={media.soundcloud} placeholders={ph(media.soundcloud.length)} />
-          <DiscCarousel source="youtube" title="YouTube" items={media.youtube} placeholders={ph(media.youtube.length)} />
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-line p-8 lg:flex-row lg:items-center lg:p-10">
-      <div class="space-y-2">
-        <span class="block font-mono text-xs uppercase text-orange">Booking clubes y bares</span>
-        <p class="font-display text-2xl font-bold uppercase">Tarifa desde $750 MXN por set de 1 hora en antro o club</p>
-      </div>
-      <a href="/contacto" class="shrink-0 bg-orange px-6 py-3.5 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Contactar para booking</a>
-    </div>
+    <MuestraSonora id="muestra-sonora" soundcloud={technoSC} youtube={technoYT} />
   </section>
 
   <section class={`${sec} bg-navy`} id="urbano">
     <p class={label}>03 // Línea secundaria</p>
-    <h2 class={h2}>Trayectoria urbana</h2>
+    <h2 class={h2}>Trayectoria en Reggaetón</h2>
     <p class="mt-6 max-w-2xl text-lg text-muted">{venues.urbano[0].name}: {venues.urbano[0].note}</p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-3">
-      {photos.urbano.map((p, i) => (
-        <figure class="relative aspect-square overflow-hidden border border-line bg-ink">
-          {p.src ? (
-            <img src={p.src} alt={p.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
-          ) : (
-            <div class="flex h-full flex-col justify-between p-5">
-              <span class="font-mono text-xs text-blue">{pad(i + 1)} / {pad(photos.urbano.length)}</span>
-              <p class="font-mono text-xs uppercase text-muted">Foto pendiente: {p.title}</p>
-            </div>
-          )}
-        </figure>
-      ))}
+    <div class={galleryBox} style="background:#00165b">
+      <PhotoCarousel slides={urbanSlides} name="trayectoria en Reggaetón" />
     </div>
 
-    <div class="mt-16 scroll-mt-24" id="muestra-urbana">
-      <p class={label}>Mixes y tracks</p>
-      <h3 class="mt-3 font-display text-4xl font-extrabold uppercase lg:text-5xl">Muestra urbana</h3>
-      <div class="mt-12 space-y-16">
-        <DiscCarousel source="soundcloud" title="SoundCloud · Urbano" items={urbanSC} placeholders={ph(urbanSC.length)} quiet />
-        {urbanYT.length > 0 && <DiscCarousel source="youtube" title="YouTube · Urbano" items={urbanYT} placeholders={ph(urbanYT.length)} />}
-      </div>
-    </div>
+    <MuestraSonora id="muestra-urbana" title="Muestra de Reggaetón" soundcloud={urbanSC} youtube={urbanYT} titleSuffix=" · Reggaetón" quietSoundcloud stage={false} banner={false} />
   </section>
 
   <section class={sec} id="recintos">
     <p class={label}>04 // Historial de venues</p>
-    <h2 class={h2}>Recintos</h2>
+    <h2 class={h2}>Lugares donde he tocado</h2>
     <ul class="mt-10 flex flex-wrap gap-3">
       {venues.others.map((v) => <li class="border border-line px-4 py-2 font-mono text-xs uppercase transition-colors hover:border-blue hover:text-blue">{v}</li>)}
     </ul>
+
+    <div class="mt-16">
+      <div class="ev-grid ev-grid--three mx-auto max-w-5xl">
+        {preview.map((e, i) => <EventPoster evento={e} index={i} />)}
+      </div>
+      <div class="mt-10 flex justify-center">
+        <a href="/muro-de-eventos" class="inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver muro de eventos</a>
+      </div>
+    </div>
   </section>
 
   <section class="px-6 py-16 lg:px-16" id="contratar">
@@ -146,6 +116,10 @@ const pad = (n) => String(n).padStart(2, '0');
       <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
       <a class="border-b border-line-strong pb-1 hover:text-blue" href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
     </div>
-    <a href="/contrata" class="mt-10 inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Ver paquetes para eventos</a>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="/contacto" class="inline-flex bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink hover:bg-paper">Contratar</a>
+      <a href="/contrata" class="inline-flex border border-line-strong px-8 py-4 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Ver paquetes para eventos privados</a>
+      <a href="/muro-de-eventos#bookers" class="inline-flex border border-line-strong px-8 py-4 font-mono text-sm uppercase tracking-wider hover:border-blue hover:text-blue">Contactar para booking</a>
+    </div>
   </section>
 </BaseLayout>

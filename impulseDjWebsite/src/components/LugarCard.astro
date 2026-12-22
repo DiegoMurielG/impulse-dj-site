@@ -1,0 +1,86 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import PhotoCarousel from './PhotoCarousel.astro';
+
+const { lugar, notice } = Astro.props;
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const sub = 'font-mono text-xs uppercase text-muted';
+
+let files = [];
+try {
+  const dir = path.join(process.cwd(), 'public', 'lugares', lugar.id);
+  files = fs
+    .readdirSync(dir)
+    .filter((f) => /\.(webp|jpe?g|png|avif)$/i.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+    .map((f) => ({ src: `/lugares/${lugar.id}/${f}`, alt: '' }));
+} catch {
+  files = [];
+}
+const images = files.length ? files : (lugar.images ?? []);
+const slides = images.map((i, n) => ({ src: i.src, alt: i.alt || `${lugar.name}, foto ${n + 1}` }));
+const r = lugar.rating;
+const includes = lugar.includes ?? [];
+const optional = lugar.optional ?? [];
+const notes = lugar.notes ?? [];
+const text = notice ?? 'La disponibilidad está sujeta a las reservaciones de este lugar. Antes de confirmarte una fecha la reviso directamente con ellos, así que no puedo asegurarla antes de hablarlo con el lugar.';
+---
+<article class="grid border border-line bg-ink lg:grid-cols-2" data-lugar={lugar.id}>
+  <div class="relative aspect-[4/3] border-b border-line lg:aspect-auto lg:min-h-[30rem] lg:border-b-0 lg:border-r" style="background:#00165b">
+    <PhotoCarousel slides={slides} name={lugar.name} />
+  </div>
+
+  <div class="flex flex-col gap-4 p-6 lg:p-8">
+    <p class={label}>{lugar.kind}</p>
+    <h3 class="font-display text-3xl font-bold uppercase">{lugar.name}</h3>
+    {r && (
+      <a href={lugar.maps} target="_blank" rel="noopener noreferrer" class="w-fit font-mono text-sm hover:text-blue" aria-label={`Calificación en Google: ${r.score.toFixed(1)} de 5 con ${r.count} reseñas`}>
+        <span class="text-orange" aria-hidden="true">★</span> {r.score.toFixed(1)} · {r.count} reseñas en Google <span class="text-muted">({r.asOf})</span>
+      </a>
+    )}
+    <p class="text-muted">{lugar.description}</p>
+
+    {includes.length > 0 && (
+      <div class="border-t border-line pt-4">
+        <p class={sub}>Incluye</p>
+        <ul class="mt-2 grid gap-1.5 text-sm">
+          {includes.map((i) => <li class="flex gap-2"><span class="text-blue" aria-hidden="true">✓</span><span>{i}</span></li>)}
+        </ul>
+      </div>
+    )}
+    {optional.length > 0 && (
+      <div>
+        <p class={sub}>Servicios opcionales</p>
+        <ul class="mt-2 grid gap-1.5 text-sm">
+          {optional.map((i) => <li class="flex gap-2"><span class="text-muted" aria-hidden="true">+</span><span>{i}</span></li>)}
+        </ul>
+      </div>
+    )}
+
+    <dl class="grid gap-3 border-t border-line pt-4 text-sm">
+      <div><dt class={sub}>Capacidad máxima</dt><dd class="mt-1 font-medium">{lugar.capacity}</dd></div>
+      <div><dt class={sub}>Dirección</dt><dd class="mt-1">{lugar.address}</dd></div>
+      {lugar.details.map(([k, v]) => (
+        <div><dt class={sub}>{k}</dt><dd class="mt-1">{v}</dd></div>
+      ))}
+    </dl>
+
+    {notes.map((n) => (
+      <div class="border-l-4 border-blue bg-blue/10 p-4 text-sm" role="note">
+        <p class="font-mono text-xs uppercase tracking-widest text-blue">{n.title}</p>
+        <p class="mt-2">{n.text}</p>
+      </div>
+    ))}
+    <div class="border-l-4 border-orange bg-orange/10 p-4 text-sm" role="note">
+      <p class="font-mono text-xs uppercase tracking-widest text-orange">Importante</p>
+      <p class="mt-2">{text}</p>
+    </div>
+    <div class="mt-auto flex flex-wrap gap-3 pt-2">
+      <a href={lugar.maps} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">Ver en Google Maps ↗</a>
+      {(lugar.links ?? []).map((l) => (
+        <a href={l.href} target="_blank" rel="noopener noreferrer" class="border border-line-strong px-5 py-3 font-mono text-xs uppercase tracking-wider hover:border-blue hover:text-blue">{l.label} ↗</a>
+      ))}
+    </div>
+  </div>
+</article>

@@ -1,27 +1,27 @@
 [
   {
-    "id": "cabina", "index": "01", "label": "Básico", "name": "Cabina", "price": 3600, "hours": 5,
-    "description": "DJ + controladora y cableado profesional.",
+    "id": "cabina", "index": "01", "label": "Básico", "alias": "Pulso", "name": "Cabina", "price": 3600, "hours": 5,
+    "description": "Tu DJ y una cabina decorada. Para lugares que ya tienen audio.",
     "includesTitle": "Sin costo adicional:",
-    "includes": ["Mesa (opcional)", "2 biombos decorativos con enredadera", "Mantel", "Transporte sin costo hasta 10km a la redonda del metro Portales"],
+    "includes": ["Mesa (opcional)", "2 biombos decorativos con enredadera", "Mantel", "Transporte sin costo hasta 8km a la redonda del metro Portales"],
     "hasLights": false, "hasAudio": false, "recommended": false
   },
   {
-    "id": "cabina-luces", "index": "02", "label": "Iluminación", "name": "Cabina + Luces", "price": 4400, "hours": 5,
-    "description": "Ideal si el lugar ya cuenta con audio instalado.",
+    "id": "cabina-luces", "index": "02", "label": "Iluminación", "alias": "Ritmo", "name": "Cabina + Luces", "price": 4400, "hours": 5,
+    "description": "Pista con ambiente: barras LED y una cabeza móvil que sigue el ritmo. Para lugares con audio.",
     "includes": ["Todo lo incluido en Cabina", "4 barras LED de un solo color (azul, morado, rojo, amarillo/naranja)", "1 cabeza móvil LED audiorítmica"],
     "hasLights": true, "hasAudio": false, "recommended": false
   },
   {
-    "id": "cabina-audio", "index": "03", "label": "Completo", "name": "Cabina + Audio", "price": 4600, "hours": 5,
-    "description": "Solución integral de sonido hasta 150 personas.",
+    "id": "cabina-audio", "index": "03", "label": "Completo", "alias": "Impulso", "name": "Cabina + Audio", "price": 4600, "hours": 5,
+    "description": "Música y sonido para hasta 150 personas, sin rentar nada aparte.",
     "includes": ["Todo lo incluido en Cabina", "Torre de audio para hasta 150 personas", "Mezcladora y cables de alta calidad", "Extensiones, multicontactos y supresor de picos"],
     "hasLights": false, "hasAudio": true, "recommended": true
   },
   {
-    "id": "cabina-audio-luces", "index": "04", "label": "Full setup", "name": "Cabina + Audio + Luces", "price": 5400, "hours": 5,
-    "description": "Todo lo anterior incluido en un solo montaje.",
-    "includes": ["Cabina DJ profesional + biombos y mantel decorativos", "Torre de audio para hasta 150 personas", "4 barras LED + 1 cabeza móvil audiorítmica", "Cableado de alta calidad y supresor de picos", "Transporte sin costo hasta 10km a la redonda del metro Portales"],
+    "id": "cabina-audio-luces", "index": "04", "label": "Full setup", "alias": "Resonancia", "name": "Cabina + Audio + Luces", "price": 5400, "hours": 5,
+    "description": "Sonido, luces y cabina en un solo montaje. Llegas y está todo.",
+    "includes": ["Cabina DJ profesional + biombos y mantel decorativos", "Torre de audio para hasta 150 personas", "4 barras LED + 1 cabeza móvil audiorítmica", "Cableado de alta calidad y supresor de picos", "Transporte sin costo hasta 8km a la redonda del metro Portales"],
     "hasLights": true, "hasAudio": true, "recommended": false
   },
   {

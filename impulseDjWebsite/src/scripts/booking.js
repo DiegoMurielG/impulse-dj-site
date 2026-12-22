@@ -78,6 +78,7 @@ function readState(form) {
   for (const e of extras) {
     if (e.price === null && !e.quotable) continue;
     if (e.id === 'luces' && pkg.hasLights) continue;
+    if (e.requiresAudio && !pkg.hasAudio) continue;
     const raw = fd.get(`extra-${e.id}`);
     const qty = e.max > 1 ? Math.min(e.max, Math.max(0, parseInt(raw, 10) || 0)) : raw ? 1 : 0;
     if (qty > 0) chosen.push({ ...e, qty });
@@ -134,15 +135,18 @@ function syncBooth(s) {
   booth.querySelector('svg')?.setAttribute('aria-label', `Montaje: ${names.join(', ')}`);
 }
 
+function lockExtra(form, id, locked) {
+  const el = form.querySelector(`input[name="extra-${id}"]`);
+  if (!el) return;
+  el.disabled = locked;
+  if (locked) el.checked = false;
+  el.closest('label')?.classList.toggle('opacity-40', locked);
+}
+
 function sync(form) {
   const s = readState(form);
   form.querySelectorAll('[data-total]').forEach((el) => { el.textContent = totalLabel(s.total); });
-  const lights = form.querySelector('input[name="extra-luces"]');
-  if (lights) {
-    lights.disabled = s.pkg.hasLights;
-    if (s.pkg.hasLights) lights.checked = false;
-    lights.closest('label')?.classList.toggle('opacity-40', s.pkg.hasLights);
-  }
+  lockExtra(form, 'luces', s.pkg.hasLights);
   syncBooth(s);
   return s;
 }
@@ -209,10 +213,19 @@ async function onSubmit(e, form) {
   try {
     const body = new FormData(form);
     body.set('total_estimado', String(s.total ?? ''));
+    const eventId = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    body.set('event_id', eventId);
+    const t = window.dmgTrack;
+    if (t) {
+      body.set('recaptcha_token', await t.recaptcha('booking'));
+      Object.entries(t.utm()).forEach(([k, v]) => body.set(k, v));
+      if (t.adsConsent()) body.set('consent_ads', '1');
+    }
     const res = await fetch('/api/contact.php', { method: 'POST', body, headers: { Accept: 'application/json' } });
     const json = await res.json().catch(() => null);
     if (!res.ok || !json?.ok) throw new Error(json?.error || 'No se pudo enviar la solicitud.');
     setStatus(form, '');
+    t?.lead(eventId, s.total);
     showConfirm(s, waUrl(s));
     form.reset();
     sync(form);
@@ -253,6 +266,7 @@ export function initBooking(root = document) {
       normalize(form);
       validate(form);
       if (!form.reportValidity()) return;
+      window.dmgTrack?.contact('formulario');
       window.open(waUrl(sync(form)), '_blank', 'noopener');
     });
     validate(form);
@@ -279,7 +293,7 @@ document.addEventListener('click', (e) => {
   if (!form) return;
   form.elements.paquete.value = btn.dataset.selectPackage;
   form.elements.paquete.dispatchEvent(new Event('change', { bubbles: true }));
-  document.getElementById('reserva')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  (form.closest('section') ?? form).scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 initBooking();

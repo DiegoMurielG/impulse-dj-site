@@ -1,7 +1,9 @@
 ---
 import site from '../../data/site.json';
 import media from '../../data/media.json';
+import tracking from '../../data/tracking.json';
 const logo = media.logo ?? media.fallbackCover;
+const trackingOn = Boolean(tracking.metaPixelId || tracking.ga4Id || tracking.clarityId);
 const icon = (body) => `<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">${body}</svg>`;
 const links = [
   { label: 'Correo', href: `mailto:${site.contact.email}`, ext: false, icon: icon('<rect x="2" y="4" width="20" height="16"></rect><path d="m22 7-10 7L2 7"></path>') },
@@ -32,14 +34,18 @@ const labelCls = 'font-mono text-xs uppercase tracking-[0.08em]';
 
     <div class="grid w-full grid-cols-1 gap-10 border-b border-line pb-8 md:grid-cols-12">
       <div class="flex flex-col justify-between gap-6 md:col-span-4">
-        <img src={logo} alt="Impulse DMG" height="40" class="h-10 w-auto max-w-[240px] rounded-none object-contain object-left" />
-        <p class="max-w-xs text-sm text-muted">Educación y carrera formal, live sets &amp; cultura club. Techno, Afro  y siempre con buena actitud para atenderte.</p>
+        <img src={logo} alt="Impulse DMG" class="h-auto w-full max-w-none rounded-none object-cover" />
+        <p class="text-sm text-muted">Educación y carrera formal, live sets &amp; cultura club. Techno, Afro  y siempre con buena actitud para atenderte.</p>
       </div>
 
       <div class="flex flex-col gap-4 md:col-span-3">
         <h3 class={`${labelCls} tracking-widest`}>NAVEGACIÓN</h3>
         <nav aria-label="Navegación del pie de página" class="flex flex-col gap-3">
           {site.nav.map((item) => (
+            <a class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`} href={item.href}>{item.label}</a>
+          ))}
+          <a class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`} href="/muro-de-eventos">Muro de eventos</a>
+          {site.services.map((item) => (
             <a class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`} href={item.href}>{item.label}</a>
           ))}
           <a class={`${labelCls} text-orange transition-colors duration-150 hover:text-blue`} href="/contacto">COTIZAR</a>
@@ -65,7 +71,11 @@ const labelCls = 'font-mono text-xs uppercase tracking-[0.08em]';
     </div>
 
     <div class="flex w-full flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-      <p class="text-sm text-muted">© Diego Muriel / Impulse DMG</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <p class="text-sm text-muted">© Diego Muriel / Impulse DMG</p>
+        <a href="/privacidad" class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`}>Aviso de privacidad</a>
+        {trackingOn && <button type="button" data-consent-open class={`${labelCls} text-muted transition-colors duration-150 hover:text-blue`}>Cookies</button>}
+      </div>
       <span class={`${labelCls} tracking-widest text-muted`}>CDMX — MÉXICO</span>
     </div>
   </div>

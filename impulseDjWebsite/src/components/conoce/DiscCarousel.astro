@@ -2,7 +2,7 @@
 import media from '../../data/media.json';
 import generated from '../../data/media.generated.json';
 
-const { source, title, items, placeholders = 0, quiet = false } = Astro.props;
+const { source, title, items, placeholders = 0, quiet = false, showCategory = false } = Astro.props;
 const FALLBACK = media.fallbackCover;
 const pad = (n) => String(n).padStart(2, '0');
 const total = items.length;
@@ -14,7 +14,7 @@ const slots = [
   ...Array.from({ length: placeholders }, (_, i) => ({ placeholder: true, title: 'PRÓXIMAMENTE', num: '' })),
 ];
 const chevron = (d) => `<svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-const arrowBtn = 'absolute z-10 hidden h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-paper bg-ink text-paper transition-colors hover:border-blue hover:text-blue sm:flex';
+const arrowBtn = 'absolute z-10 flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-paper bg-ink text-paper transition-colors hover:border-blue hover:text-blue';
 const onerr = `this.onerror=null;this.src='${FALLBACK}'`;
 const copies = [0, 1, 2];
 ---
@@ -30,6 +30,7 @@ const copies = [0, 1, 2];
       <div class="tron-track" data-carousel-track>
         {copies.map((copy) => slots.map((t, idx) => (
           <div class="tron-slide" data-copy={copy} data-idx={idx} data-key={t.placeholder ? undefined : t.key} aria-hidden={copy === 1 ? undefined : 'true'}>
+            {showCategory && t.category && <span class="tron-cat" data-cat={t.category}>{t.category}</span>}
             <button
               type="button"
               class="tron-disc-btn"

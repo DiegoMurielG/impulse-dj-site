@@ -11,10 +11,53 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppFab from '../components/layout/WhatsAppFab.astro';
 import PlayerBar from '../components/layout/PlayerBar.astro';
+import ConsentBanner from '../components/layout/ConsentBanner.astro';
 import site from '../data/site.json';
+import media from '../data/media.json';
+import packages from '../data/packages.json';
 
-interface Props { title: string; description?: string }
-const { title, description = site.description } = Astro.props;
+interface Props { title: string; description?: string; image?: string }
+const { title, description = site.description, image } = Astro.props;
+
+const origin = (Astro.site ?? new URL('https://impulsedmg.uxp.mx')).origin;
+const rawPath = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonical = new URL(rawPath.endsWith('/') ? rawPath : `${rawPath}/`, origin).href;
+const logo = media.logo ?? media.fallbackCover;
+const ogImage = new URL(image ?? logo, origin).href;
+
+const offers = packages
+  .filter((p) => p.price !== null)
+  .map((p) => ({
+    '@type': 'Offer',
+    priceCurrency: 'MXN',
+    price: p.price,
+    itemOffered: { '@type': 'Service', name: `DJ ${p.name} (${p.hours} h)`, description: p.description },
+  }));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${origin}/#diego`,
+      name: site.artist,
+      alternateName: site.name,
+      url: `${origin}/`,
+      image: ogImage,
+      jobTitle: 'DJ y productor musical',
+      sameAs: Object.values(site.social),
+    },
+    {
+      '@type': 'Service',
+      '@id': `${origin}/#servicio`,
+      name: 'DJ para eventos privados, antros y bodas en CDMX',
+      serviceType: 'DJ para eventos',
+      provider: { '@id': `${origin}/#diego` },
+      areaServed: { '@type': 'City', name: 'Ciudad de México' },
+      url: `${origin}/contrata/`,
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Paquetes de DJ', itemListElement: offers },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="es-MX">
@@ -23,8 +66,23 @@ const { title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="8_ISfhItU6zVTbBDQ6horcq3GTv6HCJex3bKKYCFpkE" />
+    <meta name="theme-color" content="#0B0D12" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/brand/icon.png" />
     <link rel="apple-touch-icon" href="/brand/icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="min-h-screen bg-ink text-paper">
     <div id="ambient" aria-hidden="true"></div>
@@ -33,8 +91,12 @@ const { title, description = site.description } = Astro.props;
     <Footer />
     <WhatsAppFab />
     <PlayerBar />
+    <ConsentBanner />
     <script>
+      import '../scripts/tracking.js';
       import '../scripts/booking.js';
+      import '../scripts/bookers.js';
+      import '../scripts/booth.js';
       import '../scripts/datepicker.js';
       import '../scripts/router.js';
       import '../scripts/carousel.js';
@@ -43,6 +105,7 @@ const { title, description = site.description } = Astro.props;
       import '../scripts/herovideo.js';
       import '../scripts/whatsapp.js';
       import '../scripts/player.js';
+      import '../scripts/muro.js';
     </script>
   </body>
 </html>

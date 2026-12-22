@@ -11,16 +11,49 @@ function respond(int $code, array $payload): never {
     exit;
 }
 
+function http_post(string $url, string $body, string $contentType, int $timeout = 4): ?string {
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $body,
+            CURLOPT_HTTPHEADER => ['Content-Type: ' . $contentType],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => $timeout,
+            CURLOPT_CONNECTTIMEOUT => $timeout,
+        ]);
+        $out = curl_exec($ch);
+        curl_close($ch);
+        return is_string($out) ? $out : null;
+    }
+    $ctx = stream_context_create(['http' => [
+        'method' => 'POST',
+        'header' => "Content-Type: $contentType\r\n",
+        'content' => $body,
+        'timeout' => $timeout,
+        'ignore_errors' => true,
+    ]]);
+    $out = @file_get_contents($url, false, $ctx);
+    return $out === false ? null : $out;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, ['ok' => false, 'error' => 'Método no permitido.']);
 }
 
-$config = is_file(__DIR__ . '/mail-config.php')
+$loaded = is_file(__DIR__ . '/mail-config.php')
     ? require __DIR__ . '/mail-config.php'
     : ['to' => 'impulse.oficial.artist@gmail.com', 'from' => 'no-reply@impulsedmg.com'];
+$config = array_merge([
+    'recaptcha_secret' => '',
+    'recaptcha_min_score' => 0.5,
+    'meta_pixel_id' => '',
+    'meta_capi_token' => '',
+    'meta_api_version' => 'v22.0',
+], is_array($loaded) ? $loaded : []);
 
-$allowedHosts = ['impulsedmg.com', 'www.impulsedmg.com', 'localhost', '127.0.0.1'];
+$allowedHosts = ['impulsedmg.com', 'www.impulsedmg.com', 'impulsedmg.uxp.mx', 'www.impulsedmg.uxp.mx', 'localhost', '127.0.0.1'];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '' && !in_array(parse_url($origin, PHP_URL_HOST), $allowedHosts, true)) {
     respond(403, ['ok' => false, 'error' => 'Origen no permitido.']);
@@ -28,6 +61,28 @@ if ($origin !== '' && !in_array(parse_url($origin, PHP_URL_HOST), $allowedHosts,
 
 if (trim((string)($_POST['website'] ?? '')) !== '') {
     respond(200, ['ok' => true]);
+}
+
+if ((string)$config['recaptcha_secret'] !== '') {
+    $token = (string)($_POST['recaptcha_token'] ?? '');
+    if ($token === '') {
+        respond(400, ['ok' => false, 'error' => 'No se pudo verificar que eres una persona. Recarga la página e inténtalo de nuevo.']);
+    }
+    $raw = http_post(
+        'https://www.google.com/recaptcha/api/siteverify',
+        http_build_query(['secret' => $config['recaptcha_secret'], 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '']),
+        'application/x-www-form-urlencoded'
+    );
+    $rc = $raw !== null ? json_decode($raw, true) : null;
+    if (is_array($rc)) {
+        $passed = ($rc['success'] ?? false) === true
+            && ($rc['action'] ?? '') === 'booking'
+            && in_array((string)($rc['hostname'] ?? ''), $allowedHosts, true)
+            && (float)($rc['score'] ?? 0) >= (float)$config['recaptcha_min_score'];
+        if (!$passed) {
+            respond(403, ['ok' => false, 'error' => 'No pudimos verificar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.']);
+        }
+    }
 }
 
 // pricing.json is generated from src/data/*.json at build time (scripts/generate-pricing.mjs)
@@ -103,6 +158,7 @@ $total = $pkg['price'];
 $extrasLines = [];
 foreach ($extras as $id => $e) {
     if ($id === 'luces' && $pkg['lights']) continue;
+    if (!empty($e['requiresAudio']) && empty($pkg['audio'])) continue;
     $raw = (string)($_POST['extra-' . $id] ?? '0');
     $qty = ctype_digit($raw) ? min((int)$e['max'], (int)$raw) : 0;
     if ($qty < 1) continue;
@@ -113,6 +169,12 @@ foreach ($extras as $id => $e) {
 }
 $clientTotal = (int)($_POST['total_estimado'] ?? 0);
 
+$origen = [];
+foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'] as $k) {
+    $v = field($k, 100);
+    if ($v !== '') $origen[] = "$k=$v";
+}
+
 $hits[] = $now;
 @file_put_contents($rlFile, json_encode($hits), LOCK_EX);
 
@@ -121,7 +183,7 @@ $totalLine = $total === null
     : '$' . number_format($total) . ' MXN' . ($clientTotal !== $total ? ' [el navegador envió: ' . $clientTotal . ']' : '');
 
 $body = implode("\n", [
-    'Nueva solicitud de cotización desde impulsedmg.com',
+    'Nueva solicitud de cotización desde impulsedmg.uxp.mx',
     '',
     "Nombre: $nombre",
     "WhatsApp: $whatsapp",
@@ -137,6 +199,7 @@ $body = implode("\n", [
     'Mensaje:',
     $mensaje !== '' ? $mensaje : '(sin mensaje)',
     '',
+    'Origen: ' . ($origen ? implode(' | ', $origen) : 'Directo / sin campaña'),
     'IP: ' . $ip,
 ]);
 
@@ -150,6 +213,39 @@ $headers = [
 
 if (!mail($config['to'], $subject, $body, $headers, '-f' . $config['from'])) {
     respond(500, ['ok' => false, 'error' => 'No se pudo enviar el correo.']);
+}
+
+$eventId = (string)($_POST['event_id'] ?? '');
+if (
+    ($_POST['consent_ads'] ?? '') === '1'
+    && preg_match('/^[A-Za-z0-9\-]{8,64}$/', $eventId)
+    && (string)$config['meta_pixel_id'] !== ''
+    && (string)$config['meta_capi_token'] !== ''
+) {
+    $phone = strlen($digits) === 10 ? '52' . $digits : $digits;
+    $user = [
+        'client_ip_address' => $ip,
+        'client_user_agent' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 500),
+        'ph' => [hash('sha256', $phone)],
+    ];
+    if (!empty($_COOKIE['_fbp'])) $user['fbp'] = substr((string)$_COOKIE['_fbp'], 0, 100);
+    if (!empty($_COOKIE['_fbc'])) $user['fbc'] = substr((string)$_COOKIE['_fbc'], 0, 150);
+    $event = [
+        'event_name' => 'Lead',
+        'event_time' => time(),
+        'event_id' => $eventId,
+        'action_source' => 'website',
+        'event_source_url' => substr((string)($_SERVER['HTTP_REFERER'] ?? ''), 0, 500),
+        'user_data' => $user,
+    ];
+    if ($total !== null) $event['custom_data'] = ['currency' => 'MXN', 'value' => $total];
+    $url = sprintf(
+        'https://graph.facebook.com/%s/%s/events?access_token=%s',
+        rawurlencode((string)$config['meta_api_version']),
+        rawurlencode((string)$config['meta_pixel_id']),
+        rawurlencode((string)$config['meta_capi_token'])
+    );
+    http_post($url, (string)json_encode(['data' => [$event]], JSON_UNESCAPED_UNICODE), 'application/json');
 }
 
 respond(200, ['ok' => true]);

@@ -1,0 +1,36 @@
+---
+const field = 'w-full border border-line-strong bg-ink px-3.5 py-3 text-sm focus:border-blue focus:outline-none';
+const label = 'mb-1.5 block font-mono text-xs uppercase tracking-wider text-muted';
+---
+<form id="booker-form" data-booker-form action="/api/booker.php" method="post" class="grid gap-5">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div><label class={label} for="bk-nombre">Nombre</label><input class={field} id="bk-nombre" name="nombre" required minlength="2" maxlength="80" autocomplete="name" placeholder="Tu nombre completo" /></div>
+    <div><label class={label} for="bk-whatsapp">WhatsApp</label><input class={field} id="bk-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+ \(\)\-]{10,20}" title="Solo números, de 10 a 15 dígitos" placeholder="55 1234 5678" /></div>
+    <div data-datepicker class="relative">
+      <label class={label} for="bk-fecha-display">Fecha de booking</label>
+      <div class="relative">
+        <input class={`${field} cursor-pointer pr-11 caret-transparent`} id="bk-fecha-display" type="text" inputmode="none" autocomplete="off" required placeholder="Elige la fecha" aria-haspopup="dialog" aria-expanded="false" data-date-display />
+        <input type="hidden" name="fecha" data-date-value />
+        <button type="button" data-date-toggle aria-label="Abrir calendario" class="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-muted transition-colors hover:text-blue">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="21" height="16" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+        </button>
+      </div>
+      <div data-date-panel hidden role="dialog" aria-label="Elegir fecha de booking" class="absolute left-0 top-full z-30 mt-2 w-[19rem] max-w-[calc(100vw-3rem)] border border-line-strong bg-ink p-4 shadow-2xl"></div>
+    </div>
+    <div>
+      <label class={label} for="bk-genero">Género del evento</label>
+      <select class={field} id="bk-genero" name="genero" required>
+        <option value="">Elige el género</option>
+        <option value="techno">Techno</option>
+        <option value="reggaeton">Reggaetón</option>
+      </select>
+    </div>
+  </div>
+  <div><label class={label} for="bk-direccion">Dirección del venue</label><input class={field} id="bk-direccion" name="direccion" required minlength="4" maxlength="120" autocomplete="off" placeholder="Calle, número, colonia y alcaldía" /></div>
+  <div><label class={label} for="bk-mensaje">Mensaje</label><textarea class={field} id="bk-mensaje" name="mensaje" rows="3" maxlength="600" placeholder="Cuéntame del evento: horario del set, equipo disponible, line-up…"></textarea></div>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <button type="submit" class="bg-orange px-6 py-4 font-mono text-sm uppercase tracking-wider text-ink transition-colors hover:bg-paper">Enviar solicitud de cotización</button>
+    <button type="button" data-whatsapp class="border border-line-strong px-6 py-4 font-mono text-sm uppercase tracking-wider transition-colors hover:border-blue hover:text-blue">Enviar por WhatsApp</button>
+  </div>
+</form>

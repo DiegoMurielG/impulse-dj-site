@@ -1,0 +1,50 @@
+---
+const { hero, id = 'hero', mobileOnly = false } = Astro.props;
+const abs = (s) => (s ? (s.startsWith('/') ? s : `/${s}`) : '');
+const hv = hero.video ?? {};
+const hasVideo = Boolean(hv.mp4 || hv.webm);
+const poster = hero.poster?.src ? { ...hero.poster, src: abs(hero.poster.src) } : null;
+const pos = hero.poster?.position ?? '50% 50%';
+---
+<svg aria-hidden="true" focusable="false" class="pointer-events-none absolute inset-0 -z-10 h-full w-full text-blue/90 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]">
+  <defs>
+    <pattern id={`${id}-triangles`} width="80" height="36" patternUnits="userSpaceOnUse">
+      <path d="M4 32 L20 4 L36 32 Z M44 4 L76 4 L60 32 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" />
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${id}-triangles)`} />
+</svg>
+
+{poster && (
+  <img
+    src={poster.src}
+    alt=""
+    decoding="async"
+    fetchpriority="high"
+    onerror="this.remove()"
+    style={`object-position:${pos}`}
+    class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-60"
+  />
+)}
+
+{hasVideo && (
+  <video
+    data-hero-video
+    data-mobile-only={mobileOnly ? '' : undefined}
+    data-mp4={abs(hv.mp4)}
+    data-webm={abs(hv.webm)}
+    data-mp4-mobile={abs(hv.mp4Mobile)}
+    data-webm-mobile={abs(hv.webmMobile)}
+    muted
+    loop
+    playsinline
+    preload="none"
+    disablepictureinpicture
+    aria-hidden="true"
+    tabindex="-1"
+    style={`object-position:${pos}`}
+    class="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-0 transition-opacity duration-1000"
+  ></video>
+)}
+
+<div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-ink/45 to-ink/95"></div>

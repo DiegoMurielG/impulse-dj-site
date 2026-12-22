@@ -1,20 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LandingCard from '../components/landing/LandingCard.astro';
+import MuestraSonora from '../components/conoce/MuestraSonora.astro';
+import HeroBackdrop from '../components/contrata/HeroBackdrop.astro';
 import site from '../data/site.json';
 import media from '../data/media.json';
 import hero from '../data/hero.json';
+import landingHero from '../data/landing-hero.json';
 const logo = media.logo ?? media.fallbackCover;
 const img = (p) => (p?.src ? { ...p, src: p.src.startsWith('/') ? p.src : `/${p.src}` } : null);
 const contrataImg = img(hero.contrata);
 const conoceImg = img(hero.conoce);
+const label = 'font-mono text-xs uppercase tracking-widest';
 ---
 <BaseLayout title="IMPULSE DMG | DJ para eventos y antros · Productor · CDMX">
   <section data-landing class="relative isolate border-b border-line lg:min-h-[calc(100svh-73px)]">
     <h1 class="sr-only">{site.name} — DJ y productor en CDMX</h1>
 
-    <div class="bg-flow-m relative z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 bg-[linear-gradient(165deg,#9c1925_0%,#073750_100%)] px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:gap-4 lg:bg-none lg:py-0">
-      <img data-landing-line src={logo} alt="" height="224" class="mb-1 h-16 w-auto max-w-[80vw] object-contain sm:h-20 lg:h-56 lg:max-w-[34vw]" />
+    <div class="bg-flow-m relative isolate z-10 flex min-h-[calc(100svh-73px)] flex-col items-center justify-center gap-3 overflow-hidden bg-[linear-gradient(165deg,#9c1925_0%,#073750_100%)] px-6 py-10 text-center [text-shadow:0_2px_24px_rgba(11,13,18,0.9)] lg:pointer-events-none lg:absolute lg:inset-0 lg:min-h-0 lg:gap-4 lg:overflow-visible lg:bg-none lg:py-0">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 isolate overflow-hidden lg:hidden">
+        <HeroBackdrop hero={landingHero} id="landing" mobileOnly />
+      </div>
+
+      <img data-landing-line src={logo} alt="" height="224" class="mb-1 h-auto w-full object-contain sm:h-20 sm:w-auto sm:max-w-[80vw] lg:h-56 lg:max-w-[34vw]" />
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-muted md:text-sm lg:text-base">{site.tagline}</p>
       <p data-landing-line class="font-mono text-xs uppercase tracking-widest text-blue lg:text-sm">CDMX · DJ &amp; Producer</p>
 
@@ -40,28 +48,33 @@ const conoceImg = img(hero.conoce);
       </button>
     </div>
 
-    <div data-cards class="flex scroll-mt-20 flex-col gap-4 p-4 sm:p-6 lg:grid lg:min-h-[calc(100svh-73px)] lg:grid-cols-2 lg:gap-0 lg:p-0">
+    <div data-cards class="grid scroll-mt-20 gap-4 p-4 sm:p-6 md:grid-cols-2 lg:min-h-[calc(100svh-73px)] lg:gap-0 lg:p-0">
       <LandingCard href="/contrata" id="contrata" title="Contrátame" cta="Ver paquetes y cotizar" accent="orange" image={contrataImg} side="left">
-        <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">Paquete recomendado: Cabina + Audio — $4,600 MXN por 5 h</p>
-        <ul class="flex flex-col gap-3 [@media(max-height:820px)]:gap-1.5 [@media(max-height:820px)]:text-sm">
-          <li>DJ con carrera formal y controladora</li>
-          <li>Torre de audio para hasta 150 personas</li>
-          <li>Mezcladora y cableado de alta calidad</li>
-          <li>Montaje completo de cabina sin costo</li>
-          <li>Transporte sin costo hasta 10km a la redonda del metro Portales</li>
-        </ul>
+        <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">Tu fiesta con música y sonido resueltos. <br> Desde $4,600 MXN por 5 horas.</p>
       </LandingCard>
 
       <LandingCard href="/conoce" id="conoce" title="Conóceme" cta="Explorar trayectoria y música" accent="blue" image={conoceImg} side="right">
-        <ul class="flex flex-col gap-3 [@media(max-height:820px)]:gap-1.5 [@media(max-height:820px)]:text-sm">
-          <li>+15 eventos en 2026</li>
-          <li>2 takeovers en Bajo Mundo</li>
-          <li>2 ediciones de Perreo Ensueño con ~300 asistentes por cada una</li>
-          <li>13 recintos en CDMX</li>
-          <li>Formación en G-Martell (2023)</li>
-          <li>Single "Fear Me" ft. Nills y mezclas en Soundcloud y Youtube</li>
-        </ul>
+        <p class="text-lg font-semibold [@media(max-height:820px)]:text-base">+15 eventos en 2026 en 13 lugares de CDMX.</p>
       </LandingCard>
     </div>
+  </section>
+
+  <section aria-label="Fiestas" class="grid gap-4 border-b border-line p-4 sm:p-6 md:grid-cols-2 lg:p-10">
+    <a href="/fiestas-privadas" data-route class="group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden border border-line p-6 transition-colors hover:border-blue lg:p-8" style="background:linear-gradient(135deg,#073750 0%,#0b0d12 100%)">
+      <p class={`${label} text-blue`}>Fiestas privadas</p>
+      <h2 class="mt-2 font-display text-3xl font-bold uppercase lg:text-4xl">DJ, sonido y lugar para tu fiesta</h2>
+      <p class="mt-3 max-w-md text-muted">Cumpleaños, baby showers y eventos privados. Elige tu paquete y un salón en Coapa o un jardín en Xochimilco.</p>
+      <span class="mt-5 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-blue transition-all group-hover:gap-3">Ver fiestas privadas <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="/fiestas-antro-bar" data-route class="group relative isolate flex min-h-[19rem] flex-col justify-end overflow-hidden border border-line p-6 transition-colors hover:border-orange lg:p-8" style="background:linear-gradient(135deg,#9c1925 0%,#0b0d12 100%)">
+      <p class={`${label} text-orange`}>Fiestas en antro bar</p>
+      <h2 class="mt-2 font-display text-3xl font-bold uppercase lg:text-4xl">DJ + lugar para tu noche de antro</h2>
+      <p class="mt-3 max-w-md text-muted">Bajo Mundo, de 100 a 400 personas. Yo organizo el lugar, llevo dinámicas y mantengo la pista encendida.</p>
+      <span class="mt-5 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-orange transition-all group-hover:gap-3">Ver fiestas en antro bar <span aria-hidden="true">→</span></span>
+    </a>
+  </section>
+
+  <section class="border-b border-line px-6 pb-16 pt-4 lg:px-16 lg:pb-24" id="muestra">
+    <MuestraSonora class="pt-12 scroll-mt-24" showCategory />
   </section>
 </BaseLayout>

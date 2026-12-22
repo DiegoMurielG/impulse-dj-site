@@ -28,3 +28,9 @@ public/api/mail-config.php
 # generated from src/data on npm run dev / build
 public/api/pricing.json
 src/data/media.generated.json
+public/brand
+public/eventos
+public/lugares
+public/booth
+public/presskit
+public/photos

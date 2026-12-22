@@ -1,7 +1,7 @@
 {
   "name": "IMPULSE DMG",
   "artist": "Diego Muriel",
-  "tagline": "DJ/productor para eventos y antros · CDMX",
+  "tagline": "La música que hace que tu evento memorable",
   "description": "Diego Muriel (Impulse DMG): DJ para eventos y antros, y productor en CDMX. Paquetes, cotización y trayectoria.",
   "contact": {
     "whatsapp": "525578199076",
@@ -16,8 +16,34 @@
     "facebook": "https://www.facebook.com/impulse.dmg.official"
   },
   "nav": [
-    { "label": "Contrátame", "href": "/contrata" },
-    { "label": "Conóceme", "href": "/conoce" },
-    { "label": "Contacto", "href": "/contacto" }
+    {
+      "label": "Contrátame",
+      "href": "/contrata",
+      "children": [
+        { "label": "Contrátame", "href": "/contrata" },
+        { "label": "Fiestas privadas", "href": "/fiestas-privadas" },
+        { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" }
+      ]
+    },
+    {
+      "label": "Conóceme",
+      "href": "/conoce",
+      "children": [
+        { "label": "Conóceme", "href": "/conoce" },
+        { "label": "Muro de eventos", "href": "/muro-de-eventos" }
+      ]
+    },
+    {
+      "label": "Contacto",
+      "href": "/contacto",
+      "children": [
+        { "label": "Contacto para eventos privados", "href": "/contacto" },
+        { "label": "Contacto para bookers", "href": "/muro-de-eventos#bookers" }
+      ]
+    }
+  ],
+  "services": [
+    { "label": "Fiestas en antro bar", "href": "/fiestas-antro-bar" },
+    { "label": "Fiestas privadas", "href": "/fiestas-privadas" }
   ]
 }

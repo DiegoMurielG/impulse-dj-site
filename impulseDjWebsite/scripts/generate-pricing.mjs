@@ -10,12 +10,12 @@ const extras = read('src/data/extras.json');
 
 const out = {
   packages: Object.fromEntries(
-    packages.map((p) => [p.id, { name: p.name, price: p.price, lights: Boolean(p.hasLights) }])
+    packages.map((p) => [p.id, { name: p.name, price: p.price, lights: Boolean(p.hasLights), audio: Boolean(p.hasAudio) }])
   ),
   extras: Object.fromEntries(
     extras
       .filter((e) => e.price !== null || e.quotable)
-      .map((e) => [e.id, { name: e.short ?? e.name, price: e.price, max: e.max, quote: e.price === null }])
+      .map((e) => [e.id, { name: e.short ?? e.name, price: e.price, max: e.max, quote: e.price === null, requiresAudio: Boolean(e.requiresAudio) }])
   ),
 };
 

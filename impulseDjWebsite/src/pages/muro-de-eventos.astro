@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventPoster from '../components/EventPoster.astro';
+import ContactSidebar from '../components/contrata/ContactSidebar.astro';
+import BookingConditions from '../components/contrata/BookingConditions.astro';
+import BookerForm from '../components/contrata/BookerForm.astro';
+import eventos from '../data/eventos.json';
+const label = 'font-mono text-xs uppercase tracking-widest text-blue';
+const lista = [...eventos].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+---
+<BaseLayout title="Muro de eventos | Impulse DMG" description="Flyers de los eventos en los que ha participado Impulse DMG como DJ de techno y de reggaetón en CDMX, y contacto para bookers.">
+  <div class="ev-wall">
+    <section class="px-6 pb-14 pt-20 text-center md:pt-28 lg:px-16">
+      <p class="font-mono text-xs uppercase tracking-widest" style="color:#2f4fd0">Impulse DMG · Trayectoria</p>
+      <h1 class="mt-4 font-display text-5xl font-bold uppercase tracking-tight text-ink lg:text-7xl">Muro de eventos</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-ink/70">Estos son todos los eventos en los que he participado a lo largo de mi carrera en mi proyecto principal como DJ de techno y secundario como DJ de reggaetón.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#eventos" data-scroll-to class="inline-flex items-center justify-center bg-orange px-8 py-4 font-mono text-sm uppercase tracking-wider text-ink">Ver eventos</a>
+        <a href="#bookers" data-scroll-to class="inline-flex items-center justify-center rounded-xl border-2 border-ink px-8 py-4 font-mono text-sm font-bold uppercase tracking-wider text-ink transition-colors hover:bg-ink hover:text-paper">Bookear DJ</a>
+      </div>
+    </section>
+
+    <section id="eventos" class="scroll-mt-24 px-3 pb-20 pt-6 md:px-10 lg:px-16">
+      <div class="ev-grid mx-auto max-w-7xl">
+        {lista.map((e, i) => <EventPoster evento={e} index={i} eager />)}
+      </div>
+    </section>
+  </div>
+
+  <section id="bookers" class="scroll-mt-24 border-t border-line px-6 py-16 lg:px-16">
+    <p class={label}>Booking · clubes y festivales</p>
+    <h2 class="mt-3 font-display text-4xl font-bold uppercase lg:text-5xl">Contacto para bookers</h2>
+    <div class="mt-12">
+      <BookingConditions tag="h3" />
+    </div>
+    <div class="mt-16 grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4"><ContactSidebar /></div>
+      <div class="lg:col-span-8">
+        <p class={label}>Solicitud de booking</p>
+        <h3 class="mt-3 mb-8 font-display text-3xl font-bold uppercase lg:text-4xl">Cuéntame de tu evento</h3>
+        <BookerForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .ev-wall {
+    background-color: #f8f7f3;
+    background-image: url('/textures/pared.svg');
+    background-size: 512px 512px;
+    color: #0b0d12;
+  }
+</style>

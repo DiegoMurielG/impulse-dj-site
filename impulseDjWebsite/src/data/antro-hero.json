@@ -1,0 +1,12 @@
+{
+  "video": {
+    "mp4": "brand/hero-antro.mp4",
+    "webm": "brand/hero-antro.webm",
+    "mp4Mobile": "",
+    "webmMobile": ""
+  },
+  "poster": {
+    "src": "brand/hero-antro-poster.jpg",
+    "position": "50% 50%"
+  }
+}
