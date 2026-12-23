@@ -199,7 +199,7 @@ function ytGet(videoId) {
   yt.promise ??= (async () => {
     await ytLoadApi();
     const holder = $('[data-yt-holder]');
-    if (!holder) throw new Error('no video stage');
+    if (!holder) throw new Error('no video holder');
     const mount = document.createElement('div');
     mount.className = 'h-full w-full';
     holder.replaceChildren(mount);
@@ -243,6 +243,52 @@ function destroyYt() {
   yt.player = null;
   yt.promise = null;
   yt.loaded = null;
+}
+
+/* ---------- floating / docked YouTube window ---------- */
+let lastLayout = '';
+let layoutRaf = 0;
+
+function layoutYt() {
+  const box = $('[data-yt-float]');
+  if (!box) return;
+  const on = isSource('youtube');
+  box.hidden = !on;
+  if (!on) {
+    lastLayout = '';
+    return;
+  }
+  const slot = $('[data-yt-slot]');
+  const stage = $('[data-stage]');
+  let docked = false;
+  let r = null;
+  if (slot && stage && !stage.hidden && !s.overlay) {
+    r = slot.getBoundingClientRect();
+    const vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+    docked = r.width >= 200 && r.height >= 200 && vis >= r.height * 0.5;
+  }
+  const pending = slot?.closest('[data-ov-yt]')?.style.opacity === '0';
+  const sig = docked
+    ? `d|${r.left}|${r.top}|${r.width}|${r.height}|${pending}`
+    : `f|${s.overlay}|${pending}`;
+  if (sig === lastLayout) return;
+  lastLayout = sig;
+  box.classList.toggle('is-docked', docked);
+  box.style.left = docked ? `${r.left}px` : '';
+  box.style.top = docked ? `${r.top}px` : '';
+  box.style.width = docked ? `${r.width}px` : '';
+  box.style.height = docked ? `${r.height}px` : '';
+  box.style.bottom = docked ? 'auto' : '';
+  box.style.opacity = pending ? '0' : '';
+}
+
+function layoutLoop() {
+  layoutYt();
+  layoutRaf = isSource('youtube') ? requestAnimationFrame(layoutLoop) : 0;
+}
+
+function startLayout() {
+  if (!layoutRaf) layoutRaf = requestAnimationFrame(layoutLoop);
 }
 
 /* ---------- engine control ---------- */
@@ -378,6 +424,8 @@ function render() {
     const lab = btn.querySelector('[data-play-label]');
     if (lab) lab.textContent = on && s.playing ? 'Pausar' : 'Reproducir';
   });
+
+  layoutYt();
 }
 
 /* ---------- actions ---------- */
@@ -426,6 +474,7 @@ async function playItem(key, { from, quiet } = {}) {
   render();
   emit('player:change', { key, from, quiet });
   render();
+  if (t.source === 'youtube') startLayout();
 
   try {
     if (t.source === 'youtube') await ytPlay(t, token);
@@ -568,8 +617,8 @@ document.addEventListener('stage:visibility', (e) => {
 
 document.addEventListener('page:ready', () => {
   s.overlay = false;
-  if (isSource('youtube') && !$('[data-stage]')) closePlayer();
-  else render();
+  render();
+  if (isSource('youtube')) startLayout();
 });
 
 window.dmgPlayer = { key: () => s.key };

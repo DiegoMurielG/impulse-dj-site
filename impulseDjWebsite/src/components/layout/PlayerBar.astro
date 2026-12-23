@@ -42,6 +42,14 @@ const ghost = 'flex shrink-0 items-center justify-center rounded-full border bor
     </div>
   </div>
 
+  <div data-yt-float hidden class="yt-float" role="region" aria-label="Video de YouTube">
+    <div class="yt-float-bar">
+      <span class="yt-float-label">YouTube</span>
+      <button type="button" data-player-close aria-label="Cerrar reproductor" class="yt-float-close" set:html={icons.close}></button>
+    </div>
+    <div class="yt-float-body"><div data-yt-holder class="h-full w-full"></div></div>
+  </div>
+
   <div data-overlay hidden role="dialog" aria-modal="true" aria-label="Reproductor" class="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto bg-ink text-paper">
     <div class="flex items-center justify-end gap-3 px-6 pt-6 lg:px-12">
       <button type="button" data-overlay-close aria-label="Minimizar reproductor" class="flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 bg-ink transition-colors hover:border-blue hover:text-blue" set:html={icons.down}></button>
@@ -133,3 +141,18 @@ const ghost = 'flex shrink-0 items-center justify-center rounded-full border bor
     </div>
   </div>
 </div>
+
+<style is:global>
+  .yt-float { position: fixed; z-index: 46; left: 1rem; bottom: 5rem; width: min(356px, calc(100vw - 2rem)); border: 1px solid rgba(240, 244, 241, 0.2); background: #0b0d12; }
+  .yt-float[hidden] { display: none; }
+  .yt-float-bar { display: flex; height: 28px; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.4rem 0 0.6rem; }
+  .yt-float-label { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: #688dff; }
+  .yt-float-close { display: flex; width: 22px; height: 22px; align-items: center; justify-content: center; color: #f0f4f1; transition: color 0.15s; }
+  .yt-float-close:hover { color: #ff8a3d; }
+  .yt-float-close svg { width: 14px; height: 14px; }
+  .yt-float-body { width: 100%; height: 200px; background: #000; }
+  .yt-float.is-docked { border: 0; background: transparent; }
+  .yt-float.is-docked .yt-float-bar { display: none; }
+  .yt-float.is-docked .yt-float-body { height: 100%; }
+  html.player-open .yt-float:not(.is-docked) { z-index: 65; top: 5rem; bottom: auto; }
+</style>
